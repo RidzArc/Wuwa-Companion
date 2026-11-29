@@ -1194,25 +1194,33 @@ function formatInlineEscaped(escaped: string): string {
 }
 
 function parseInlineMarkdown(text: string): string {
-  let escaped = escapeHtml(text);
+  const slots: string[] = [];
+  const stash = (html: string) => `\u0000${slots.push(html) - 1}\u0000`;
+  let s = escapeHtml(text.replace(/\u0000/g, ""));
 
   // Markdown images: ![alt](url) - only allow known safe https hosts
-  escaped = escaped.replace(/!\[(.*?)\]\((.*?)\)/g, (_m, alt: string, url: string) => {
-    const safeAlt = escapeHtml(alt);
-    if (!isAllowedChatImageUrl(url)) return safeAlt;
-    const safeUrl = escapeHtml(url);
-    return `<div class="ai-img-card my-2.5 max-w-sm sm:max-w-md rounded-[8px] overflow-hidden border border-[#2B3946] bg-[#0D1117] shadow-lg"><img src="${safeUrl}" alt="${safeAlt}" class="w-full h-auto object-cover max-h-64" loading="lazy" /><div class="px-2.5 py-1 bg-[#151C25] text-[10px] text-[#A1AFBC] font-mono flex items-center justify-between"><span>${safeAlt}</span><span class="text-[9px] text-[#54D6CF] font-semibold">Official Splash Art</span></div></div>`;
+  s = s.replace(/!\[(.*?)\]\((.*?)\)/g, (_m, alt: string, url: string) => {
+    const rawUrl = unescapeHtml(url);
+    if (!isAllowedChatImageUrl(rawUrl)) return alt;
+    const safeUrl = escapeHtml(new URL(rawUrl).href);
+    return stash(`<div class="ai-img-card my-2.5 max-w-sm sm:max-w-md rounded-[8px] overflow-hidden border border-[#2B3946] bg-[#0D1117] shadow-lg"><img src="${safeUrl}" alt="${alt}" class="w-full h-auto object-cover max-h-64" loading="lazy" /><div class="px-2.5 py-1 bg-[#151C25] text-[10px] text-[#A1AFBC] font-mono flex items-center justify-between"><span>${alt}</span><span class="text-[9px] text-[#54D6CF] font-semibold">Official Splash Art</span></div></div>`);
   });
 
   // Markdown links: [text](url) - only allow https links
-  escaped = escaped.replace(/\[(.*?)\]\((.*?)\)/g, (_m, label: string, url: string) => {
-    const safeLabel = formatInlineEscaped(escapeHtml(label));
-    if (!isSafeHttpsLink(url)) return safeLabel;
-    const safeUrl = escapeHtml(url);
-    return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="text-[#54D6CF] hover:underline font-bold inline-flex items-center gap-0.5">${safeLabel}</a>`;
+  s = s.replace(/\[(.*?)\]\((.*?)\)/g, (_m, label: string, url: string) => {
+    const l = formatInlineEscaped(label);
+    const rawUrl = unescapeHtml(url);
+    if (!isSafeHttpsLink(rawUrl)) return l;
+    const safeUrl = escapeHtml(new URL(rawUrl).href);
+    return stash(`<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="text-[#54D6CF] hover:underline font-bold inline-flex items-center gap-0.5">${l}</a>`);
   });
 
-  return formatInlineEscaped(escaped);
+  s = formatInlineEscaped(s);
+  const re = /\u0000(\d+)\u0000/g;
+  for (let i = 0; i <= slots.length && /\u0000\d+\u0000/.test(s); i++) {
+    s = s.replace(re, (_m, n: string) => slots[Number(n)] ?? _m);
+  }
+  return s;
 }
 
 function escapeHtml(str: string): string {
@@ -1222,4 +1230,13 @@ function escapeHtml(str: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
+}
+
+function unescapeHtml(str: string): string {
+  return str
+    .replace(/&#039;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&gt;/g, ">")
+    .replace(/&lt;/g, "<")
+    .replace(/&amp;/g, "&");
 }
