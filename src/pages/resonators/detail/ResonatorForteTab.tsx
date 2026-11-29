@@ -1,4 +1,5 @@
 import { useState } from "react";
+import DOMPurify from "dompurify";
 import { Check, Sparkles, Shield, Zap, Swords, Flame, Eye, Orbit, Disc3 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { ResonatorInstance } from "@/domain/types";
@@ -350,7 +351,7 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
           {resonanceChain?.recommendDescriptionHtml && (
             <div
               className="text-[12px] text-[#C4B99A] leading-relaxed [&_p]:m-0 [&_br]:leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: resonanceChain.recommendDescriptionHtml }}
+              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(resonanceChain.recommendDescriptionHtml) }}
             />
           )}
         </div>

@@ -1,3 +1,4 @@
+import DOMPurify from "dompurify";
 import { useState } from "react";
 import { Sword, Check } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -185,7 +186,7 @@ export function ResonatorWeaponTab({
               "kuro-guide-html text-[#B8AEA0] space-y-2 leading-relaxed transition-all overflow-hidden",
               collapsed ? "max-h-20" : "max-h-none"
             )}
-            dangerouslySetInnerHTML={{ __html: kuroGuide.weapons.analysisHtml }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(kuroGuide.weapons.analysisHtml) }}
           />
 
           <div className="pt-2 border-t border-[#2E281F] flex justify-center">
