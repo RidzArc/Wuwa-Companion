@@ -1,0 +1,306 @@
+[
+  {
+    "key": "sonata:lingering-tunes",
+    "name": "Lingering Tunes",
+    "twoPieceEffect": "ATK +10%",
+    "fivePieceEffect": "While on the field, ATK increases by 5% every 1.5s. This effect stacks up to 4 times. Outro Skill DMG + 60%.",
+    "color": "#F59E0B",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriAttack.webp"
+  },
+  {
+    "key": "sonata:sierra-gale",
+    "name": "Sierra Gale",
+    "twoPieceEffect": "Aero DMG + 10%.",
+    "fivePieceEffect": "Aero DMG + 30% for 15s after releasing Intro Skill.",
+    "color": "#70C99B",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriWind.webp"
+  },
+  {
+    "key": "sonata:void-thunder",
+    "name": "Void Thunder",
+    "twoPieceEffect": "Electro DMG + 10%.",
+    "fivePieceEffect": "Electro DMG + 15% after releasing Heavy Attack or Resonance Skill. This effect stacks up to 2 times, each stack lasts 15s.",
+    "color": "#9B7BDB",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriThunder.webp"
+  },
+  {
+    "key": "sonata:rejuvenating-glow",
+    "name": "Rejuvenating Glow",
+    "twoPieceEffect": "Healing Bonus + 10%.",
+    "fivePieceEffect": "Increases the ATK of all party members by 15% for 30s upon healing allies.",
+    "color": "#4ADE80",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCure.webp"
+  },
+  {
+    "key": "sonata:moonlit-clouds",
+    "name": "Moonlit Clouds",
+    "twoPieceEffect": "Energy Regen + 10%.",
+    "fivePieceEffect": "Upon using Outro Skill, increases the ATK of the next Resonator by 22.5% for 15s.",
+    "color": "#60A5FA",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCloud.webp"
+  },
+  {
+    "key": "sonata:havoc-eclipse",
+    "name": "Havoc Eclipse",
+    "twoPieceEffect": "Havoc DMG + 10%.",
+    "fivePieceEffect": "Havoc DMG + 7.5% after releasing Basic Attack or Heavy Attack. This effect stacks up to 4 times, each stack lasts 15s.",
+    "color": "#D559A4",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriDark.webp"
+  },
+  {
+    "key": "sonata:sun-sinking-eclipse",
+    "name": "Sun-sinking Eclipse",
+    "twoPieceEffect": "Havoc DMG + 10%.",
+    "fivePieceEffect": "Havoc DMG + 7.5% after releasing Basic Attack or Heavy Attack. This effect stacks up to 4 times, each stack lasts 15s.",
+    "color": "#D559A4",
+    "icon": "https://api-v2.encore.moe/api/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriDark.webp"
+  },
+  {
+    "key": "sonata:freezing-frost",
+    "name": "Freezing Frost",
+    "twoPieceEffect": "Glacio DMG + 10%.",
+    "fivePieceEffect": "Glacio DMG + 10% after releasing Basic Attack or Heavy Attack. This effect stacks up to 3 times, each stack lasts 15s.",
+    "color": "#54D6CF",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriIce.webp"
+  },
+  {
+    "key": "sonata:celestial-light",
+    "name": "Celestial Light",
+    "twoPieceEffect": "Spectro DMG + 10%.",
+    "fivePieceEffect": "Spectro DMG + 30% for 15s after releasing Intro Skill.",
+    "color": "#FFE072",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriLight.webp"
+  },
+  {
+    "key": "sonata:molten-rift",
+    "name": "Molten Rift",
+    "twoPieceEffect": "Fusion DMG + 10%.",
+    "fivePieceEffect": "Fusion DMG + 30% for 15s after releasing Resonance Skill.",
+    "color": "#E47777",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFire.webp"
+  },
+  {
+    "key": "sonata:frosty-resolve",
+    "name": "Frosty Resolve",
+    "twoPieceEffect": "Resonance Skill DMG + 10%",
+    "fivePieceEffect": "Casting Resonance Skill grants bonus Glacio DMG Bonus for bonuss and casting Resonance Liberation increases Resonance Skill DMG by bonus, lasting for bonuss. This effect stacks up to bonus times.",
+    "color": "#38BDF8",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriIceUltimateSkill.webp"
+  },
+  {
+    "key": "sonata:empyrean-anthem",
+    "name": "Empyrean Anthem",
+    "twoPieceEffect": "Energy Regen + 10%",
+    "fivePieceEffect": "Increase the Resonator's Coordinated Attack DMG by bonus. Upon a critical hit of Coordinated Attack, increase the active Resonator's ATK by bonus for bonuss.",
+    "color": "#A78BFA",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCooperate.webp"
+  },
+  {
+    "key": "sonata:midnight-veil",
+    "name": "Midnight Veil",
+    "twoPieceEffect": "Havoc DMG + 10%",
+    "fivePieceEffect": "When Outro Skill is triggered, deal additional bonus Havoc DMG to surrounding enemies, considered Outro Skill DMG, and grant the incoming Resonator bonus Havoc DMG Bonus for bonuss.",
+    "color": "#C084FC",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriDarkAssist.webp"
+  },
+  {
+    "key": "sonata:eternal-radiance",
+    "name": "Eternal Radiance",
+    "twoPieceEffect": "Spectro DMG + 10%",
+    "fivePieceEffect": "Inflicting Spectro Frazzle on enemies increases Crit. Rate by bonus for bonuss. Attacking enemies inflicted with bonus stacks of Spectro Frazzle grants bonus Spectro DMG Bonus for bonuss.",
+    "color": "#FDE047",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriLightError.webp"
+  },
+  {
+    "key": "sonata:tidebreaking-courage",
+    "name": "Tidebreaking Courage",
+    "twoPieceEffect": "Energy Regen + 10%",
+    "fivePieceEffect": "Increase the Resonator's ATK by bonus. Reaching bonus Energy Regen increases all Attribute DMG by bonus for the Resonator.",
+    "color": "#2DD4BF",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriEnergy.webp"
+  },
+  {
+    "key": "sonata:dream-of-the-lost",
+    "name": "Dream of the Lost",
+    "twoPieceEffect": "Holding 10% Resonance Energy increases Crit. Rate by 10% and grants 10% Echo Skill DMG Bonus.",
+    "fivePieceEffect": "5-Piece Effect",
+    "color": "#E879F9",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriDarkVision.webp"
+  },
+  {
+    "key": "sonata:flamewing-s-shadow",
+    "name": "Flamewing's Shadow",
+    "twoPieceEffect": "Dealing Echo Skill DMG increases Heavy Attack Crit. Rate by 10% for 10%s. Dealing Heavy Attack DMG increases Echo Skill Crit. Rate by 10% for 10%s. While both effects are active, gain 10% Fusion DMG Bonus.",
+    "fivePieceEffect": "5-Piece Effect",
+    "color": "#F87171",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA.webp"
+  },
+  {
+    "key": "sonata:thread-of-severed-fate",
+    "name": "Thread of Severed Fate",
+    "twoPieceEffect": "Inflicting Havoc Bane increases the Resonator's ATK by 10% and grants 10% Resonance Liberation DMG Bonus for 10%s.",
+    "fivePieceEffect": "5-Piece Effect",
+    "color": "#F472B6",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriQianXiao.webp"
+  },
+  {
+    "key": "sonata:law-of-harmony",
+    "name": "Law of Harmony",
+    "twoPieceEffect": "Casting Echo Skill grants 10% Heavy Attack DMG Bonus to the caster for 10%s.Additionally, all Resonators in the team gain 10% Echo Skill DMG Bonus for 10%s, stacking up to 10% times. Echoes of the same name can only trigger this effect once. The record of Echo triggering this effect is cleared along with this effect. At 10% stacks, casting Echo Skill again resets the duration of this effect.",
+    "fivePieceEffect": "5-Piece Effect",
+    "color": "#818CF8",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriSupport.webp"
+  },
+  {
+    "key": "sonata:crown-of-valor",
+    "name": "Crown of Valor",
+    "twoPieceEffect": "Upon gaining a Shield, increase the Resonator's ATK by 10% and Crit. DMG by 10% for 10%s. This effect can be triggered once every 10%s and stacks up to 10% times.",
+    "fivePieceEffect": "5-Piece Effect",
+    "color": "#FBBF24",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriShield.webp"
+  },
+  {
+    "key": "sonata:gusts-of-welkin",
+    "name": "Gusts of Welkin",
+    "twoPieceEffect": "Aero DMG + 10%",
+    "fivePieceEffect": "Inflicting Aero Erosion upon enemies increases Aero DMG for all Resonators in the team by bonus, and for the Resonator triggering this effect by an additional bonus, lasting for bonuss.",
+    "color": "#34D399",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriWindError.webp"
+  },
+  {
+    "key": "sonata:flaming-clawprint",
+    "name": "Flaming Clawprint",
+    "twoPieceEffect": "Fusion DMG + 10%",
+    "fivePieceEffect": "Casting Resonance Liberation grants all Resonators in the team bonus Fusion DMG Bonus and the caster bonus Resonance Liberation DMG Bonus, lasting for bonuss.",
+    "color": "#FB7185",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireUltimateSkill.webp"
+  },
+  {
+    "key": "sonata:windward-pilgrimage",
+    "name": "Windward Pilgrimage",
+    "twoPieceEffect": "Aero DMG + 10%",
+    "fivePieceEffect": "Hitting a target with Aero Erosion increases Crit. Rate by bonus and grants bonus Aero DMG Bonus, lasting for bonuss.",
+    "color": "#10B981",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriWindErrorA.webp"
+  },
+  {
+    "key": "sonata:halo-of-starry-radiance",
+    "name": "Halo of Starry Radiance",
+    "twoPieceEffect": "Healing Bonus + 10%.",
+    "fivePieceEffect": "When healing a Resonator in the team, every bonus of Off-Tune Buildup Rate grants a bonus ATK increase to all Resonators in the team for bonuss, up to bonus. Effects of the same name cannot be stacked.",
+    "color": "#67E8F9",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureWeakness.webp"
+  },
+  {
+    "key": "sonata:chromatic-foam",
+    "name": "Chromatic Foam",
+    "twoPieceEffect": "Fusion DMG + 10%",
+    "fivePieceEffect": "When the Resonator inflicts Fusion Burst on the enemies, they gain the following effects: Gain bonus Fusion DMG Bonus for bonus s. While this effect is active, casting an Outro Skill grants the incoming Resonator bonus Fusion DMG Bonus for bonuss.",
+    "color": "#F43F5E",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA2.webp"
+  },
+  {
+    "key": "sonata:wishes-of-quiet-snowfall",
+    "name": "Wishes of Quiet Snowfall",
+    "twoPieceEffect": "Glacio DMG + 10%",
+    "fivePieceEffect": "Inflicting Glacio Chafe on enemies increases Glacio DMG dealt by bonus for bonuss. The Resonator gains the Snowfall effect for bonuss, which can be triggered once every bonuss. While Snowfall is active:- Dealing Resonance Liberation DMG removes Snowfall and increases the Resonator's Crit. Rate by bonus for bonuss. While the effect is active, dealing Resonance Liberation DMG extends its duration by bonuss, triggered once every bonuss, up to bonus times.- Casting Outro Skill removes Snowfall and grants bonus Glacio DMG Bonus to the incoming Resonator for bonuss.When Snowfall is removed, only one of the effects above can be triggered.",
+    "color": "#06B6D4",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriIceA1.webp"
+  },
+  {
+    "key": "sonata:pact-of-neonlight-leap",
+    "name": "Pact of Neonlight Leap",
+    "twoPieceEffect": "Spectro DMG + 10%",
+    "fivePieceEffect": "Casting Outro Skill increases the ATK of the incoming Resonator who casts Intro Skill by bonus. Each point of Tune Break Boost the incoming Resonator has additionally increases their ATK by bonus, up to bonus. This effect lasts for bonuss, or until the Resonator is switched out.",
+    "color": "#FCD34D",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriLightWeakness.webp"
+  },
+  {
+    "key": "sonata:rite-of-gilded-revelation",
+    "name": "Rite of Gilded Revelation",
+    "twoPieceEffect": "Spectro DMG + 10%",
+    "fivePieceEffect": "Dealing Basic Attack DMG increases Spectro DMG by bonus for bonuss, stacking up to bonus times. With bonus stacks, casting Resonance Liberation grants bonus Basic Attack DMG Bonus.",
+    "color": "#FBBF24",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriAttackWeakness.webp"
+  },
+  {
+    "key": "sonata:sound-of-true-name",
+    "name": "Sound of True Name",
+    "twoPieceEffect": "Aero DMG + 10%",
+    "fivePieceEffect": "Dealing Echo Skill DMG to enemies increases the Resonator's Echo Skill Crit. Rate by bonus, and grants bonus Aero DMG Bonus for bonuss.",
+    "color": "#22C55E",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriWindVision.webp"
+  },
+  {
+    "key": "sonata:reel-of-spliced-memories",
+    "name": "Reel of Spliced Memories",
+    "twoPieceEffect": "ATK + 10%",
+    "fivePieceEffect": "Inflicting Tune Rupture - Shifting or Tune Strain - Shifting on enemies increases the Tune Break Boost of Resonators in the team by bonus for bonuss. Effects of the same name do not stack.",
+    "color": "#A3E635",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriSupport1.webp"
+  },
+  {
+    "key": "sonata:trailblazing-star",
+    "name": "Trailblazing Star",
+    "twoPieceEffect": "Fusion DMG + 10%",
+    "fivePieceEffect": "Inflicting Fusion Burst or Tune Rupture - Shifting increases the Resonator's Crit. Rate by bonus and grants bonus Fusion DMG Bonus for bonuss.",
+    "color": "#FB923C",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriFireA1.webp"
+  },
+  {
+    "key": "sonata:shadow-of-shattered-dreams",
+    "name": "Shadow of Shattered Dreams",
+    "twoPieceEffect": "Inflicting Hack - Shifting on the target grants 10% Basic Attack DMG Bonus and Heavy Attack DMG Bonus for 10%s.",
+    "fivePieceEffect": "5-Piece Effect",
+    "color": "#C026D3",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriAdam.webp"
+  },
+  {
+    "key": "sonata:song-of-feathered-trace",
+    "name": "Song of Feathered Trace",
+    "twoPieceEffect": "Energy Regen + 10%",
+    "fivePieceEffect": "Upon inflicting Havoc Bane, gain Xuanling's Feather, which grants a bonus increase in Crit. Rate and bonus increase in Heavy Attack DMG Bonus to the Resonator, lasting bonuss.Upon inflicting Glacio Chafe, gain Chongming's Feather, which grants a bonus increase in ATK to Resonators in the team for every bonus of the Resonator's Energy Regen, up to bonus, lasting bonuss.",
+    "color": "#8B5CF6",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriYangyang.webp"
+  },
+  {
+    "key": "sonata:lamp-of-nether-road",
+    "name": "Lamp of Nether Road",
+    "twoPieceEffect": "HP + 10%",
+    "fivePieceEffect": "Upon gaining a Shield, gain bonus increase in Crit. Rate for bonuss, max bonus stacks. This effect can be triggered every bonuss. At max stacks, gain bonus Fusion DMG Bonus.",
+    "color": "#EF4444",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriJingran.webp"
+  },
+  {
+    "key": "sonata:flash-of-electric-reflection",
+    "name": "Flash of Electric Reflection",
+    "twoPieceEffect": "Electro DMG + 10%",
+    "fivePieceEffect": "When the Resonator inflicts Electro Flare on enemies, they gain the following effects: Gain bonus Electro DMG Bonus for bonuss. While this effect is active, casting Outro Skill grants the incoming Resonator bonus Electro DMG Bonus for bonuss.",
+    "color": "#A855F7",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriThunderError.webp"
+  },
+  {
+    "key": "sonata:heart-of-evil-s-purge",
+    "name": "Heart of Evil's Purge",
+    "twoPieceEffect": "Aero DMG + 10%",
+    "fivePieceEffect": "Inflicting Tune Strain - Shifting increases Crit. DMG by bonus and Aero DMG Bonus bonus for bonuss.",
+    "color": "#14B8A6",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriQingxiao.webp"
+  },
+  {
+    "key": "sonata:heart-of-sworn-vigil",
+    "name": "Heart of Sworn Vigil",
+    "twoPieceEffect": "Electro DMG + 10%",
+    "fivePieceEffect": "Inflicting Electro Flare on the target, obtaining Unison, or triggering Unison Response increases the Resonator's Crit. Rate by bonus and grants them bonus Electro DMG for bonuss.",
+    "color": "#818CF8",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriXin.webp"
+  },
+  {
+    "key": "sonata:flower-of-tinged-yearning",
+    "name": "Flower of Tinged Yearning",
+    "twoPieceEffect": "Healing + 10%",
+    "fivePieceEffect": "Healing a Resonator in the team increases the ATK of all Resonators in the team by bonus for bonuss. Effects of the same name cannot be stacked. While the effect is active, if the Resonator gains Unison or triggers Unison Response, their ATK is further increased by bonus.",
+    "color": "#EC4899",
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementAttri/T_IconElementAttriCureA.webp"
+  }
+]

@@ -1,0 +1,172 @@
+import type { ElementType, WeaponType, Rarity } from "./types";
+
+export type PrydwenTier = "T0" | "T0.5" | "T1" | "T1.5" | "T2" | "T3";
+export type PrydwenValueTier = "SS" | "S" | "A" | "B";
+export type PrydwenGameMode = "toa" | "whiwa"; // Tower of Adversity, Whimpering Wastes
+export type PrydwenRole = "main_dps" | "sub_dps" | "support" | "hybrid";
+export type RegionKey = "asia" | "america" | "europe";
+
+export interface PrydwenBannerRegion {
+  endDateIso: string;
+  utcOffset: string;
+  label: string;
+}
+
+export interface PrydwenMainBanner {
+  characterId: string;
+  name: string;
+  title: string;
+  element: ElementType;
+  weaponType: WeaponType;
+  rarity: Rarity;
+  isDebut: boolean;
+  image: string;
+  fallbackImage?: string;
+  signatureWeapon: {
+    name: string;
+    type: WeaponType;
+    rarity: Rarity;
+    icon?: string;
+  };
+  briefDescription?: string;
+}
+
+export interface PrydwenRerunBanner {
+  characterId: string;
+  name: string;
+  title: string;
+  element: ElementType;
+  weaponType: WeaponType;
+  rarity: Rarity;
+  image: string;
+  fallbackImage?: string;
+  signatureWeapon: {
+    name: string;
+    type: WeaponType;
+    rarity: Rarity;
+    icon?: string;
+  };
+}
+
+export interface PrydwenFourStarRateUp {
+  characterId: string;
+  name: string;
+  element: ElementType;
+  weaponType: WeaponType;
+  rarity: 4;
+  image: string;
+}
+
+export interface PrydwenUpcomingBanner {
+  id: string;
+  name: string;
+  rarity: 5;
+  isNew: boolean;
+  expectedPatch: string;
+  expectedStart: string;
+  description: string;
+  featuredRateUp: string;
+  image: string;
+  transformStyle?: string;
+}
+
+export interface PrydwenBannersData {
+  version: string;
+  phase: string;
+  startDate: string;
+  endDate: string;
+  announcementNotice: string;
+  mainBanner: PrydwenMainBanner;
+  rerunBanners: PrydwenRerunBanner[];
+  fourStars: PrydwenFourStarRateUp[];
+  regions: Record<RegionKey, PrydwenBannerRegion>;
+  upcomingBanners: PrydwenUpcomingBanner[];
+  upcomingPreview?: {
+    version: string;
+    phase: string;
+    characters: string[];
+    description: string;
+  };
+}
+
+export interface PrydwenTierCharacter {
+  characterId: string;
+  name: string;
+  element: ElementType;
+  weaponType: WeaponType;
+  rarity: Rarity;
+  tier: PrydwenTier;
+  recommendedSequence: string; // e.g. "S0", "S1", "S6"
+  role: PrydwenRole;
+  image?: string;
+  ratingSummary: string;
+}
+
+export interface PrydwenTierListData {
+  version: string;
+  lastUpdated: string;
+  modes: {
+    toa: {
+      name: string;
+      characters: PrydwenTierCharacter[];
+    };
+    whiwa: {
+      name: string;
+      characters: PrydwenTierCharacter[];
+    };
+  };
+}
+
+export interface PrydwenTeamSlot {
+  characterId: string;
+  name: string;
+  element: ElementType;
+  weaponType: WeaponType;
+  role: "Main DPS" | "Sub DPS" | "Sustain / Buffer";
+  sequenceRecommendation: string;
+  image?: string;
+  spares?: {
+    characterId: string;
+    name: string;
+    element: ElementType;
+  }[];
+}
+
+export interface PrydwenTeamComposition {
+  id: string;
+  name: string;
+  tier: "T0" | "T0.5" | "T1" | "T2";
+  elementFocus: ElementType;
+  slots: [PrydwenTeamSlot, PrydwenTeamSlot, PrydwenTeamSlot];
+  synergyScore: number;
+  rotationSummary: string;
+  strengths: string[];
+  optimalMode: string;
+}
+
+export interface PrydwenTeamTierListData {
+  version: string;
+  lastUpdated: string;
+  teams: PrydwenTeamComposition[];
+}
+
+export interface PrydwenValueTierItem {
+  characterId: string;
+  name: string;
+  element: ElementType;
+  weaponType: WeaponType;
+  rarity: Rarity;
+  tier: PrydwenValueTier;
+  investmentTier: "Low" | "Medium" | "High";
+  f2pFriendly: boolean;
+  pullPriority: "Must Pull" | "High Priority" | "Niche / Luxury" | "Situational";
+  roleVersatility: string;
+  futureProofing: string;
+  pullVerdict: string;
+}
+
+export interface PrydwenValueTierListData {
+  version: string;
+  lastUpdated: string;
+  items: PrydwenValueTierItem[];
+}

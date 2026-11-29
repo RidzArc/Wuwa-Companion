@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./typography.css";
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  --color-element-glacio: var(--element-glacio);
+  --color-element-fusion: var(--element-fusion);
+  --color-element-electro: var(--element-electro);
+  --color-element-aero: var(--element-aero);
+  --color-element-spectro: var(--element-spectro);
+  --color-element-havoc: var(--element-havoc);
+
+  --radius-card: var(--radius-card);
+  --radius-control: var(--radius-control);
+}
+
+/* Base custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-hover);
+}
+
+/* Kuro guide HTML can contain inline dark text colors (e.g. Cartethyia's weapon analysis
+   uses style="color: rgb(0, 0, 0);"). Force readable light text across injected guide HTML. */
+.kuro-guide-html,
+.kuro-guide-html * {
+  color: #b8aea0 !important;
+}

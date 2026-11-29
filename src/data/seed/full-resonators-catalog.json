@@ -1,0 +1,1161 @@
+[
+  {
+    "id": "resonator:aemeath",
+    "roleGbId": "1210",
+    "name": "Aemeath",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/5a3397804e89114246e0a908c1a754b1.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/5a3397804e89114246e0a908c1a754b1.png",
+    "skillDisplay": "Basic Combo：Intro Skill→Echo Skill→Basic Attack*2→Resonance Skill→Resonance Liberation→Basic Attack*3→Resonance Skill→Basic Attack*3→Resonance Skill→Heavy Attack→Resonance Liberation/Resonance Skill→Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_53_UI.webp"
+  },
+  {
+    "id": "resonator:augusta",
+    "roleGbId": "1306",
+    "name": "Augusta",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/359c1bbf33fa9be011924f70565f913c.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/359c1bbf33fa9be011924f70565f913c.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Heavy Attack → Resonance Skill → Heavy Attack → Resonance Liberation → Resonance Skill*3 → Hold - Resonance Skill → Basic Attack*7 → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_51_UI.webp"
+  },
+  {
+    "id": "resonator:brant",
+    "roleGbId": "1206",
+    "name": "Brant",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/12af3a43a139b880f2f538677170f066.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/12af3a43a139b880f2f538677170f066.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Hold - Basic Attack → Resonance Skill → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_44_UI.webp"
+  },
+  {
+    "id": "resonator:calcharo",
+    "roleGbId": "1301",
+    "name": "Calcharo",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/26174bff9a90260842db44a840da1525.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/26174bff9a90260842db44a840da1525.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Heavy Attack → Basic Attack*4 → Resonance Skill → Basic Attack → Heavy Attack → Basic Attack*4 → Dodge → Basic Attack → Heavy Attack",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_18_UI.webp"
+  },
+  {
+    "id": "resonator:camellya",
+    "roleGbId": "1603",
+    "name": "Camellya",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c4cb80b5c5cfe32ba1308f10dd509e1d.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/c4cb80b5c5cfe32ba1308f10dd509e1d.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Hold - Basic Attack → Enhanced Resonance Skill → Hold - Basic Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_29_UI.webp"
+  },
+  {
+    "id": "resonator:cantarella",
+    "roleGbId": "1607",
+    "name": "Cantarella",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c529907cec256dc427728b03f491b179.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/c529907cec256dc427728b03f491b179.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill → Resonance Liberation → Heavy Attack → Resonance Skill → Echo Skill → Basic Attack*3 → Resonance Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_34_UI.webp"
+  },
+  {
+    "id": "resonator:carlotta",
+    "roleGbId": "1107",
+    "name": "Carlotta",
+    "rarity": 5,
+    "element": "Glacio",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/625ace038419ed5f732b60e0fa60d00a.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill*2 → Basic Attack → Basic Attack*3 → Heavy Attack → Resonance Liberation → Basic Attack*4 → Resonance Skill*2 → Resonance Liberation*4 → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_32_UI.webp"
+  },
+  {
+    "id": "resonator:cartethyia",
+    "roleGbId": "1409",
+    "name": "Cartethyia",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba71005399dfcad6ff518511069c6047.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/ba71005399dfcad6ff518511069c6047.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*4 → Resonance Skill → Basic Attack → Echo Skill → Resonance Liberation → Basic Attack*5 → Resonance Skill*2 → Basic Attack*3 → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_40_UI.webp"
+  },
+  {
+    "id": "resonator:changli",
+    "roleGbId": "1205",
+    "name": "Changli",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/6b08d1da05d2ce8bf65033419bd3ab90.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/6b08d1da05d2ce8bf65033419bd3ab90.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Jump → Plunging Attack → Basic Attack*2 → Basic Attack → Resonance Skill → Jump → Resonance Skill → Basic Attack → Heavy Attack → Resonance Liberation → Heavy Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_26_UI.webp"
+  },
+  {
+    "id": "resonator:chisa",
+    "roleGbId": "1508",
+    "name": "Chisa",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba81bbe33358b2f73201b58f51df43bb.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/ba81bbe33358b2f73201b58f51df43bb.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Resonance Liberation → Resonance Skill → Basic Attack*4 → Enhanced Resonance Skill → Hold - Basic Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_57_UI.webp"
+  },
+  {
+    "id": "resonator:ciaccona",
+    "roleGbId": "1407",
+    "name": "Ciaccona",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/716270ae8422a47578106b2b9cd0f74d.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/716270ae8422a47578106b2b9cd0f74d.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*4 → Dodge → Basic Attack*4 → Resonance Skill → Enhanced Basic Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_37_UI.webp"
+  },
+  {
+    "id": "resonator:denia",
+    "roleGbId": "1211",
+    "name": "Denia",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/7cd3a060b03a576b87151cadde4434f5.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/7cd3a060b03a576b87151cadde4434f5.png",
+    "skillDisplay": "Basic Combo：Intro Skill→Basic Attack*1→Resonance Skill→Resonance Liberation→Basic Attack*4→Resonance Skill*2→Resonance Liberation→Echo Skill→Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_64_UI.webp"
+  },
+  {
+    "id": "resonator:encore",
+    "roleGbId": "1203",
+    "name": "Encore",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/52f422d633124cf6e287e57dda5cb98f.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/52f422d633124cf6e287e57dda5cb98f.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill → Enhanced Resonance Skill → Resonance Liberation → Resonance Skill → Basic Attack*4 → Resonance Skill → Basic Attack*4 → Resonance Skill → Basic Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_8_UI.webp"
+  },
+  {
+    "id": "resonator:galbrena",
+    "roleGbId": "1208",
+    "name": "Galbrena",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f23be01a357c1bde4424317b9b07e876.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/f23be01a357c1bde4424317b9b07e876.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Heavy Attack → Dodge → Resonance Skill → Echo Skill → Resonance Liberation → Basic Attack → Resonance Skill → Basic Attack*4 → Basic Attack*3 → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_55_UI.webp"
+  },
+  {
+    "id": "resonator:hiyuki",
+    "roleGbId": "1108",
+    "name": "Hiyuki",
+    "rarity": 5,
+    "element": "Glacio",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/cca7f28cb5e35e396e2f027394780b9a.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/cca7f28cb5e35e396e2f027394780b9a.png",
+    "skillDisplay": "Basic Combo：Intro Skill→Echo Skill→Heavy Attack→Resonance Liberation→Resonance Skill*2→Normal Attack*5→Dodge→Basic Attack*3→Enhanced Heavy Attack→Hold - Resonance Liberation→Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_67_UI.webp"
+  },
+  {
+    "id": "resonator:hsin",
+    "roleGbId": "1311",
+    "name": "Hsin",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/2bd0b218329cc047e2b294056dcc5181/0e707e81e4a7c7b133dbf5c962baeed0.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/7b5a66c0c4ca3336063357e160453fa3/0e707e81e4a7c7b133dbf5c962baeed0.png",
+    "skillDisplay": "Basic Combo：\nUnison Combo：Union Response → Basic Attack*2 → Enhanced Heavy Attack → Resonance Liberation → Union Response → Basic Attack*4 → Enhanced Heavy Attack → Resonance Liberation → Outro Skill\nElectro Flare Combo：Intro Skill → Basic Attack → Enhanced Heavy Attack → Resonance Liberation → Basic Attack → Resonance Skill → Enhanced Resonance Skill → Basic Attack*4 → Enhanced Heavy Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_75_UI.webp"
+  },
+  {
+    "id": "resonator:iuno",
+    "roleGbId": "1410",
+    "name": "Iuno",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/0b8b32ec96d68a517072c0d83846be60.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/0b8b32ec96d68a517072c0d83846be60.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Echo Skill → Jump → Basic Attack*3 → Resonance Skill*2 → Enhanced Heavy Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_48_UI.webp"
+  },
+  {
+    "id": "resonator:jianxin",
+    "roleGbId": "1405",
+    "name": "Jianxin",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/3d636a5e0efcac1ba60a70c3a238ba6d.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/3d636a5e0efcac1ba60a70c3a238ba6d.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill → Basic Attack*4 → Resonance Liberation → Hold - Basic Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_23_UI.webp"
+  },
+  {
+    "id": "resonator:jingran",
+    "roleGbId": "1212",
+    "name": "Jingran",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3b3c0d664435a2fa97373594dd68ba01/7ba64e1c268d88cf24c5e6e63f7449a3.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/a424a39132444fd097ba1a57f3588a2a/7ba64e1c268d88cf24c5e6e63f7449a3.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Hold - Heavy Attack →  Resonance Skill → Hold - Heavy Attack →  Resonance Skill →  Hold - Heavy Attack → Basic Attack*3 →  Hold - Heavy Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_74_UI.webp"
+  },
+  {
+    "id": "resonator:jinhsi",
+    "roleGbId": "1304",
+    "name": "Jinhsi",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/f0f853fc28b06aab285db5ab274bec52.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill*2 → Basic Attack*3 → Echo Skill → Enhanced Resonance Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_24_UI.webp"
+  },
+  {
+    "id": "resonator:jiyan",
+    "roleGbId": "1404",
+    "name": "Jiyan",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/dfed76d9925a4a98924242b231e236cc.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/dfed76d9925a4a98924242b231e236cc.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Resonance Skill → Hold - Basic Attack →Resonance Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_11_UI.webp"
+  },
+  {
+    "id": "resonator:lily",
+    "roleGbId": "1512",
+    "name": "Lily",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.8",
+    "roleTags": [
+      "Support"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/a8dfb8a5fca67d2590e31e2b031bd971/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/f1ef1026ebbfcfb125c8cfe4b63de8ad/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*2 → Enhanced Heavy Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.webp"
+  },
+  {
+    "id": "resonator:lingyang",
+    "roleGbId": "1104",
+    "name": "Lingyang",
+    "rarity": 5,
+    "element": "Glacio",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/a5c8de9c8a8d60b02481274bc7f05671.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/a5c8de9c8a8d60b02481274bc7f05671.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Echo Skill → Basic Attack → Resonance Skill → Basic Attack *5 → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_14_UI.webp"
+  },
+  {
+    "id": "resonator:lucilla",
+    "roleGbId": "1109",
+    "name": "Lucilla",
+    "rarity": 5,
+    "element": "Glacio",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/63f36b9a6b6602c22ac8055fbaa367b6/77e6b7f90219f64bba05731581f5090f.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/5b6fdcf9c649468d04fdd5a5ec4d7675/77e6b7f90219f64bba05731581f5090f.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Hold - Resonance Skill → Resonance Liberation → Hold - Basic Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_66_UI.webp"
+  },
+  {
+    "id": "resonator:lucy",
+    "roleGbId": "1511",
+    "name": "Lucy",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/b7ee163d2126c08e328d59c8f2d84469.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/55b3b96fcdfc9942bff4bf963ce2bf96/b7ee163d2126c08e328d59c8f2d84469.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Resonance Skill*2 → Basic Attack*4 → Enhanced Resonance Skill → Enhanced Basic Attack*4 → Enhanced Heavy Attack*2 → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_68_UI.webp"
+  },
+  {
+    "id": "resonator:lupa",
+    "roleGbId": "1207",
+    "name": "Lupa",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/fe170cf89d5648970e857b721bb117f8.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/fe170cf89d5648970e857b721bb117f8.png",
+    "skillDisplay": "Basic Combo：Resonance Skill*2 → Resonance Liberation → Resonance Skill → Echo Skill → Basic Attack*5 → Resonance Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_46_UI.webp"
+  },
+  {
+    "id": "resonator:luuk-herssen",
+    "roleGbId": "1510",
+    "name": "Luuk Herssen",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/53996829319d425f877060d282523896.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/53996829319d425f877060d282523896.png",
+    "skillDisplay": "Basic Combo：Intro Skill→Basic Attack*2→Resonance Skill→Basic Attack*4→Resonance Skill→Basic Attack*4→Resonance Skill→Basic Attack→Resonance Liberation→Echo Skill→Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_54_UI.webp"
+  },
+  {
+    "id": "resonator:lynae",
+    "roleGbId": "1509",
+    "name": "Lynae",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/acd70405164cb93b7dffe29fb3f6acb8.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/acd70405164cb93b7dffe29fb3f6acb8.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Resonance Skill → Hold - Basic Attack (Charge) → Jump*3 → Enhanced Resonance Skill/Basic Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_60_UI.webp"
+  },
+  {
+    "id": "resonator:mornye",
+    "roleGbId": "1209",
+    "name": "Mornye",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/34bf12f0ca96c0ad5bbfd06f57f8e564.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/34bf12f0ca96c0ad5bbfd06f57f8e564.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill → Basic Attack*3 → Heavy Attack → Resonance Liberation → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_61_UI.webp"
+  },
+  {
+    "id": "resonator:phoebe",
+    "roleGbId": "1506",
+    "name": "Phoebe",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/b18600fa14f98402ba75b5661494b3ee.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/b18600fa14f98402ba75b5661494b3ee.png",
+    "skillDisplay": "Basic Combo：\nSupport Combo：Hold - Resonance Skill → Basic Attack*3 → Heavy Attack → Basic Attack*3 → Heavy Attack → Resonance Liberation → Echo Skill → Outro Skill\nDPS Combo：Hold - Basic Attack → Basic Attack*3 → Heavy Attack → Basic Attack*3 → Heavy Attack → Basic Attack*3 → Heavy Attack → Basic Attack*3 → Heavy Attack → Resonance Liberation → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_45_UI.webp"
+  },
+  {
+    "id": "resonator:phrolova",
+    "roleGbId": "1608",
+    "name": "Phrolova",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/246a6e7486ae99e97fb5f9f1e28bf5c2.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/246a6e7486ae99e97fb5f9f1e28bf5c2.png",
+    "skillDisplay": "Basic Combo：Resonance Skill*2 → Basic Attack*3 → Enhanced Basic Attack → Basic Attack*3 → Enhanced Basic Attack → Echo Skill → Heavy Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_41_UI.webp"
+  },
+  {
+    "id": "resonator:qingxiao",
+    "roleGbId": "1413",
+    "name": "Qingxiao",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/01096f1f2c9f8e865a4054b6ec9d48e8/2403117c01187d1932832b3a7069c255.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/ae6148e817054bbde62330258e9b6d86/2403117c01187d1932832b3a7069c255.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*5 → Resonance Skill → Hold - Basic Attack → Enhanced Heavy Attack → Resonance Liberation → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_73_UI.webp"
+  },
+  {
+    "id": "resonator:qiuyuan",
+    "roleGbId": "1411",
+    "name": "Qiuyuan",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/d5e2a4a3f93538f69107a2ee95222de4.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/d5e2a4a3f93538f69107a2ee95222de4.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Resonance Liberation → Resonance Skill → Basic Attack*2 → Hold - Basic Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_56_UI.webp"
+  },
+  {
+    "id": "resonator:rebecca",
+    "roleGbId": "1308",
+    "name": "Rebecca",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/12f4a3c1249a4d44190e7757b314ac53.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/55b3b96fcdfc9942bff4bf963ce2bf96/12f4a3c1249a4d44190e7757b314ac53.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Basic Attack*5/Hold - Basic Attack → Heavy Attack → Enhanced Heavy Attack → Resonance Liberation → Basic Attack*2 → Enhanced Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_69_UI.webp"
+  },
+  {
+    "id": "resonator:roccia",
+    "roleGbId": "1606",
+    "name": "Roccia",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/8c0be7d51ff69ecaf9f6dd6a8825f804.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/8c0be7d51ff69ecaf9f6dd6a8825f804.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack → Resonance Liberation → Resonance Skill → Basic Attack*3 → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_33_UI.webp"
+  },
+  {
+    "id": "resonator:rover-aero",
+    "roleGbId": "1408",
+    "name": "Rover: Aero",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e2d9a74d8323aed853d6a1e999a9a56b.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/e2d9a74d8323aed853d6a1e999a9a56b.png",
+    "skillDisplay": "Basic Combo：Intro Skill→Basic Attack*2 → Resonance Liberation → Resonance Skill → Basic Attack*3 → Enhanced Resonance Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp"
+  },
+  {
+    "id": "resonator:rover-electro",
+    "roleGbId": "1309",
+    "name": "Rover: Electro",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/7bb61d835380e06fad688a778964e88a.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/55b3b96fcdfc9942bff4bf963ce2bf96/7bb61d835380e06fad688a778964e88a.png",
+    "skillDisplay": "Basic Combo：\nSupport Combo：Intro Skill → Resonance Skill → Basic Attack*5 → Enhanced Resonance Skill → Resonance Liberation → Outro Skill\nDPS Combo：Intro Skill → Resonance Skill → Basic Attack*5 → Hold - Enhanced Resonance Skill → Resonance Liberation → Resonance Skill*7 → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp"
+  },
+  {
+    "id": "resonator:rover-havoc",
+    "roleGbId": "1604",
+    "name": "Rover: Havoc",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/7352939906e901a783483aa9abfdc738.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/7352939906e901a783483aa9abfdc738.png",
+    "skillDisplay": "Basic Combo：Intro Skill→Resonance Skill → Basic Attack*4 → Heavy Attack → Enhanced Basic Attack → Enhanced Resonance Skill → Resonance Liberation",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_5_UI.webp"
+  },
+  {
+    "id": "resonator:rover-spectro",
+    "roleGbId": "1502",
+    "name": "Rover: Spectro",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ebc1ec3a5f3ce13058390564e0513cd3.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/ebc1ec3a5f3ce13058390564e0513cd3.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Enhanced Resonance Skill → Basic Attack*2 → Echo Skill → Resonance Liberation → Heavy Attack → Enhanced Resonance Skill → Basic Attack*2 → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_4_UI.webp"
+  },
+  {
+    "id": "resonator:shorekeeper",
+    "roleGbId": "1505",
+    "name": "Shorekeeper",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Rectifier",
+    "baseHp": 11800,
+    "baseAtk": 320,
+    "baseDef": 1250,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Support"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/890adae97f3ec5f380008a743cbbc563.png",
+    "skillDisplay": "Basic Combo：Basic Attack*5 → Heavy Attack → Resonance Skill → Echo Skill → Basic Attack*5 → Heavy Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_28_UI.webp"
+  },
+  {
+    "id": "resonator:sigrika",
+    "roleGbId": "1412",
+    "name": "Sigrika",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/a3b0035d8d82501df8c7f8fd5591fb39.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/a3b0035d8d82501df8c7f8fd5591fb39.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*3 → Basic Attack/Resonance Skill→ Echo Skill → Enhanced Heavy Attack → Resonance Liberation → Basic Attack*3 → Basic Attack / Resonance Skill → Enhanced Heavy Attack→ Enhanced Resonance Skill→Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_65_UI.webp"
+  },
+  {
+    "id": "resonator:suisui",
+    "roleGbId": "1110",
+    "name": "Suisui",
+    "rarity": 5,
+    "element": "Glacio",
+    "weaponType": "Rectifier",
+    "baseHp": 11800,
+    "baseAtk": 320,
+    "baseDef": 1250,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Support"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/5776bc9b9fe180db76ecf76add47bf44/6941a971665e80a206db56b0ad3c59b7.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/a86ded28e834a8be7a7a8b74c2ce7bfa/6941a971665e80a206db56b0ad3c59b7.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Plunging Attack → Enhanced Basic Attack*4 → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_71_UI.webp"
+  },
+  {
+    "id": "resonator:suoming",
+    "roleGbId": "1312",
+    "name": "Suoming",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/47b38add35af39ee8218fe1733ab4d54/54fd2e32125570d522a2215931905740.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/6c8e198aa4a055604c1f15b1e8a05b66/54fd2e32125570d522a2215931905740.png",
+    "skillDisplay": "Basic Combo：\nUnison Combo：Intro Skill → Resonance Liberation → Union Response → Basic Attack*3 → Enhanced Resonance Skill → Hold - Heavy Attack → Outro Skill\nDPS Combo：Intro Skill → Resonance Liberation → Resonance Skill → Basic Attack*5 → Enhanced Resonance Skill → Hold - Heavy Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_76_UI.webp"
+  },
+  {
+    "id": "resonator:verina",
+    "roleGbId": "1503",
+    "name": "Verina",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Rectifier",
+    "baseHp": 11800,
+    "baseAtk": 320,
+    "baseDef": 1250,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Support"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/deb60fc64c2de8328301b889518f593f.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/deb60fc64c2de8328301b889518f593f.png",
+    "skillDisplay": "Basic Attack*5 → Resonance Skill → Jump → Basic Attack *3 → Echo Skill → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_3_UI.webp"
+  },
+  {
+    "id": "resonator:xiangli-yao",
+    "roleGbId": "1305",
+    "name": "Xiangli Yao",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/1395ae6839b12de38062b75d2fd9d25f.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/1395ae6839b12de38062b75d2fd9d25f.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Resonance Skill → Plunging Attack → Resonance Skill → Basic Attack*3 → Resonance Skill → Resonance Liberation → Basic Attack → Resonance Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_25_UI.webp"
+  },
+  {
+    "id": "resonator:yangyang-xuanling",
+    "roleGbId": "1610",
+    "name": "Yangyang: Xuanling",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/605b547fe33aa6a8ffd6db8c94e24ada.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/55b3b96fcdfc9942bff4bf963ce2bf96/605b547fe33aa6a8ffd6db8c94e24ada.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Hold - Basic Attack → Enhanced Resonance Skill → Hold - Heavy Attack → Resonance Liberation → Enhanced Resonance Skill → Hold - Heavy Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_70_UI.webp"
+  },
+  {
+    "id": "resonator:yinlin",
+    "roleGbId": "1302",
+    "name": "Yinlin",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/628f4043213e83a3ba475bad8907f5b8.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/628f4043213e83a3ba475bad8907f5b8.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill → Basic Attack*4 → Resonance Skill → Heavy Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_17_UI.webp"
+  },
+  {
+    "id": "resonator:zani",
+    "roleGbId": "1507",
+    "name": "Zani",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e0d01f1b2ae2b6adfd257c349484d292.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/e0d01f1b2ae2b6adfd257c349484d292.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*3 → Enhanced Resonance Skill → Resonance Liberation → Basic Attack*6 → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_38_UI.webp"
+  },
+  {
+    "id": "resonator:zhezhi",
+    "roleGbId": "1105",
+    "name": "Zhezhi",
+    "rarity": 5,
+    "element": "Glacio",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c8f2296790674a0b95dd8b328a10f448.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/c8f2296790674a0b95dd8b328a10f448.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*4 → Resonance Skill → Basic Attack → Resonance Skill*3 → Resonance Liberation → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_27_UI.webp"
+  },
+  {
+    "id": "resonator:aalto",
+    "roleGbId": "1403",
+    "name": "Aalto",
+    "rarity": 4,
+    "element": "Aero",
+    "weaponType": "Pistols",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/3fbfcf454c32a1b6d81aa5fd20ac90a4.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/3fbfcf454c32a1b6d81aa5fd20ac90a4.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Resonance Skill → Basic Attack*5 → Dodge → Basic Attack → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_12_UI.webp"
+  },
+  {
+    "id": "resonator:baizhi",
+    "roleGbId": "1103",
+    "name": "Baizhi",
+    "rarity": 4,
+    "element": "Glacio",
+    "weaponType": "Rectifier",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Support"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/a47bcae3046ffd93badb14bfa62ca24c.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/a47bcae3046ffd93badb14bfa62ca24c.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Basic Attack*4 → Resonance Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_6_UI.webp"
+  },
+  {
+    "id": "resonator:buling",
+    "roleGbId": "1307",
+    "name": "Buling",
+    "rarity": 4,
+    "element": "Electro",
+    "weaponType": "Sword",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/2fdb664642d57f6fe3a444c595821059.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/2fdb664642d57f6fe3a444c595821059.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*4 → Hold - Basic Attack → Resonance Skill → Basic Attack → Hold - Basic Attack → Resonance Liberation",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_58_UI.webp"
+  },
+  {
+    "id": "resonator:chixia",
+    "roleGbId": "1202",
+    "name": "Chixia",
+    "rarity": 4,
+    "element": "Fusion",
+    "weaponType": "Pistols",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e05a962eda74b62db0f8ada80845e1c4.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/e05a962eda74b62db0f8ada80845e1c4.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill → Hold - Resonance Skill → Basic Attack → Basic Attack*8 → Hold - Resonance Skill → Basic Attack → Resonance Liberation → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_2_UI.webp"
+  },
+  {
+    "id": "resonator:danjin",
+    "roleGbId": "1602",
+    "name": "Danjin",
+    "rarity": 4,
+    "element": "Havoc",
+    "weaponType": "Sword",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/5b341b6f1c5e1f43640081bed20ef61c.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/5b341b6f1c5e1f43640081bed20ef61c.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill*2 → Basic Attack*2 → Resonance Skill*2 → Basic Attack*3 → Resonance Skill*3 → Heavy Attack → Resonance Liberation",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_10_UI.webp"
+  },
+  {
+    "id": "resonator:lumi",
+    "roleGbId": "1504",
+    "name": "Lumi",
+    "rarity": 4,
+    "element": "Electro",
+    "weaponType": "Broadblade",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/16d26d0d0948c1242774840c50601c97.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/16d26d0d0948c1242774840c50601c97.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Resonance Skill → Basic Attack*3 → Resonance Skill → Dodge/Move → Resonance Skill → Basic Attack*3 → Resonance Liberation",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_30_UI.webp"
+  },
+  {
+    "id": "resonator:mortefi",
+    "roleGbId": "1204",
+    "name": "Mortefi",
+    "rarity": 4,
+    "element": "Fusion",
+    "weaponType": "Pistols",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/50a37085725e57ca1904015e848d5d07.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/50a37085725e57ca1904015e848d5d07.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Resonance Skill*2 → Basic Attack*5 → Resonance Skill → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_13_UI.webp"
+  },
+  {
+    "id": "resonator:sanhua",
+    "roleGbId": "1102",
+    "name": "Sanhua",
+    "rarity": 4,
+    "element": "Glacio",
+    "weaponType": "Sword",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/016f91853740e75f2548041f7b86db3b.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/016f91853740e75f2548041f7b86db3b.png",
+    "skillDisplay": "Basic Combo：Basic Attack*2 → Resonance Skill → Hold - Basic Attack (Charge) → Resonance Liberation → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_7_UI.webp"
+  },
+  {
+    "id": "resonator:taoqi",
+    "roleGbId": "1601",
+    "name": "Taoqi",
+    "rarity": 4,
+    "element": "Havoc",
+    "weaponType": "Broadblade",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Support"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/80e25dc73edb84d45d2ca8a60a01ec6b.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/80e25dc73edb84d45d2ca8a60a01ec6b.png",
+    "skillDisplay": "Intro Skill → Basic Attack*3 → Resonance Skill → Resonance Liberation → Basic Attack*4 → Hold - Basic Attack (Charge) → Echo Skill → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_9_UI.webp"
+  },
+  {
+    "id": "resonator:yangyang",
+    "roleGbId": "1402",
+    "name": "Yangyang",
+    "rarity": 4,
+    "element": "Aero",
+    "weaponType": "Sword",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/87d919a165e38fd43355d8bbec5a3e2e.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/87d919a165e38fd43355d8bbec5a3e2e.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack → Resonance Skill → Heavy Attack → Enhanced Basic Attack → Resonance Liberation",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_1_UI.webp"
+  },
+  {
+    "id": "resonator:youhu",
+    "roleGbId": "1106",
+    "name": "Youhu",
+    "rarity": 4,
+    "element": "Glacio",
+    "weaponType": "Gauntlets",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Support"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/6b06a64f95dc353896e12377a74cb26a.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/6b06a64f95dc353896e12377a74cb26a.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Basic Attack → Resonance Skill → Basic Attack → Echo Skill → Heavy Attack → Basic Attack → Resonance Liberation → Basic Attack → Heavy Attack",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_31_UI.webp"
+  },
+  {
+    "id": "resonator:yuanwu",
+    "roleGbId": "1303",
+    "name": "Yuanwu",
+    "rarity": 4,
+    "element": "Electro",
+    "weaponType": "Gauntlets",
+    "baseHp": 9500,
+    "baseAtk": 365,
+    "baseDef": 1080,
+    "releasePatch": "3.7",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/99755b6393f1bbc4fadb4be5cb3f4d25.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/99755b6393f1bbc4fadb4be5cb3f4d25.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Resonance Skill → Basic Attack*8 → Outro Skill",
+    "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_15_UI.webp"
+  }
+]
