@@ -299,7 +299,7 @@ export function KuroSyncModal({
                     onChange={(e) => setRememberToken(e.target.checked)}
                     className="rounded border-[#2B3946] text-[#54D6CF] focus:ring-0"
                   />
-                  <span>Save session token for 1-click re-syncing</span>
+                  <span>Keep token for this browser session</span>
                 </label>
 
                 <Button

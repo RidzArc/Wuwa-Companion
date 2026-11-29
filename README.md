@@ -40,13 +40,15 @@ npm run preview
 
 The app uses a generated static RAG bundle at `src/data/seed/kb-chunks.generated.json`.
 
-To refresh it from a local `wuwa-knowledge` checkout, use the maintainer import script if it is present in your local checkout:
+Refresh options:
+- **Automated (repo):** `.github/workflows/sync-kb-bundle.yml` checks out `RidzArc/wuwa-knowledge` and runs `node scripts/import-kb-bundle.mjs ./wuwa-knowledge` on schedule/manual dispatch/repository dispatch, committing bundle changes when needed.
+- **Manual/local:** run the same import script against a local `wuwa-knowledge` checkout:
 
 ```bash
 node scripts/import-kb-bundle.mjs <path-to-wuwa-knowledge-repo>
 ```
 
-This is a manual/build-time step. The app does not fetch knowledge at runtime.
+This is a build-time/static step. The app does not fetch knowledge at runtime.
 
 ## Deploying to Vercel
 
