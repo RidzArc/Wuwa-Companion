@@ -48,7 +48,7 @@ export function KuroSyncModal({
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [tokenInput, setTokenInput] = useState("");
-  const [rememberToken, setRememberToken] = useState(true);
+  const [rememberToken, setRememberToken] = useState(false);
 
   // Flow state
   const [activeToken, setActiveToken] = useState<string>("");
@@ -58,9 +58,10 @@ export function KuroSyncModal({
   const [errorMessage, setErrorMessage] = useState("");
   const [syncResult, setSyncResult] = useState<KuroSyncResult | null>(null);
 
-  // Check saved token on mount
+  // Check saved token on mount (session-only). Remove legacy localStorage token.
   useEffect(() => {
-    const saved = localStorage.getItem("kuro_guide_jwt");
+    localStorage.removeItem("kuro_guide_jwt");
+    const saved = sessionStorage.getItem("kuro_guide_jwt");
     if (saved) {
       setActiveToken(saved);
       setTokenInput(saved);
@@ -96,7 +97,7 @@ export function KuroSyncModal({
 
       setActiveToken(jwtToken);
       if (rememberToken) {
-        localStorage.setItem("kuro_guide_jwt", jwtToken);
+        sessionStorage.setItem("kuro_guide_jwt", jwtToken);
       }
 
       // Fetch player accounts across servers
