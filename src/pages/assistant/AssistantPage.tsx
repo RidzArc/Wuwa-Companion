@@ -939,10 +939,49 @@ export function AssistantPage() {
   );
 }
 
+const ALLOWED_CHAT_IMAGE_HOSTS = new Set([
+  "api-v2.encore.moe",
+  "api.encore.moe",
+  "guide-res.aki-game.net",
+]);
+
+function isAllowedChatImageUrl(raw: string): boolean {
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" && ALLOWED_CHAT_IMAGE_HOSTS.has(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function isSafeHttpsLink(raw: string): boolean {
+  try {
+    return new URL(raw).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Lightweight, safe in-browser Markdown renderer for assistant messages
  */
 function MarkdownRenderer({ content }: { content: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const onError = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLImageElement)) return;
+      if (!el.contains(target)) return;
+      const card = target.closest(".ai-img-card");
+      if (card instanceof HTMLElement) card.style.display = "none";
+    };
+    el.addEventListener("error", onError, true);
+    return () => el.removeEventListener("error", onError, true);
+  }, [content]);
+
   const formattedHtml = useMemo(() => {
     const lines = content.split("\n");
     let inList = false;
@@ -1137,37 +1176,43 @@ function MarkdownRenderer({ content }: { content: string }) {
 
   return (
     <div
+      ref={containerRef}
       className="space-y-0.5"
       dangerouslySetInnerHTML={{ __html: formattedHtml }}
     />
   );
 }
 
+function formatInlineEscaped(escaped: string): string {
+  // Bold **text**
+  escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#F0F3F6]">$1</strong>');
+  // Italic *text*
+  escaped = escaped.replace(/\*(.*?)\*/g, '<em class="italic text-[#A1AFBC]">$1</em>');
+  // Inline code `code`
+  escaped = escaped.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-[#0D1117] text-[#54D6CF] font-mono text-[11px] border border-[#2B3946]">$1</code>');
+  return escaped;
+}
+
 function parseInlineMarkdown(text: string): string {
   let escaped = escapeHtml(text);
 
-  // Markdown images: ![alt](url) with automatic local asset fallback on load error (prioritizes splash art)
-  escaped = escaped.replace(
-    /!\[(.*?)\]\((.*?)\)/g,
-    '<div class="ai-img-card my-2.5 max-w-sm sm:max-w-md rounded-[8px] overflow-hidden border border-[#2B3946] bg-[#0D1117] shadow-lg"><img src="$2" alt="$1" class="w-full h-auto object-cover max-h-64" loading="lazy" onerror="this.closest(\'.ai-img-card\').style.display=\'none\';" /><div class="px-2.5 py-1 bg-[#151C25] text-[10px] text-[#A1AFBC] font-mono flex items-center justify-between"><span>$1</span><span class="text-[9px] text-[#54D6CF] font-semibold">Official Splash Art</span></div></div>'
-  );
+  // Markdown images: ![alt](url) - only allow known safe https hosts
+  escaped = escaped.replace(/!\[(.*?)\]\((.*?)\)/g, (_m, alt: string, url: string) => {
+    const safeAlt = escapeHtml(alt);
+    if (!isAllowedChatImageUrl(url)) return safeAlt;
+    const safeUrl = escapeHtml(url);
+    return `<div class="ai-img-card my-2.5 max-w-sm sm:max-w-md rounded-[8px] overflow-hidden border border-[#2B3946] bg-[#0D1117] shadow-lg"><img src="${safeUrl}" alt="${safeAlt}" class="w-full h-auto object-cover max-h-64" loading="lazy" /><div class="px-2.5 py-1 bg-[#151C25] text-[10px] text-[#A1AFBC] font-mono flex items-center justify-between"><span>${safeAlt}</span><span class="text-[9px] text-[#54D6CF] font-semibold">Official Splash Art</span></div></div>`;
+  });
 
-  // Markdown links: [text](url)
-  escaped = escaped.replace(
-    /\[(.*?)\]\((.*?)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-[#54D6CF] hover:underline font-bold inline-flex items-center gap-0.5">$1</a>'
-  );
+  // Markdown links: [text](url) - only allow https links
+  escaped = escaped.replace(/\[(.*?)\]\((.*?)\)/g, (_m, label: string, url: string) => {
+    const safeLabel = formatInlineEscaped(escapeHtml(label));
+    if (!isSafeHttpsLink(url)) return safeLabel;
+    const safeUrl = escapeHtml(url);
+    return `<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" class="text-[#54D6CF] hover:underline font-bold inline-flex items-center gap-0.5">${safeLabel}</a>`;
+  });
 
-  // Bold **text**
-  escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#F0F3F6]">$1</strong>');
-
-  // Italic *text*
-  escaped = escaped.replace(/\*(.*?)\*/g, '<em class="italic text-[#A1AFBC]">$1</em>');
-
-  // Inline code `code`
-  escaped = escaped.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-[#0D1117] text-[#54D6CF] font-mono text-[11px] border border-[#2B3946]">$1</code>');
-
-  return escaped;
+  return formatInlineEscaped(escaped);
 }
 
 function escapeHtml(str: string): string {

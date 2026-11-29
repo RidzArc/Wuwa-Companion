@@ -21,12 +21,25 @@ function supportsAiProxy(): Promise<boolean> {
   return aiProxySupport;
 }
 
+function isLikelyBrowserCorsError(err: unknown): boolean {
+  return err instanceof TypeError;
+}
+
 /** Route provider calls through the relay when available, avoiding browser CORS limits. */
 async function fetchAi(endpoint: string, init: RequestInit): Promise<Response> {
   if (await supportsAiProxy()) {
     return fetch(`${AI_PROXY_PATH}?target=${encodeURIComponent(endpoint)}`, init);
   }
-  return fetch(endpoint, init);
+  try {
+    return await fetch(endpoint, init);
+  } catch (err) {
+    if (isLikelyBrowserCorsError(err)) {
+      throw new Error(
+        "The AI provider blocked this browser request (likely CORS). Try another provider, a provider that allows browser requests, or local Ollama. On static Vercel deploys there is no /api/ai-proxy relay.",
+      );
+    }
+    throw err;
+  }
 }
 
 export type AIProvider = "gemini" | "openrouter" | "deepseek" | "groq" | "openai" | "ollama" | "zai" | "custom";
@@ -279,7 +292,7 @@ ${ragContextSection}`;
       model = "gemini-3.5-flash";
     }
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${encodeURIComponent(config.apiKey.trim())}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`;
 
     // Extract system prompt
     const systemMsg = messages.find((m) => m.role === "system");
@@ -416,7 +429,7 @@ ${ragContextSection}`;
       model = "gemini-3.5-flash";
     }
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(config.apiKey.trim())}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
     const systemMsg = messages.find((m) => m.role === "system");
     const conversationMsgs = messages.filter((m) => m.role !== "system");

@@ -63,10 +63,30 @@ function sendJson(res: ServerResponse, status: number, body: unknown): void {
  */
 function aiProxyPlugin(): Plugin {
   const middleware = (req: IncomingMessage, res: ServerResponse, next: () => void): void => {
+    // DEV/PREVIEW ONLY: local same-origin relay for CORS-blocked AI providers.
+    // Do not deploy this as a public production relay; production uses direct browser calls.
     const requestUrl = new URL(req.url || "/", "http://localhost");
 
     if (!requestUrl.pathname.startsWith(AI_PROXY_PATH)) {
       next();
+      return;
+    }
+
+    const origin = req.headers.origin;
+    const secFetchSite = req.headers["sec-fetch-site"];
+    if (typeof origin === "string") {
+      try {
+        const originHost = new URL(origin).host;
+        if (originHost !== req.headers.host) {
+          sendJson(res, 403, { error: "Cross-origin request not allowed" });
+          return;
+        }
+      } catch {
+        sendJson(res, 403, { error: "Invalid origin" });
+        return;
+      }
+    } else if (secFetchSite === "cross-site") {
+      sendJson(res, 403, { error: "Cross-site request not allowed" });
       return;
     }
 
@@ -172,10 +192,10 @@ export default defineConfig({
   server: {
     proxy: proxyConfig,
     // Allow temporary Cloudflare quick-tunnel hostnames during local testing.
-    allowedHosts: ["localhost", "127.0.0.1", ".trycloudflare.com"],
+    allowedHosts: ["localhost", "127.0.0.1"],
   },
   preview: {
     proxy: proxyConfig,
-    allowedHosts: ["localhost", "127.0.0.1", ".trycloudflare.com"],
+    allowedHosts: ["localhost", "127.0.0.1"],
   },
 });
