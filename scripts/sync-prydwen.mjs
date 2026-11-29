@@ -6,21 +6,61 @@
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
-import { execSync } from "child_process";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SEED_DIR = path.resolve(__dirname, "../src/data/seed/prydwen");
+const BANNERS_URL = "https://www.prydwen.gg/wuthering-waves/banners";
+const UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
 
-function fetchPrydwenBannersHtml() {
+async function fetchPrydwenBannersHtml() {
   try {
-    return execSync(
-      'curl.exe -s -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36" "https://www.prydwen.gg/wuthering-waves/banners"',
-      { maxBuffer: 25 * 1024 * 1024 }
-    ).toString();
+    const res = await fetch(BANNERS_URL, {
+      headers: {
+        "user-agent": UA,
+        accept: "text/html,application/xhtml+xml",
+      },
+    });
+    if (!res.ok) {
+      const msg = `Prydwen fetch failed: ${res.status} ${res.statusText}`;
+      if (process.env.CI) throw new Error(msg);
+      console.warn(msg);
+      return null;
+    }
+    return await res.text();
   } catch (err) {
-    console.warn("Could not fetch live Prydwen page directly (fallback to offline validation):", err.message);
+    const msg = err instanceof Error ? err.message : String(err);
+    if (process.env.CI) throw new Error(msg);
+    console.warn("Could not fetch live Prydwen page directly (fallback to offline validation):", msg);
     return null;
   }
+}
+
+function isAllowedImageUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "www.prydwen.gg";
+  } catch {
+    return false;
+  }
+}
+
+function sanitizeTransformStyle(value) {
+  if (typeof value !== "string") return undefined;
+  const trimmed = value.trim();
+  if (!trimmed) return undefined;
+  // Strict CSS transform subset
+  if (!/^(translate(?:X|Y|3d)?\([^)]+\)|scale(?:X|Y)?\([^)]+\)|rotate\([^)]+\)|\s|,|\-|\.|\d|%|px)+$/i.test(trimmed)) {
+    return undefined;
+  }
+  return trimmed.slice(0, 120);
+}
+
+function sanitizeText(value, max = 120) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.replace(/\s+/g, " ").trim();
+  if (!trimmed) return null;
+  return trimmed.slice(0, max);
 }
 
 function parseUpcomingBanners(html) {
@@ -30,17 +70,20 @@ function parseUpcomingBanners(html) {
   const results = [];
   let m;
   while ((m = cardRegex.exec(html)) !== null) {
-    const slug = m[1].trim();
-    const image = m[2].trim();
-    const rawTransform = m[3].trim();
-    const name = m[4].trim();
-    const patch = m[5].trim();
-    const range = m[6].trim();
-    const details = m[7].trim();
-    const rateUp = m[8].trim();
+    const slug = sanitizeText(m[1], 80);
+    const image = sanitizeText(m[2], 500);
+    const rawTransform = sanitizeText(m[3], 200) || "";
+    const name = sanitizeText(m[4], 80);
+    const patch = sanitizeText(m[5], 40);
+    const range = sanitizeText(m[6], 80);
+    const details = sanitizeText(m[7], 300);
+    const rateUp = sanitizeText(m[8], 120);
+
+    if (!slug || !image || !name || !patch || !range || !details || !rateUp) continue;
+    if (!isAllowedImageUrl(image)) continue;
 
     const transformMatch = rawTransform.match(/transform:\s*([^;]+)/i);
-    const transformStyle = transformMatch ? transformMatch[1] : undefined;
+    const transformStyle = sanitizeTransformStyle(transformMatch ? transformMatch[1] : undefined);
 
     results.push({
       id: `upcoming-${slug}`,
@@ -52,7 +95,7 @@ function parseUpcomingBanners(html) {
       description: details,
       featuredRateUp: rateUp,
       image,
-      transformStyle,
+      ...(transformStyle ? { transformStyle } : {}),
     });
   }
   return results;
@@ -66,30 +109,30 @@ async function syncPrydwenData() {
   const rawBanners = await fs.readFile(bannersPath, "utf-8");
   const bannersData = JSON.parse(rawBanners);
 
-  // 1. Fetch live Prydwen Banners
   console.log("Fetching live banner data from Prydwen.gg...");
-  const html = fetchPrydwenBannersHtml();
+  const html = await fetchPrydwenBannersHtml();
 
   if (html) {
     const liveUpcoming = parseUpcomingBanners(html);
     if (liveUpcoming.length > 0) {
-      console.log(`✓ Successfully extracted ${liveUpcoming.length} live upcoming banners from Prydwen!`);
+      console.log(`Successfully extracted ${liveUpcoming.length} live upcoming banners from Prydwen.`);
       bannersData.upcomingBanners = liveUpcoming;
       await fs.writeFile(bannersPath, JSON.stringify(bannersData, null, 2) + "\n", "utf-8");
-      console.log(`✓ Updated ${bannersPath} dynamically.`);
+      console.log(`Updated ${bannersPath} dynamically.`);
+    } else {
+      console.warn("Prydwen fetch succeeded but zero banners parsed; keeping existing data unchanged.");
     }
   }
 
-  // 2. Validate all JSON schemas
   const requiredFiles = ["banners.json", "tier-list.json", "team-tier-list.json", "value-tier-list.json"];
   for (const file of requiredFiles) {
     const filePath = path.join(SEED_DIR, file);
     try {
       const raw = await fs.readFile(filePath, "utf-8");
       const parsed = JSON.parse(raw);
-      console.log(`✓ Validated ${file} (Version: ${parsed.version || "n/a"})`);
+      console.log(`Validated ${file} (Version: ${parsed.version || "n/a"})`);
     } catch (err) {
-      console.error(`✗ Error validating ${file}:`, err.message);
+      console.error(`Error validating ${file}:`, err.message);
       process.exit(1);
     }
   }
@@ -97,4 +140,7 @@ async function syncPrydwenData() {
   console.log("\nAll Prydwen datasets synchronized and verified successfully!");
 }
 
-syncPrydwenData().catch(console.error);
+syncPrydwenData().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
