@@ -55,11 +55,15 @@ function sendJson(res: VercelResponse, status: number, body: unknown): void {
 }
 
 function getPath(req: VercelRequest): string {
-  const raw = req.query?.path;
-  const parts = Array.isArray(raw) ? raw : raw ? [raw] : [];
-  const joined = parts.map((p) => encodeURIComponent(p)).join("/");
   const url = new URL(req.url || "/", "http://localhost");
-  return `/${joined}${url.search || ""}`;
+  let pathname = url.pathname.replace(/^\/api\/guide-server/, "");
+  if (!pathname || pathname === "/") {
+    const captured = url.searchParams.get("path");
+    if (captured) pathname = `/${captured}`;
+  }
+  url.searchParams.delete("path");
+  const qs = url.searchParams.toString();
+  return `${pathname || "/"}${qs ? `?${qs}` : ""}`;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {

@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/guide-server/:path*",
+      "destination": "/api/guide-server?path=:path*"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
