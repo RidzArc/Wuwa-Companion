@@ -12,6 +12,30 @@ const GUIDE_BASE_URL = typeof window !== "undefined" ? "/api/guide-server" : "ht
 const CLIENT_ID = "7rxmydkibzzsf12om5asjnoo";
 const CLIENT_SECRET = "32gh5r0p35ullmxrzzwk40ly";
 const PROJECT_ID = "G153";
+
+async function readGuideJson(res: Response, fallbackMessage: string): Promise<any> {
+  const contentType = res.headers.get("content-type") || "";
+  let data: any = null;
+  if (contentType.includes("application/json")) {
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+  } else {
+    try {
+      const text = await res.text();
+      data = JSON.parse(text);
+    } catch {
+      data = null;
+    }
+  }
+  if (!data || typeof data !== "object") {
+    throw new Error(`Guide server proxy is not reachable (HTTP ${res.status}). ${fallbackMessage}`);
+  }
+  return data;
+}
+
 const PRODUCT_ID = "A1838";
 const CHANNEL_ID = "18";
 
@@ -378,7 +402,7 @@ export const kuroSyncService = {
       }),
     });
 
-    const guideData = await guideRes.json();
+    const guideData = await readGuideJson(guideRes, "Check the deployment.");
     if (guideData.code !== 200 || !guideData.data?.token) {
       throw new Error(guideData.message || "Failed to obtain Guide Server token.");
     }
@@ -401,7 +425,7 @@ export const kuroSyncService = {
       },
     });
 
-    const data = await res.json();
+    const data = await readGuideJson(res, "Check the deployment.");
     if (data.code !== 200) {
       throw new Error(data.message || "Failed to fetch player account list.");
     }
@@ -423,7 +447,7 @@ export const kuroSyncService = {
       body: JSON.stringify({ playerId, serverId }),
     });
 
-    const data = await res.json();
+    const data = await readGuideJson(res, "Check the deployment.");
     if (data.code !== 200) {
       throw new Error(data.message || "Failed to choose active player.");
     }
@@ -442,7 +466,7 @@ export const kuroSyncService = {
       },
     });
 
-    const data = await res.json();
+    const data = await readGuideJson(res, "Check the deployment.");
     if (data.code !== 200) {
       throw new Error(data.message || "Failed to fetch character roster.");
     }
@@ -538,7 +562,7 @@ export const kuroSyncService = {
             const listRes = await fetch(`${GUIDE_BASE_URL}/introduction/list?roleGbId=${avatar.roleGbId}&_t=${Date.now()}`, {
               headers: { "x-token": token, "x-language": "en" }
             });
-            const listJson = await listRes.json();
+            const listJson = await readGuideJson(listRes, "Check the deployment.");
             const guideList = listJson.data || [];
             // Pick the most popular guide (highest likes) — only popular guides have player data binding
             const topGuide = guideList.sort((a: any, b: any) => (b.likeCount || 0) - (a.likeCount || 0))[0];
@@ -548,7 +572,7 @@ export const kuroSyncService = {
                 headers: { "x-token": token, "x-language": "en" }
               });
               queriedOfficialDetail = true;
-              const infoJson = await infoRes.json();
+              const infoJson = await readGuideJson(infoRes, "Check the deployment.");
               const d = infoJson.data;
 
               if (d) {

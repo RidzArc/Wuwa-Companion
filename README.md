@@ -9,8 +9,8 @@ A fan-made, local-first Wuthering Waves companion web app for tracking your rost
 - **Local-first account data**: roster/account state stored in the browser (IndexedDB/Dexie).
 - **Kuro sync**: import your account roster via Kuro login flow (no demo account flow).
 - **Data-driven catalogs**: resonators, echoes, weapons, builds, and game data loaded from bundled/static data.
-- **AI Assistant**: Wuthering Waves-focused assistant with configurable providers (Gemini, OpenRouter, DeepSeek, Groq, OpenAI, Ollama, Z.ai/custom OpenAI-compatible). API keys are stored locally in browser storage.
-- **RAG knowledge**: uses a bundled generated KB (\src/data/seed/kb-chunks.generated.json\) for retrieval; no runtime catalog fetch required.
+- **AI Assistant**: Wuthering Waves-focused assistant with configurable providers (Gemini, OpenRouter, DeepSeek, Groq, OpenAI, Ollama, Z.ai/custom OpenAI-compatible). AI provider keys are stored locally in browser `localStorage` by the app configuration.
+- **RAG knowledge**: uses a bundled generated KB (`src/data/seed/kb-chunks.generated.json`) for retrieval; no runtime catalog fetch required.
 - **Remote assets**: Encore.moe-based remote asset/detail fetching with fallbacks.
 
 ## Tech Stack
@@ -24,40 +24,48 @@ A fan-made, local-first Wuthering Waves companion web app for tracking your rost
 
 ## Getting Started
 
-\\\ash
+```bash
 npm install
 npm run dev
-\\\
+```
 
 Build:
 
-\\\ash
+```bash
 npm run build
 npm run preview
-\\\
+```
 
 ## Knowledge Bundle (Maintainers)
 
-The app uses a generated static RAG bundle at \src/data/seed/kb-chunks.generated.json\.
+The app uses a generated static RAG bundle at `src/data/seed/kb-chunks.generated.json`.
 
-To refresh it from a local \wuwa-knowledge\ checkout:
+Refresh options:
+- **Automated (repo):** `.github/workflows/sync-kb-bundle.yml` checks out `RidzArc/wuwa-knowledge` and runs `node scripts/import-kb-bundle.mjs ./wuwa-knowledge` on schedule/manual dispatch/repository dispatch, committing bundle changes when needed.
+- **Manual/local:** run the same import script against a local `wuwa-knowledge` checkout:
 
-\\\ash
+```bash
 node scripts/import-kb-bundle.mjs <path-to-wuwa-knowledge-repo>
-\\\
+```
 
-This is a manual/build-time step. The app does not fetch knowledge at runtime.
+This is a build-time/static step. The app does not fetch knowledge at runtime.
 
-## Deployment Notes
+## Deploying to Vercel
 
-- The app includes Vite dev/preview middleware for \/api/ai-proxy\ to help with browser CORS restrictions for some AI providers.
-- For static hosting (e.g., Vercel), you may need an equivalent serverless \/api/ai-proxy\ route for CORS-restricted providers.
+- Import the GitHub repo into Vercel.
+- Framework preset: **Vite**.
+- No environment variables are required for the default plug-and-play deployment.
+- `vercel.json` includes an SPA rewrite that excludes `/api/*`, so deep links/refreshes work and `/api/*` is not rewritten to `index.html`.
+- `/api/guide-server/*` is a Vercel Function that proxies guide requests to `https://guide-server.aki-game.net` with the required `Origin`/`Referer` headers. It only allows `GET`/`POST`, rejects cross-origin browser requests, forwards only required headers (`content-type`, `x-token`, `x-language`, `accept`, `accept-language`, `user-agent`), and never logs/stores/echoes request headers or bodies.
+- **Kuro login passwords go directly from the browser to Kuro SDK endpoints and never pass through our function.** The Kuro `x-token` may pass through `/api/guide-server` only for guide-server requests; it is not stored or logged by that function.
+- AI provider calls stay direct from the browser in production (no general AI proxy). CORS-restricted providers may fail from browser; use another provider or local Ollama.
 
 ## Privacy / Security
 
 - This is a client-side app; account data is stored locally in your browser unless you explicitly export/share it.
-- AI provider API keys are entered by the user and stored in browser localStorage by the app configuration.
-- Do not commit secrets. \.env*\ files and sensitive local docs are ignored by \.gitignore\.
+- AI provider keys are entered by the user and stored in browser `localStorage` by app configuration (local-first design).
+- Kuro guide session token is stored in `sessionStorage` only when you choose to remember it for the current browser session.
+- Do not commit secrets. `.env*` files and sensitive local docs are ignored by `.gitignore`.
 
 ## Disclaimer
 

@@ -5,30 +5,25 @@ on:
     # Run every Monday at 00:00 UTC
     - cron: "0 0 * * 1"
   workflow_dispatch:
-    inputs:
-      force_version:
-        description: "Force specific game version (e.g. 3.8)"
-        required: false
-        default: ""
 
 permissions:
   contents: write
+
+concurrency:
+  group: sync-prydwen
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "20"
-          cache: "npm"
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Execute Prydwen Synchronizer
         run: node scripts/sync-prydwen.mjs
@@ -48,5 +43,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add src/data/seed/prydwen
-          git commit -m "chore(prydwen): automated update for Version 3.8+ banner and tier list data"
+          git commit -m "chore(prydwen): automated banner/tier list data sync"
           git push

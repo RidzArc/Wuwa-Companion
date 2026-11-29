@@ -58,5 +58,3 @@ scripts/*
 !scripts/sync-prydwen.mjs
 !scripts/import-kb-bundle.mjs
 
-# Unused Live2D/Spine experiment
-src/components/domain/SpinePortrait.tsx
