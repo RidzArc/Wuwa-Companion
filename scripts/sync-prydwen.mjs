@@ -39,7 +39,7 @@ async function fetchPrydwenBannersHtml() {
 function isAllowedImageUrl(value) {
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && url.hostname === "www.prydwen.gg";
+    return url.protocol === "https:" && (url.hostname === "www.prydwen.gg" || url.hostname === "cdn.prydwen.gg");
   } catch {
     return false;
   }
@@ -120,7 +120,9 @@ async function syncPrydwenData() {
       await fs.writeFile(bannersPath, JSON.stringify(bannersData, null, 2) + "\n", "utf-8");
       console.log(`Updated ${bannersPath} dynamically.`);
     } else {
-      console.warn("Prydwen fetch succeeded but zero banners parsed; keeping existing data unchanged.");
+      const msg = "Prydwen fetch succeeded but zero banners parsed; page structure may have changed";
+      if (process.env.CI) console.log(`::warning::${msg}`);
+      console.warn(`${msg}; keeping existing data unchanged.`);
     }
   }
 
