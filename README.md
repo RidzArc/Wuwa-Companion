@@ -54,7 +54,7 @@ This is a manual/build-time step. The app does not fetch knowledge at runtime.
 - Framework preset: **Vite**.
 - No environment variables are required for the default plug-and-play deployment.
 - `vercel.json` includes an SPA rewrite that excludes `/api/*`, so deep links/refreshes work and `/api/*` is not rewritten to `index.html`.
-- `/api/guide-server/*` is a Vercel Function that proxies guide requests to `https://guide-server.aki-game.net` with the required `Origin`/`Referer` headers. It only allows `GET`/`POST`, rejects cross-origin browser requests, forwards only required headers (`content-type`, `x-token`, `x-language`), and never logs/stores/echoes request headers or bodies.
+- `/api/guide-server/*` is a Vercel Function that proxies guide requests to `https://guide-server.aki-game.net` with the required `Origin`/`Referer` headers. It only allows `GET`/`POST`, rejects cross-origin browser requests, forwards only required headers (`content-type`, `x-token`, `x-language`, `accept`, `accept-language`, `user-agent`), and never logs/stores/echoes request headers or bodies.
 - **Kuro login passwords go directly from the browser to Kuro SDK endpoints and never pass through our function.** The Kuro `x-token` may pass through `/api/guide-server` only for guide-server requests; it is not stored or logged by that function.
 - AI provider calls stay direct from the browser in production (no general AI proxy). CORS-restricted providers may fail from browser; use another provider or local Ollama.
 

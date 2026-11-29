@@ -2,7 +2,7 @@ import type { IncomingMessage } from "node:http";
 import https from "node:https";
 
 const UPSTREAM = "https://guide-server.aki-game.net";
-const ALLOWED_HEADERS = new Set(["content-type", "x-token", "x-language"]);
+const ALLOWED_HEADERS = new Set(["content-type", "x-token", "x-language", "accept", "accept-language", "user-agent"]);
 const HOP_BY_HOP = new Set([
   "connection",
   "keep-alive",
