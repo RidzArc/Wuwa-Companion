@@ -53,8 +53,6 @@ export interface EncoreSkin {
   Id?: number;
   Name?: string;
   RoleStand?: string;
-  FormationSpineSkeletonData?: string;
-  FormationSpineAtlas?: string;
   PreviewRoleCard?: string;
 }
 
@@ -84,8 +82,6 @@ export interface EncoreCharacterDetail {
   RoleHeadIcon?: string;
   RoleHeadIconLarge?: string;
   RoleStand?: string;
-  FormationSpineSkeletonData?: string;
-  FormationSpineAtlas?: string;
   QualityName?: string;
   QualityId?: number;
   ElementName?: string;

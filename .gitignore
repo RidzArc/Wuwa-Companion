@@ -56,3 +56,7 @@ src/data/assets-manifest.json
 # Internal/one-off scripts (keep only auto-action dependency)
 scripts/*
 !scripts/sync-prydwen.mjs
+!scripts/import-kb-bundle.mjs
+
+# Unused Live2D/Spine experiment
+src/components/domain/SpinePortrait.tsx
