@@ -1,12 +1,14 @@
 import type { UserProfile, ResonatorInstance, CharacterCatalogItem } from "@/domain/types";
 
 const AI_PROXY_PATH = "/api/ai-proxy";
+const ZAI_RELAY_HOST = "api.z.ai";
+const ZAI_RELAY_PATH_PREFIXES = ["/api/paas/", "/api/coding/paas/"];
 
 let aiProxySupport: Promise<boolean> | null = null;
 
 /**
- * Detect whether this host exposes the same-origin AI relay.
- * Static deployments without a relay fall back to direct browser fetches.
+ * Detect the dev-server relay. Production deployments fall back to direct
+ * browser calls unless the user explicitly enables the Z.ai relay.
  */
 function supportsAiProxy(): Promise<boolean> {
   if (!aiProxySupport) {
@@ -25,20 +27,53 @@ function isLikelyBrowserCorsError(err: unknown): boolean {
   return err instanceof TypeError;
 }
 
-/** Route provider calls through the relay when available, avoiding browser CORS limits. */
-async function fetchAi(endpoint: string, init: RequestInit): Promise<Response> {
+function isZaiRelayTarget(endpoint: string): boolean {
+  try {
+    const url = new URL(endpoint);
+    return (
+      url.protocol === "https:" &&
+      url.hostname.toLowerCase() === ZAI_RELAY_HOST &&
+      !url.username &&
+      !url.password &&
+      ZAI_RELAY_PATH_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))
+    );
+  } catch {
+    return false;
+  }
+}
+
+function corsRelayMessage(isZai: boolean): string {
+  const hint = isZai
+    ? "Z.ai has an opt-in server relay in AI Settings (off by default). Enable it to retry through this site's server; your API key passes through the server and is not stored or logged."
+    : "If you switch to Z.ai, an opt-in server relay is available in AI Settings.";
+  return `The AI provider blocked this browser request (likely CORS). ${hint}`;
+}
+
+function fetchViaRelay(endpoint: string, init: RequestInit): Promise<Response> {
+  return fetch(`${AI_PROXY_PATH}?target=${encodeURIComponent(endpoint)}`, init);
+}
+
+/** Dev relay first, then direct browser call, then the opt-in Z.ai relay on CORS failure. */
+async function fetchAi(endpoint: string, init: RequestInit, config: AIConfig): Promise<Response> {
   if (await supportsAiProxy()) {
-    return fetch(`${AI_PROXY_PATH}?target=${encodeURIComponent(endpoint)}`, init);
+    return fetchViaRelay(endpoint, init);
   }
   try {
     return await fetch(endpoint, init);
   } catch (err) {
-    if (isLikelyBrowserCorsError(err)) {
-      throw new Error(
-        "The AI provider blocked this browser request (likely CORS). Try another provider, a provider that allows browser requests, or local Ollama. On static Vercel deploys there is no /api/ai-proxy relay.",
-      );
+    if (!isLikelyBrowserCorsError(err)) throw err;
+    const zaiTarget = isZaiRelayTarget(endpoint);
+    if (zaiTarget && config.relayEnabled === true) {
+      try {
+        return await fetchViaRelay(endpoint, init);
+      } catch (relayErr) {
+        if (isLikelyBrowserCorsError(relayErr)) throw new Error(corsRelayMessage(true));
+        throw new Error(
+          `Server relay request failed: ${relayErr instanceof Error ? relayErr.message : "Check your connection."}`
+        );
+      }
     }
-    throw err;
+    throw new Error(corsRelayMessage(zaiTarget));
   }
 }
 
@@ -50,6 +85,8 @@ export interface AIConfig {
   baseUrl: string;
   model: string;
   temperature: number;
+  /** Off by default: opt in only for the allowlisted Z.ai relay. */
+  relayEnabled?: boolean;
 }
 
 export interface ChatMessage {
@@ -175,6 +212,11 @@ export const aiService = {
           }
         }
 
+        if (typeof parsed.relayEnabled !== "boolean") {
+          parsed.relayEnabled = false;
+          changed = true;
+        }
+
         if (changed) {
           this.saveConfig(parsed);
         }
@@ -192,6 +234,7 @@ export const aiService = {
       baseUrl: defaultPreset.baseUrl,
       model: defaultPreset.defaultModel,
       temperature: 0.6,
+      relayEnabled: false,
     };
   },
 
@@ -199,7 +242,10 @@ export const aiService = {
    * Persist AI configuration to localStorage
    */
   saveConfig(config: AIConfig): void {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ ...config, relayEnabled: config.relayEnabled === true })
+    );
   },
 
   /**
@@ -331,7 +377,7 @@ ${ragContextSection}`;
         },
         body: JSON.stringify(payload),
         signal,
-      });
+      }, config);
     } catch (err: any) {
       if (err.name === "AbortError") {
         throw new Error("Generation stopped.");
@@ -463,7 +509,7 @@ ${ragContextSection}`;
         "x-goog-api-key": config.apiKey.trim(),
       },
       body: JSON.stringify(payload),
-    });
+    }, config);
 
     if (!res.ok) {
       let errorDetail = "";
@@ -533,7 +579,7 @@ ${ragContextSection}`;
         method: "POST",
         headers,
         body: JSON.stringify(payload),
-      });
+      }, config);
     } catch (err: any) {
       throw new Error(
         `Network error connecting to ${endpoint}: ${err?.message || "Check your internet connection or CORS settings."}`
@@ -618,7 +664,7 @@ ${ragContextSection}`;
         headers,
         body: JSON.stringify(payload),
         signal,
-      });
+      }, config);
     } catch (err: any) {
       if (err.name === "AbortError") {
         throw new Error("Generation stopped.");
