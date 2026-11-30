@@ -69,6 +69,10 @@ This is a build-time/static step. The app does not fetch knowledge at runtime.
 - Kuro guide session token is stored in `sessionStorage` only when you choose to remember it for the current browser session.
 - Do not commit secrets. `.env*` files and sensitive local docs are ignored by `.gitignore`.
 
+## License
+
+Copyright (C) 2026 RidzArc. Licensed under the GNU General Public License v3.0 only (GPL-3.0-only). See [LICENSE](LICENSE).
+
 ## Disclaimer
 
 This project is a fan-made companion tool for educational/personal use. All game content, trademarks, and assets are property of Kuro Games and their respective owners.
