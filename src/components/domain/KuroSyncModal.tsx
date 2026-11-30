@@ -57,6 +57,7 @@ export function KuroSyncModal({
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [syncResult, setSyncResult] = useState<KuroSyncResult | null>(null);
+  const [syncProgress, setSyncProgress] = useState<string>("");
 
   // Check saved token on mount (session-only). Remove legacy localStorage token.
   useEffect(() => {
@@ -129,6 +130,7 @@ export function KuroSyncModal({
     setStep("syncing");
     setLoading(true);
     setErrorMessage("");
+    setSyncProgress("");
 
     try {
       // 1. Choose player
@@ -138,7 +140,9 @@ export function KuroSyncModal({
       const roster = await kuroSyncService.fetchRoster(jwt);
 
       // 3. Sync to local database with official Kuro token
-      const result = await kuroSyncService.syncToAccount(player, roster, jwt);
+      const result = await kuroSyncService.syncToAccount(player, roster, jwt, (completed, total) => {
+        setSyncProgress(`${completed} / ${total}`);
+      });
       setSyncResult(result);
       setStep("success");
       onSyncComplete?.(result);
@@ -396,6 +400,9 @@ export function KuroSyncModal({
                 <p className="text-xs text-[#A1AFBC] max-w-sm">
                   Binding player profile, querying acquired character flags, and synchronizing with your local database.
                 </p>
+                {syncProgress && (
+                  <p className="text-xs text-[#54D6CF] font-mono">Characters: {syncProgress}</p>
+                )}
               </div>
             </div>
           )}
@@ -411,6 +418,10 @@ export function KuroSyncModal({
                   </h4>
                   <p className="text-xs text-[#A1AFBC]">
                     Successfully synced with <span className="text-[#54D6CF] font-semibold">{syncResult.player.playerName}</span> ({syncResult.player.serverName} Server · Level {syncResult.player.level}).
+                  </p>
+                  <p className="text-xs text-[#A1AFBC]">
+                    Synced {syncResult.syncedCount} of {syncResult.attemptedCount}
+                    {syncResult.failedCount > 0 ? ` (${syncResult.failedCount} failed)` : ""}.
                   </p>
                 </div>
               </div>

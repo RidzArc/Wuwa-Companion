@@ -37,6 +37,241 @@ async function readGuideJson(res: Response, fallbackMessage: string): Promise<an
 }
 
 const PRODUCT_ID = "A1838";
+
+const DEFAULT_ROSTER_CONCURRENCY = 4;
+const RETRY_DELAY_MS = 400;
+const RATE_LIMIT_BACKOFF_MS = 1200;
+
+// Effective concurrency is lowered to this value for the rest of a sync after
+// the first HTTP 429. This is intentionally conservative on the Hobby plan.
+const RATE_LIMIT_CONCURRENCY = 2;
+
+interface RosterRequestContext {
+  concurrency: { value: number };
+  active: { value: number };
+}
+
+class RetryableGuideError extends Error {
+  readonly retryable: boolean;
+
+  constructor(message: string, retryable: boolean) {
+    super(message);
+    this.name = "RetryableGuideError";
+    this.retryable = retryable;
+  }
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/**
+ * Tiny concurrency pool: preserves input order in output while running a
+ * bounded number of async tasks at once.
+ */
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  context: RosterRequestContext,
+  worker: (item: T, index: number) => Promise<R>
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let nextIndex = 0;
+  const initialLimit = Math.max(1, Math.min(context.concurrency.value, items.length));
+
+  async function runner(): Promise<void> {
+    while (true) {
+      if (nextIndex >= items.length) return;
+      // Claim the item before waiting so a lowered concurrency cannot leave a
+      // reserved slot unmatched when runners reach the end of the queue.
+      const index = nextIndex++;
+      await waitForSlot(context);
+      try {
+        results[index] = await worker(items[index], index);
+      } finally {
+        releaseSlot(context);
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: initialLimit }, () => runner()));
+  return results;
+}
+
+async function waitForSlot(context: RosterRequestContext): Promise<void> {
+  while (context.active.value >= context.concurrency.value) {
+    await sleep(25);
+  }
+  context.active.value++;
+}
+
+function releaseSlot(context: RosterRequestContext): void {
+  context.active.value = Math.max(0, context.active.value - 1);
+}
+
+async function fetchGuideWithRetry(
+  url: string,
+  headers: Record<string, string>,
+  context: RosterRequestContext
+): Promise<any> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let res: Response;
+    try {
+      res = await fetch(url, { headers });
+    } catch (err) {
+      if (attempt === 0) {
+        await sleep(RETRY_DELAY_MS);
+        continue;
+      }
+      throw new RetryableGuideError(err instanceof Error ? err.message : "Guide request failed", false);
+    }
+
+    if (res.status === 429) {
+      context.concurrency.value = Math.min(context.concurrency.value, RATE_LIMIT_CONCURRENCY);
+      if (attempt === 0) {
+        await sleep(RATE_LIMIT_BACKOFF_MS);
+        continue;
+      }
+      throw new RetryableGuideError("Guide server rate limit reached (HTTP 429).", false);
+    }
+
+    try {
+      return await readGuideJson(res, "Check the deployment.");
+    } catch (err) {
+      if (attempt === 0) {
+        await sleep(RETRY_DELAY_MS);
+        continue;
+      }
+      throw new RetryableGuideError(err instanceof Error ? err.message : "Invalid guide response", false);
+    }
+  }
+  throw new RetryableGuideError("Guide request failed.", false);
+}
+
+interface CharacterGuideResult {
+  fetchedKuroData: any;
+  fetchedGrade: "SS" | "S" | "A" | "B" | "C" | "D" | undefined;
+  detailSequence: number | undefined;
+  detailResonancePreview: any;
+  queriedOfficialDetail: boolean;
+  failed: boolean;
+}
+
+async function fetchCharacterGuide(
+  roleGbId: string,
+  token: string,
+  context: RosterRequestContext
+): Promise<CharacterGuideResult> {
+  const empty: CharacterGuideResult = {
+    fetchedKuroData: undefined,
+    fetchedGrade: undefined,
+    detailSequence: undefined,
+    detailResonancePreview: null,
+    queriedOfficialDetail: false,
+    failed: false,
+  };
+
+  try {
+    const listJson = await fetchGuideWithRetry(
+      `${GUIDE_BASE_URL}/introduction/list?roleGbId=${roleGbId}&_t=${Date.now()}`,
+      { "x-token": token, "x-language": "en" },
+      context
+    );
+    const guideList = Array.isArray(listJson.data) ? [...listJson.data] : [];
+    guideList.sort((a: any, b: any) => (b.likeCount || 0) - (a.likeCount || 0));
+    const topId = guideList[0]?.id;
+    if (!topId) return empty;
+
+    const infoJson = await fetchGuideWithRetry(
+      `${GUIDE_BASE_URL}/introduction/info?roleGbId=${roleGbId}&id=${topId}&_t=${Date.now()}`,
+      { "x-token": token, "x-language": "en" },
+      context
+    );
+    const d = infoJson.data;
+    if (!d) return { ...empty, queriedOfficialDetail: true };
+
+    const result: CharacterGuideResult = {
+      ...empty,
+      queriedOfficialDetail: true,
+      fetchedGrade: d.grade,
+    };
+
+    const hasWeapon = d.weapon?.current != null;
+    const hasEchoSlots = (d.echo?.current?.echoAttributes || []).length > 0;
+    const hasRealStats = d.roleAttribute?.items?.some(
+      (i: any) => i.currentAmount && i.currentAmount !== "0" && i.currentAmount !== "0.0%"
+    );
+    const hasRealSkills = d.roleSkill?.addPointSequence?.some((s: any) => s.currentLevel > 0);
+    const infoSequence = extractSequence(d);
+    if (infoSequence !== undefined) result.detailSequence = infoSequence;
+    if (d.roleResonance) {
+      result.detailResonancePreview = {
+        isFinished: d.roleResonance.isFinished,
+        itemsCount: d.roleResonance.items?.length,
+        acquiredCount: d.roleResonance.items?.filter((i: any) => i.isAcquired === true).length,
+      };
+    }
+    const hasRealResonance = (infoSequence !== undefined && infoSequence > 0) || d.roleResonance?.isFinished === true;
+    const hasAnyPlayerData = hasWeapon || hasEchoSlots || hasRealStats || hasRealSkills || hasRealResonance;
+
+    if (hasAnyPlayerData) {
+      result.fetchedKuroData = {
+        grade: d.grade || undefined,
+        sequence: infoSequence,
+        weapon: hasWeapon
+          ? {
+              name: d.weapon.current.texts?.[0]?.name || d.weapon.current.name || "Weapon",
+              star: d.weapon.current.star || 1,
+              pictureUrl: d.weapon.current.pictureUrl,
+            }
+          : undefined,
+        echo: hasEchoSlots
+          ? {
+              mainEchoName: d.echo.current.echoProps?.texts?.[0]?.name || "Echo",
+              mainEchoCost: d.echo.current.echoProps?.cost || 4,
+              mainEchoIcon: d.echo.current.echoProps?.pictureUrl,
+              totalCost: d.echo.current.echoAttributes.reduce((acc: number, a: any) => acc + (a.cost || 0), 0),
+              slots: d.echo.current.echoAttributes.map((a: any) => ({
+                level: a.currentLevel ?? 0,
+                cost: a.cost || 1,
+                mainStat: a.attribute?.texts?.[0]?.name || "ATK%",
+                subStat: a.attribute2?.texts?.[0]?.name || "ATK",
+                isFinished: Boolean(a.isFinished),
+              })),
+              sonataSets: (d.echo.current.echoSetEffects || []).map((s: any) => ({
+                name: s.texts?.[0]?.name || "Sonata",
+                pieces: s.echoSet || 5,
+                effect: s.texts?.[0]?.description || "",
+                icon: s.pictureUrl,
+              })),
+            }
+          : undefined,
+        stats: hasRealStats
+          ? d.roleAttribute.items.map((i: any) => ({
+              name: i.texts?.[0]?.name || "Stat",
+              current: i.currentAmount || "0",
+              recommended: `→${i.recommendAmount || "0"}`,
+              isFinished: Boolean(i.isFinished),
+              icon: i.pictureUrl,
+            }))
+          : undefined,
+        skills: hasRealSkills
+          ? d.roleSkill.addPointSequence.map((s: any) => ({
+              name: s.texts?.[0]?.name || "Skill",
+              type: s.skillType?.texts?.[0]?.name || "Normal Attack",
+              currentLevel: s.currentLevel || 0,
+              recommendLevel: s.recommendLevel || 10,
+              icon: s.pictureUrl,
+              description: s.description,
+            }))
+          : undefined,
+      };
+    }
+    return result;
+  } catch {
+    return { ...empty, failed: true };
+  }
+}
+
 const CHANNEL_ID = "18";
 
 export interface KuroPlayerRecord {
@@ -81,6 +316,9 @@ export interface KuroSyncResult {
     isAcquired: boolean;
     star: number;
   }[];
+  syncedCount: number;
+  failedCount: number;
+  attemptedCount: number;
 }
 
 /**
@@ -480,7 +718,8 @@ export const kuroSyncService = {
   async syncToAccount(
     player: KuroPlayerRecord,
     avatars: KuroAvatarRecord[],
-    token?: string
+    token?: string,
+    onProgress?: (completed: number, total: number) => void
   ): Promise<KuroSyncResult> {
     const catalogCharacters = await catalogRepo.getCharacters();
     const existingInstances = await resonatorsRepo.getAll();
@@ -507,6 +746,44 @@ export const kuroSyncService = {
       if (matchedCatalog) newAccountCharIds.add(matchedCatalog.id);
     }
 
+    // Fetch per-character guide data with bounded parallelism. Results are
+    // stored by input index so final ordering stays deterministic.
+    const rosterContext: RosterRequestContext = {
+      concurrency: { value: DEFAULT_ROSTER_CONCURRENCY },
+      active: { value: 0 },
+    };
+    const acquiredAvatarIndices: number[] = [];
+    for (let i = 0; i < avatars.length; i++) {
+      if (!avatars[i].isAcquired) continue;
+      const enText = avatars[i].texts?.find((t) => t.language === "en");
+      const charName = enText?.name || "Unknown";
+      const matchedCatalog = catalogCharacters.find((c) => {
+        const cleanName = c.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const targetName = charName.toLowerCase().replace(/[^a-z0-9]/g, "");
+        return cleanName === targetName || cleanName.includes(targetName) || targetName.includes(cleanName);
+      });
+      if (!matchedCatalog) continue;
+      acquiredAvatarIndices.push(i);
+    }
+
+    let completedGuideCount = 0;
+    const characterGuides = await mapWithConcurrency(acquiredAvatarIndices, rosterContext, async (avatarIndex) => {
+      const avatar = avatars[avatarIndex];
+      const result = token && avatar.roleGbId
+        ? await fetchCharacterGuide(avatar.roleGbId, token, rosterContext)
+        : {
+            fetchedKuroData: undefined,
+            fetchedGrade: undefined,
+            detailSequence: undefined,
+            detailResonancePreview: null,
+            queriedOfficialDetail: false,
+            failed: false,
+          };
+      completedGuideCount++;
+      onProgress?.(completedGuideCount, acquiredAvatarIndices.length);
+      return result;
+    });
+
     // 1. Remove resonators that the new account does NOT own (replace, not merge)
     for (const existing of existingInstances) {
       if (!newAccountCharIds.has(existing.characterId)) {
@@ -526,7 +803,9 @@ export const kuroSyncService = {
     });
 
     // 3. Map and update character ownership
-    for (const avatar of avatars) {
+    let guideFailureCount = 0;
+    for (let avatarIndex = 0; avatarIndex < avatars.length; avatarIndex++) {
+      const avatar = avatars[avatarIndex];
       const enText = avatar.texts?.find((t) => t.language === "en");
       const charName = enText?.name || "Unknown";
 
@@ -549,114 +828,15 @@ export const kuroSyncService = {
       });
 
       if (matchedCatalog) {
-        // If we have token, fetch player's specific in-game build, weapon, echo, stats & grade from Kuro
-        let fetchedKuroData: any = undefined;
-        let fetchedGrade: "SS" | "S" | "A" | "B" | "C" | "D" | undefined;
-
+        const guideIndex = acquiredAvatarIndices.indexOf(avatarIndex);
+        const prefetched = guideIndex >= 0 ? characterGuides[guideIndex] : undefined;
+        const fetchedKuroData = prefetched?.fetchedKuroData;
+        const fetchedGrade = prefetched?.fetchedGrade;
+        const detailSequence = prefetched?.detailSequence;
+        const detailResonancePreview = prefetched?.detailResonancePreview ?? null;
+        const queriedOfficialDetail = Boolean(prefetched?.queriedOfficialDetail);
         const avatarSequence = extractSequence(avatar);
-        let detailSequence: number | undefined;
-        let queriedOfficialDetail = false;
-        let detailResonancePreview: any = null;
-        if (token && avatar.roleGbId) {
-          try {
-            const listRes = await fetch(`${GUIDE_BASE_URL}/introduction/list?roleGbId=${avatar.roleGbId}&_t=${Date.now()}`, {
-              headers: { "x-token": token, "x-language": "en" }
-            });
-            const listJson = await readGuideJson(listRes, "Check the deployment.");
-            const guideList = listJson.data || [];
-            // Pick the most popular guide (highest likes) — only popular guides have player data binding
-            const topGuide = guideList.sort((a: any, b: any) => (b.likeCount || 0) - (a.likeCount || 0))[0];
-            const topId = topGuide?.id;
-            if (topId) {
-              const infoRes = await fetch(`${GUIDE_BASE_URL}/introduction/info?roleGbId=${avatar.roleGbId}&id=${topId}&_t=${Date.now()}`, {
-                headers: { "x-token": token, "x-language": "en" }
-              });
-              queriedOfficialDetail = true;
-              const infoJson = await readGuideJson(infoRes, "Check the deployment.");
-              const d = infoJson.data;
-
-              if (d) {
-                if (d.grade) {
-                  fetchedGrade = d.grade;
-                }
-
-                // Only store player data if the API actually returned authenticated values.
-                // Without auth: weapon.current is null, echoAttributes is [], 
-                // currentAmount is "0.0%", currentLevel is 0.
-                const hasWeapon = d.weapon?.current != null;
-                const hasEchoSlots = (d.echo?.current?.echoAttributes || []).length > 0;
-                const hasRealStats = d.roleAttribute?.items?.some(
-                  (i: any) => i.currentAmount && i.currentAmount !== "0" && i.currentAmount !== "0.0%"
-                );
-                const hasRealSkills = d.roleSkill?.addPointSequence?.some(
-                  (s: any) => s.currentLevel > 0
-                );
-
-                const infoSequence = extractSequence(d);
-                if (infoSequence !== undefined) detailSequence = infoSequence;
-
-                if (d.roleResonance) {
-                  detailResonancePreview = {
-                    isFinished: d.roleResonance.isFinished,
-                    itemsCount: d.roleResonance.items?.length,
-                    acquiredCount: d.roleResonance.items?.filter((i: any) => i.isAcquired === true).length,
-                  };
-                }
-
-                const hasRealResonance = (infoSequence !== undefined && infoSequence > 0) || d.roleResonance?.isFinished === true;
-                const hasAnyPlayerData = hasWeapon || hasEchoSlots || hasRealStats || hasRealSkills || hasRealResonance;
-
-                if (hasAnyPlayerData) {
-                  fetchedKuroData = {
-                    grade: d.grade || undefined,
-                    sequence: infoSequence,
-                    weapon: hasWeapon ? {
-                      name: d.weapon.current.texts?.[0]?.name || d.weapon.current.name || "Weapon",
-                      star: d.weapon.current.star || 1,
-                      pictureUrl: d.weapon.current.pictureUrl,
-                    } : undefined,
-                    echo: hasEchoSlots ? {
-                      mainEchoName: d.echo.current.echoProps?.texts?.[0]?.name || "Echo",
-                      mainEchoCost: d.echo.current.echoProps?.cost || 4,
-                      mainEchoIcon: d.echo.current.echoProps?.pictureUrl,
-                      totalCost: d.echo.current.echoAttributes.reduce((acc: number, a: any) => acc + (a.cost || 0), 0),
-                      slots: d.echo.current.echoAttributes.map((a: any) => ({
-                        level: a.currentLevel ?? 0,
-                        cost: a.cost || 1,
-                        mainStat: a.attribute?.texts?.[0]?.name || "ATK%",
-                        subStat: a.attribute2?.texts?.[0]?.name || "ATK",
-                        isFinished: Boolean(a.isFinished),
-                      })),
-                      sonataSets: (d.echo.current.echoSetEffects || []).map((s: any) => ({
-                        name: s.texts?.[0]?.name || "Sonata",
-                        pieces: s.echoSet || 5,
-                        effect: s.texts?.[0]?.description || "",
-                        icon: s.pictureUrl,
-                      })),
-                    } : undefined,
-                    stats: hasRealStats ? d.roleAttribute.items.map((i: any) => ({
-                      name: i.texts?.[0]?.name || "Stat",
-                      current: i.currentAmount || "0",
-                      recommended: `≥${i.recommendAmount || "0"}`,
-                      isFinished: Boolean(i.isFinished),
-                      icon: i.pictureUrl,
-                    })) : undefined,
-                    skills: hasRealSkills ? d.roleSkill.addPointSequence.map((s: any) => ({
-                      name: s.texts?.[0]?.name || "Skill",
-                      type: s.skillType?.texts?.[0]?.name || "Normal Attack",
-                      currentLevel: s.currentLevel || 0,
-                      recommendLevel: s.recommendLevel || 10,
-                      icon: s.pictureUrl,
-                      description: s.texts?.[0]?.description,
-                    })) : undefined,
-                  };
-                }
-              }
-            }
-          } catch (err) {
-            console.warn(`[KuroSync] Failed to fetch player data for ${charName} (roleGbId: ${avatar.roleGbId}):`, err);
-          }
-        }
+        if (prefetched?.failed) guideFailureCount++;
 
         const existing = existingMap.get(matchedCatalog.id);
         const autoStatus = getAutoBuildStatus(fetchedGrade);
@@ -726,7 +906,7 @@ export const kuroSyncService = {
       type: "resonator_update",
       entityType: "resonator",
       entityId: String(player.playerId || "kuro_sync"),
-      summary: `Synced with Kuro Games (${player.playerName} · ${player.serverName}) — ${acquiredCount} Resonators acquired.`,
+      summary: `Synced with Kuro Games (${player.playerName} -> ${player.serverName}) -> synced ${acquiredCount - guideFailureCount} of ${acquiredCount} Resonators (${acquiredCount} acquired).`,
       source: "user",
     });
 
@@ -736,6 +916,9 @@ export const kuroSyncService = {
       newlyAddedCount,
       totalCatalogCount: catalogCharacters.length,
       characters: characterStatusList,
+      syncedCount: acquiredCount - guideFailureCount,
+      failedCount: guideFailureCount,
+      attemptedCount: acquiredCount,
     };
   },
 };

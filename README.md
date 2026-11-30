@@ -58,12 +58,14 @@ This is a build-time/static step. The app does not fetch knowledge at runtime.
 - `vercel.json` includes an SPA rewrite that excludes `/api/*`, so deep links/refreshes work and `/api/*` is not rewritten to `index.html`.
 - `/api/guide-server/*` is a Vercel Function that proxies guide requests to `https://guide-server.aki-game.net` with the required `Origin`/`Referer` headers. It only allows `GET`/`POST`, rejects cross-origin browser requests, forwards only required headers (`content-type`, `x-token`, `x-language`, `accept`, `accept-language`, `user-agent`), and never logs/stores/echoes request headers or bodies.
 - **Kuro login passwords go directly from the browser to Kuro SDK endpoints and never pass through our function.** The Kuro `x-token` may pass through `/api/guide-server` only for guide-server requests; it is not stored or logged by that function.
-- AI provider calls stay direct from the browser in production (no general AI proxy). CORS-restricted providers may fail from browser; use another provider or local Ollama.
+- AI provider calls stay direct from the browser by default in production, including the dev-server relay path when present. CORS-restricted providers may fail from the browser; use another provider or local Ollama.
+- `/api/ai-proxy` is an opt-in, allowlisted relay only for Z.ai (GLM) paths (`/api/paas/*` and `/api/coding/paas/*`) on `api.z.ai`. It accepts POST only, checks same-origin, limits bodies to 1 MB, forwards only `content-type`, `authorization`, and `accept`, streams the response with its status/content-type, sets `Cache-Control: no-store`, and never logs/stores/echoes API keys, tokens, headers, or bodies. It is OFF by default in AI Settings.
 
 ## Privacy / Security
 
 - This is a client-side app; account data is stored locally in your browser unless you explicitly export/share it.
 - AI provider keys are entered by the user and stored in browser `localStorage` by app configuration (local-first design).
+- If you enable the optional Z.ai relay, your API key passes through this site's server for that request only. The relay does not store, log, or echo it; the key is sent only to allowlisted `api.z.ai` endpoints.
 - Kuro guide session token is stored in `sessionStorage` only when you choose to remember it for the current browser session.
 - Do not commit secrets. `.env*` files and sensitive local docs are ignored by `.gitignore`.
 

@@ -761,7 +761,7 @@ export function AssistantPage() {
               <span>AI Provider Settings</span>
             </DialogTitle>
             <DialogDescription>
-              Configure an OpenAI-compatible LLM endpoint. Your API key is stored locally in your browser and never shared.
+              Configure an OpenAI-compatible LLM endpoint. Your API key is stored locally in your browser; if you opt in to the Z.ai relay, it passes through this site&apos;s server for that request and is not stored or logged.
             </DialogDescription>
           </DialogHeader>
 
@@ -845,6 +845,22 @@ export function AssistantPage() {
                 placeholder={DEFAULT_PROVIDER_PRESETS[aiConfig.provider]?.placeholderKey || "API Key"}
                 className="w-full bg-[#0D1117] border border-[#2B3946] rounded-[6px] px-3 py-2 text-xs text-[#F0F3F6] font-mono focus:outline-none focus:border-[#54D6CF] box-border"
               />
+            </div>
+
+            {/* Opt-in Z.ai Relay */}
+            <div className="space-y-1.5 min-w-0">
+              <label className="flex items-start gap-2 text-[11px] text-[#A1AFBC] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={aiConfig.relayEnabled === true}
+                  onChange={(e) => setAiConfig({ ...aiConfig, relayEnabled: e.target.checked })}
+                  className="mt-0.5 h-3.5 w-3.5 accent-[#54D6CF] cursor-pointer"
+                />
+                <span>Route through this site&apos;s server relay (your API key passes through the server, it is not stored or logged)</span>
+              </label>
+              <p className="text-[10px] text-[#687887] pl-5">
+                Off by default. Only applies to allowlisted Z.ai (GLM) endpoints when a direct browser request is blocked by CORS.
+              </p>
             </div>
 
             {/* Model Name */}
