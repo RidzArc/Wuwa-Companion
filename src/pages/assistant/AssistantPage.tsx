@@ -237,6 +237,7 @@ export function AssistantPage() {
       profile,
       resonators,
       catalog,
+      recentUserMessages: messages.filter((m) => m.role === "user").map((m) => m.content),
     });
 
     const assistantMsgId = `ast-${Date.now()}`;
@@ -275,16 +276,24 @@ export function AssistantPage() {
         resonators,
         catalog,
         retrievedContext: ragResult.contextText,
+        userMessage: prompt,
       });
 
       // Prepare payload for OpenAI format
       // Filter out UI greetings and error messages so conversation starts with a user turn
+      // Keep only the last 12 turns: old turns cost tokens and can anchor the
+      // model on earlier mistakes (the system prompt re-grounds every turn).
       const conversationHistory = newMessages
         .filter((m) => m.id !== "welcome-msg" && !m.id.startsWith("welcome-") && !m.id.startsWith("err-"))
+        .slice(-12)
         .map((m) => ({
           role: m.role,
           content: m.content,
         }));
+      // Providers (Gemini especially) require the conversation to open with a user turn.
+      while (conversationHistory.length > 1 && conversationHistory[0].role !== "user") {
+        conversationHistory.shift();
+      }
 
       const payloadMessages = [
         { role: "system" as const, content: systemPrompt },
@@ -959,6 +968,7 @@ const ALLOWED_CHAT_IMAGE_HOSTS = new Set([
   "api-v2.encore.moe",
   "api.encore.moe",
   "guide-res.aki-game.net",
+  "cdn.prydwen.gg", // upcoming/leak banner artwork (CSP img-src already allows https:)
 ]);
 
 function isAllowedChatImageUrl(raw: string): boolean {

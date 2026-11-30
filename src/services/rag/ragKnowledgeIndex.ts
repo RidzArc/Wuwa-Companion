@@ -22,7 +22,7 @@ export function buildBannerChunk(): KnowledgeChunk {
   const rerunDetails = banners.rerunBanners
     .map(
       (r) =>
-        `- **Active Rerun 5★: ${r.name}** (${r.title} · 5★ ${r.element} ${r.weaponType})\n  * Signature Weapon: ${r.signatureWeapon.name} (5★ ${r.signatureWeapon.type})\n  * Pull Context: Specialized pick. Recommended if Rover needs a premier ${r.element} carry or sub-DPS.`
+        `- **Active Rerun 5★: ${r.name}** (${r.title} · 5★ ${r.element} ${r.weaponType})\n  * Artwork: ${r.image || r.fallbackImage}\n  * Signature Weapon: ${r.signatureWeapon.name} (5★ ${r.signatureWeapon.type})`
     )
     .join("\n");
   const fourStars = banners.fourStars.map((r) => `${r.name} (4★ ${r.element} ${r.weaponType})`).join(", ");
@@ -68,12 +68,11 @@ export function buildBannerChunk(): KnowledgeChunk {
   const provenanceHeader = `[banner:v${banners.version.replace('.', '-')}] Prydwen Version ${banners.version} Banner Schedule & Upcoming Leaks/Teasers | OFFICIAL & COMMUNITY TRACKED | status: verified | verified in v${banners.version}`;
 
   const content = `${provenanceHeader}
-### Live Wuthering Waves Banner Schedule (Version ${banners.version} ${banners.phase})
+### Wuthering Waves Banner Schedule (Version ${banners.version} ${banners.phase}, bundled snapshot — may lag behind the live game; tell Rover to confirm in-game)
 - **Active Debut 5★ Resonator:** ${main.name} (${main.title} · 5★ ${main.element} ${main.weaponType})
   * Artwork: ${main.image || main.fallbackImage}
   * Signature Weapon: ${main.signatureWeapon.name} (5★ ${main.signatureWeapon.type})
   * Overview: ${main.briefDescription}
-  * Pull Priority: SS-Tier (Top-priority universal Spectro hypercarry)
 ${rerunDetails}
 - **Featured 4★ Rate-Up Resonators:** ${fourStars}
 - **Active Period:** ${banners.startDate} to ${banners.endDate}

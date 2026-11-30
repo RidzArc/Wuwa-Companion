@@ -22,9 +22,11 @@ export function retrieveKnowledgeContext(
     profile?: UserProfile;
     resonators?: ResonatorInstance[];
     catalog?: CharacterCatalogItem[];
+    /** Earlier user messages (oldest first) used to resolve follow-ups like "what about her build?". */
+    recentUserMessages?: string[];
   }
 ): RetrievalResult {
-  const { resonators = [], catalog = [] } = options;
+  const { resonators = [], catalog = [], recentUserMessages = [] } = options;
   const normQuery = normalizeQuery(query);
   const kbChunks = getKBChunks();
   const bannerChunk = buildBannerChunk();
@@ -36,22 +38,34 @@ export function retrieveKnowledgeContext(
   const catalogMap = new Map(catalog.map((c) => [c.id, c]));
 
   // 1. MATCH KNOWLEDGE-BASE ENTITIES (resonators builds, weapons, echoes, sets, patches)
-  for (const chunk of kbChunks) {
-    const isMatched = chunk.aliases.some((alias) => {
-      // Word boundaries prevent substrings like "in" matching inside words.
-      const regex = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`, "i");
-      return regex.test(normQuery);
-    });
+  const matchChunks = (normText: string): KnowledgeChunk[] =>
+    kbChunks.filter((chunk) =>
+      chunk.aliases.some((alias) => {
+        // Word boundaries prevent substrings like "in" matching inside words.
+        const regex = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`, "i");
+        return regex.test(normText);
+      })
+    );
 
-    if (isMatched) {
-      retrievedChunks.push(chunk);
-      sources.push(chunk.source);
+  let matched = matchChunks(normQuery);
 
-      // Only resonators feed account telemetry. KB character chunks are split
-      // into several sub-chunks, so dedupe the display/telemetry name.
-      if (chunk.type === "character" && !matchedEntities.includes(chunk.entityName)) {
-        matchedEntities.push(chunk.entityName);
-      }
+  // Follow-up fallback: "how about her build?" names nobody, so reuse the
+  // entities from the last two user messages instead of answering blind.
+  if (matched.length === 0) {
+    for (const earlier of [...recentUserMessages].reverse().slice(0, 2)) {
+      matched = matchChunks(normalizeQuery(earlier));
+      if (matched.length > 0) break;
+    }
+  }
+
+  for (const chunk of matched) {
+    retrievedChunks.push(chunk);
+    sources.push(chunk.source);
+
+    // Only resonators feed account telemetry. KB character chunks are split
+    // into several sub-chunks, so dedupe the display/telemetry name.
+    if (chunk.type === "character" && !matchedEntities.includes(chunk.entityName)) {
+      matchedEntities.push(chunk.entityName);
     }
   }
 
@@ -60,7 +74,7 @@ export function retrieveKnowledgeContext(
     bannerChunk.aliases.some((alias) => {
       const regex = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`, "i");
       return regex.test(normQuery);
-    }) || /leak|bocoran|upcoming|selanjutnya|depan|nanti|future|next banner/i.test(normQuery);
+    }) || /\b(leaks?|bocoran|upcoming|selanjutnya|next banner|banner sekarang|banner saat ini|current banner|rerun)\b/i.test(normQuery);
 
   if (isBannerQuery) {
     retrievedChunks.push(bannerChunk);
@@ -117,24 +131,30 @@ export function retrieveKnowledgeContext(
     }
   }
 
-  // 4. ROSTER OVERVIEW (Only if asking about full account, roster, or multiple team planning)
+  // 4. ROSTER OVERVIEW (account / roster / team-planning questions)
+  // Word boundaries matter: the old unanchored /tim/ matched inside "optimized".
+  // Shown even when a character was named, since team questions need the roster.
   const isRosterQuery =
-    /roster|account|akun|karakter gw|my resonators|semua karakter|list|team|tim/i.test(normQuery);
+    /\b(roster|account|akun|my resonators|semua karakter|karakter (gw|gue|ku|aku|saya|yang)|team|teams|tim|party|squad|lineup|komposisi|rekomendasi)\b/i.test(
+      normQuery
+    );
 
-  if (isRosterQuery && matchedEntities.length === 0) {
+  if (isRosterQuery) {
     const ownedResonators = resonators.filter((r) => r.owned);
     const compactRoster = ownedResonators
       .map((r) => {
         const cat = catalogMap.get(r.characterId);
         const name = cat?.name || r.characterId;
+        const kit = cat ? ` ${cat.element} ${cat.weaponType}` : "";
+        const role = cat?.roleTags?.length ? ` ${cat.roleTags.join("/")}` : "";
         const grade = r.grade ? ` [${r.grade}]` : "";
         const weap = r.kuroPlayerData?.weapon?.name ? ` (${r.kuroPlayerData.weapon.name})` : "";
-        return `${name} (Lv.${r.level} S${r.sequence}${grade}${weap})`;
+        return `${name} —${kit}${role} — Lv.${r.level} S${r.sequence}${grade}${weap}`;
       })
-      .join(", ");
+      .join("\n");
 
     accountTelemetryParts.push(
-      `### Player's Account Roster (${ownedResonators.length} Resonators Synced):
+      `### Player's Account Roster (${ownedResonators.length} Resonators Synced) — name — element weapon role — progress:
 ${compactRoster || "No Resonators synced yet."}`
     );
     sources.push("Player Synced Roster Overview");
