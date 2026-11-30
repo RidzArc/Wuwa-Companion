@@ -1,0 +1,2431 @@
+[
+  {
+    "id": "echo:bell-borne-geochelone",
+    "name": "Bell-Borne Geochelone",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:rejuvenating-glow",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_992_UI.webp",
+    "skillDescription": "Activate the protection of Bell-Borne Geochelone, dealing Glacio DMG to nearby enemies based on current character's DEF. Reduce incoming damage, increase damage dealt.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_992_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_992_UI.webp"
+  },
+  {
+    "id": "echo:calamity-effigy",
+    "name": "Calamity Effigy",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:heart-of-evil-s-purge",
+      "sonata:lamp-of-nether-road"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34032_UI.webp",
+    "skillDescription": "Transform into Calamity Effigy to deal Aero DMG. Resonators with this Echo equipped in the main slot gain Aero DMG Bonus, and an additional Aero DMG Bonus upon inflicting Tune Strain - Shifting on the target.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34032_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34032_UI.webp"
+  },
+  {
+    "id": "echo:crownless",
+    "name": "Crownless",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_9991_UI.webp",
+    "skillDescription": "Transform into Crownless and relentlessly assault enemies, dealing Havoc DMG. Increase current character's Havoc DMG and Resonance Skill DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_9991_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_9991_UI.webp"
+  },
+  {
+    "id": "echo:dragon-of-dirge",
+    "name": "Dragon of Dirge",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_33013_UI.webp",
+    "skillDescription": "Transform into Dragon of Dirge and summon a Grief Rift, deal Fusion DMG to enemies within over time. Equipping this Echo in the main slot grants Fusion DMG Bonus and Basic Attack DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_33013_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_33013_UI.webp"
+  },
+  {
+    "id": "echo:dreamless",
+    "name": "Dreamless",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_998_UI.webp",
+    "skillDescription": "Transform into Dreamless to continuously attack enemies and deal Havoc DMG. This Echo Skill deals more damage after Rover-Havoc casts their Resonance Liberation.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_998_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_998_UI.webp"
+  },
+  {
+    "id": "echo:fallacy-of-no-return",
+    "name": "Fallacy of No Return",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:rejuvenating-glow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_350_UI.webp",
+    "skillDescription": "Summon a fraction of the Fallacy of No Return's power to unleash powerful blows, granting bonus Energy Regen for the Resonator and bonus ATK for all team members.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_350_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_350_UI.webp"
+  },
+  {
+    "id": "echo:feilian-beringal",
+    "name": "Feilian Beringal",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:sierra-gale"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_996_UI.webp",
+    "skillDescription": "Transform into Feilian Beringal to continuously attack enemies, dealing Aero DMG. Increase current character's Aero DMG and Heavy Attack DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_996_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_996_UI.webp"
+  },
+  {
+    "id": "echo:hecate",
+    "name": "Hecate",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34010_1_UI.webp",
+    "skillDescription": "Summon Crescent Servants to deal Havoc DMG to enemies. Triggering a Counterattack with the attacks resets the summon duration. Equipping this Echo in the main slot increases Coordinated Attack DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34010_1_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34010_1_UI.webp"
+  },
+  {
+    "id": "echo:hyvatia",
+    "name": "Hyvatia",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:rite-of-gilded-revelation"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34021_UI.webp",
+    "skillDescription": "Summon Hyvatia to attack enemies, dealing Spectro DMG and granting All-Attribute DMG Bonus to the Intro Skill of the incoming Resonator.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34021_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34021_UI.webp"
+  },
+  {
+    "id": "echo:impermanence-heron",
+    "name": "Impermanence Heron",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_995_UI.webp",
+    "skillDescription": "Transform into Impermanence Heron to deal Havoc DMG. Long press to spit flames and continuously deal Havoc DMG. Once the attacks hit any enemy, restore current character's Resonance Energy. Increase next character's damage dealt.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_995_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_995_UI.webp"
+  },
+  {
+    "id": "echo:inferno-rider",
+    "name": "Inferno Rider",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:molten-rift"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_321_UI.webp",
+    "skillDescription": "Transform into Inferno Rider to perform consecutive strikes, dealing Fusion DMG. Increase current character's Fusion DMG and Basic Attack DMG. Long press Echo Skill to enter the Riding Mode.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_321_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_321_UI.webp"
+  },
+  {
+    "id": "echo:jue",
+    "name": "Jué",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_327_UI.webp",
+    "skillDescription": "Summon Jué to attack the enemies, dealing Spectro DMG. The Resonator can perform Resonance Skill to deal sustained Spectro DMG to enemies over time.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_323_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_323_UI.webp"
+  },
+  {
+    "id": "echo:lady-of-the-sea",
+    "name": "Lady of the Sea",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:crown-of-valor"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34018_UI.webp",
+    "skillDescription": "Summon a Tidestorm to deal 13.68% Aero DMG one time to enemies. The Resonator with this Echo quipped in the main slot gains 12.00% Aero DMG Bonus and 12.00% Resonance Liberation DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34018_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34018_UI.webp"
+  },
+  {
+    "id": "echo:lampylumen-myriad",
+    "name": "Lampylumen Myriad",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:freezing-frost"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_994_UI.webp",
+    "skillDescription": "Transform into Lampylumen Myriad to continuously attack enemies, dealing Glacio damage. Increase current character's Glacio DMG and Resonance Skill DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_994_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_994_UI.webp"
+  },
+  {
+    "id": "echo:lioness-of-glory",
+    "name": "Lioness of Glory",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_33022_UI.webp",
+    "skillDescription": "Summon the Halberd of Glory to deal Fusion DMG to nearby targets. The Resonator with this Echo equipped in their main slot gains Fusion and Resonance Liberation DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_33022_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_33022_UI.webp"
+  },
+  {
+    "id": "echo:lorelei",
+    "name": "Lorelei",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:midnight-veil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_33011_UI.webp",
+    "skillDescription": "Transform into Lorelei and deal Havoc DMG to enemies. Equipping this Echo in the main slot grants Havoc DMG Bonus and Basic Attack DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_33011_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_33011_UI.webp"
+  },
+  {
+    "id": "echo:mech-abomination",
+    "name": "Mech Abomination",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_993_UI.webp",
+    "skillDescription": "Deal Electro DMG to enemies nearby and create Mech Waste that explodes in a while. Increase current character's ATK.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_993_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_993_UI.webp"
+  },
+  {
+    "id": "echo:mourning-aix",
+    "name": "Mourning Aix",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_997_UI.webp",
+    "skillDescription": "Transform into Mourning Aix to continuously attack enemies, dealing Spectro damage. Increase current character's Spectro DMG and Resonance Liberation DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_997_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_997_UI.webp"
+  },
+  {
+    "id": "echo:myriad-snare-rustfire-chassis",
+    "name": "Myriad Snare: Rustfire Chassis",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:heart-of-evil-s-purge",
+      "sonata:lamp-of-nether-road"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34030_UI.webp",
+    "skillDescription": "Summon Myriad Snare: Rustfire Chassis to attack enemies, dealing Fusion DMG. Resonators with this Echo equipped in the main slot deal higher Fusion and Heavy Attack DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34030_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34030_UI.webp"
+  },
+  {
+    "id": "echo:nameless-explorer",
+    "name": "Nameless Explorer",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:sound-of-true-name",
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34026_UI.webp",
+    "skillDescription": "Summon Nameless Explorer to attack enemies, dealing Aero DMG. The Resonator with this Echo equipped in their main slot deals more Aero DMG and Echo Skill DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34026_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34026_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-crownless",
+    "name": "Nightmare: Crownless",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_YZ_33018_UI.webp",
+    "skillDescription": "Transform into Nightmare: Crownless and deal Havoc DMG to enemies. Equipping this Echo in the main slot grants Havoc DMG Bonus and Basic Attack DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_YZ_33018_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_YZ_33018_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-feilian-beringal",
+    "name": "Nightmare: Feilian Beringal",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:sierra-gale"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_YZ_33014_UI.webp",
+    "skillDescription": "Summon a Nightmare: Feilian Beringal to deal Aero DMG to enemies. The remaining Whirlwind Beam deals continuous Aero DMG. Equipping this Echo in the main slot grants Aero DMG Bonus and Heavy Attack DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_YZ_33014_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_YZ_33014_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-hecate",
+    "name": "Nightmare: Hecate",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:dream-of-the-lost"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34016_UI.webp",
+    "skillDescription": "Transform into Nightmare: Hecate. Leap up and smash down to deliver 3 stages of Havoc DMG. The Resonator with the Echo equipped in the main slot gains Havoc DMG Bonus and Echo Skill DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34016_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34016_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-impermanence-heron",
+    "name": "Nightmare: Impermanence Heron",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:midnight-veil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_YZ_33015_UI.webp",
+    "skillDescription": "Transform into Nightmare: Impermanence Heron and deal Havoc DMG to enemies. Equipping this Echo in the main slot grants Havoc DMG Bonus and Heavy Attack DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_YZ_33015_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_YZ_33015_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-inferno-rider",
+    "name": "Nightmare: Inferno Rider",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:molten-rift"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_YZ_33019_UI.webp",
+    "skillDescription": "Transform into Nightmare: Inferno Rider and deal Fusion DMG to enemies. Equipping this Echo in the main slot grants Fusion DMG Bonus and Resonance Skill DMG Bonus. Hold Echo Skill to transform into Nightmare: Inferno Rider and enter Riding Mode.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_YZ_33019_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_YZ_33019_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-kelpie",
+    "name": "Nightmare: Kelpie",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:gusts-of-welkin",
+      "sonata:windward-pilgrimage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_33021_UI.webp",
+    "skillDescription": "Transform into Nightmare: Kelpie to attack nearby targets, dealing Glacio DMG. The Resonator with this Echo equipped in the main slot gains Glacio and Aero DMG Bonus. Switching out the Resonator with Outro Skill summons Nightmare: Kelpie to deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_33021_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_33021_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-lampylumen-myriad",
+    "name": "Nightmare: Lampylumen Myriad",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34013_UI.webp",
+    "skillDescription": "Summon a Nightmare: Lampylumen Myriad and deal Glacio DMG to nearby enemies. Equipping this Echo in the main slot grants Glaci DMG Bonus and increases Coordinated Attack DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34013_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34013_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-mourning-aix",
+    "name": "Nightmare: Mourning Aix",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_YZ_33020_UI.webp",
+    "skillDescription": "Summon a Nightmare: Mourning Aix to deal Spectro DMG to enemies. Deal increased DMG to enemies inflicted by Spectro Frazzle. Equipping this Echo in the main slot grants Spectro DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_YZ_33020_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_YZ_33020_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-tempest-mephis",
+    "name": "Nightmare: Tempest Mephis",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:void-thunder",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_YZ_33017_UI.webp",
+    "skillDescription": "Transform into Nightmare: Tempest Mephis and deal Electro DMG to enemies. Equipping this Echo in the main slot grants Electro DMG Bonus and Resonance Skill DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_YZ_33017_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_YZ_33017_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-thundering-mephis",
+    "name": "Nightmare: Thundering Mephis",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:void-thunder"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_YZ_33016_UI.webp",
+    "skillDescription": "Transform into Nightmare: Thundering Mephis and deal Electro DMG to enemies. Equipping this Echo in the main slot grants Electro DMG Bonus and Resonance Liberation DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_YZ_33016_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_YZ_33016_UI.webp"
+  },
+  {
+    "id": "echo:reactor-husk",
+    "name": "Reactor Husk",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:halo-of-starry-radiance",
+      "sonata:chromatic-foam"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34022_UI.webp",
+    "skillDescription": "Transform into Reactor Husk to attack enemies, dealing Fusion DMG. The Resonator with this Echo equipped in their main slot gains Energy Regen.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34022_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34022_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-denia",
+    "name": "Reminiscence: Denia",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:chromatic-foam"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34028_1_UI.webp",
+    "skillDescription": "Summon Trickster to deal Fusion DMGto enemies, and increase the Fusion DMG of the incoming Resonator using Intro Skill.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34028_1_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34028_1_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-fenrico",
+    "name": "Reminiscence: Fenrico",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:dream-of-the-lost",
+      "sonata:law-of-harmony"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34015_2_UI.webp",
+    "skillDescription": "Summon the Talons of Decree to deal Aero DMG to nearby enemies. The Resonator with this Echo equipped in the main slot gains Aero and Heavy Attack DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34015_2_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34015_2_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-fleurdelys",
+    "name": "Reminiscence: Fleurdelys",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:gusts-of-welkin",
+      "sonata:windward-pilgrimage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34012_1_UI.webp",
+    "skillDescription": "Summon the Windcleaver to deal Aero DMG. Equipping this Echo in the main slot grants Aero DMG Bonus. If equipped in the main slot by Rover:Aero or Cartethyia, grant more Aero DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34012_1_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34012_1_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-nightmare-adam-smasher",
+    "name": "Reminiscence: Nightmare Adam Smasher",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:shadow-of-shattered-dreams"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34029_1_UI.webp",
+    "skillDescription": "Cast Echo Skill to deal Physical DMG to enemies. When Lucy or Rebecca has this Echo equipped in the main slot, their Crit. Rate is increased and they unlock special Echo Skills.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34029_1_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34029_1_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-suhsin-the-inevitable",
+    "name": "Reminiscence: Suhsin the Inevitable",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:heart-of-sworn-vigil",
+      "sonata:flash-of-electric-reflection"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34033_2_UI.webp",
+    "skillDescription": "Cast Echo Skill to deal Electro DMG. The Resonator with this Echo equipped in their main slot deals more Electro DMG. Inflicting Electro Flare, gaining Unison, or triggering Unison Response grants the Resonator an extra Electro DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34033_2_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34033_2_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-threnodian-leviathan",
+    "name": "Reminiscence: Threnodian - Leviathan",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:flamewing-s-shadow",
+      "sonata:thread-of-severed-fate"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34020_1_UI.webp",
+    "skillDescription": "Summon a Collapsing Horizon, dealing two instances of 131.94% Havoc DMG to the nearby enemies and obtaining the Core of Collapse for 15s. While it lasts, Core of Collapse deals 24.57% Havoc DMG when the active Resonator in the team deals damage. This effect can be triggered once every 0.5s, up to 8 times. Enemies with Havoc Bane take 100% more DMG from this effect. The Resonator with this Echo equipped in the main slot gains 12.00% Havoc DMG Bonus and 12.00% Resonance Liberation DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34020_1_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34020_1_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-threnodian-voidborne-construct",
+    "name": "Reminiscence: Threnodian - Voidborne Construct",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:wishes-of-quiet-snowfall"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34027_UI.webp",
+    "skillDescription": "Summon Aleph-1's Creation to deal 21.88% Glacio DMG 5 times and 164.16% Glacio DMG 1 time to enemies. The Resonator with this Echo equipped in the main slot gains 12.00% Glacio DMG Bonus and 12.00% Resonance Liberation DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34027_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34027_UI.webp"
+  },
+  {
+    "id": "echo:sentry-construct",
+    "name": "Sentry Construct",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_33012_UI.webp",
+    "skillDescription": "Transform into Sentry Construct and deal Glacio DMG to enemies. Casting Resonance Liberation while equipped with this Echo enhances Strike Capacitor. At max Strike Capacitor, transform into Sentry Construct and deal Glacio DMG to enemies. Equipping this Echo in the main slot grants Glacio DMG Bonus and Resonance Skill Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_33012_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_33012_UI.webp"
+  },
+  {
+    "id": "echo:sigillum",
+    "name": "Sigillum",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:trailblazing-star"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34025_0_UI.webp",
+    "skillDescription": "Summon Sigillum to attack enemies, dealing Fusion DMG. When equipped in the main slot by Aemeath, it grants Resonance Liberation DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34025_0_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34025_0_UI.webp"
+  },
+  {
+    "id": "echo:tempest-mephis",
+    "name": "Tempest Mephis",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:void-thunder"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_221_UI.webp",
+    "skillDescription": "Transform into Tempest Mephis to continuously attack enemies, dealing Electro damage. Increase current character's Electro DMG &amp; Heavy Attack DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_221_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_221_UI.webp"
+  },
+  {
+    "id": "echo:the-false-sovereign",
+    "name": "The False Sovereign",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:crown-of-valor"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34017_UI.webp",
+    "skillDescription": "Transform into the False Sovereign and dash forward in a spinning attack, dealing 55.35% Electro DMG 4 times. The Resonator with this Echo equipped in the main slot gains 12.00% Electro DMG Bonus and 12.00% Heavy Attack DMG Bonus. Upon casting Intro Skill, the False Sovereign is also summoned to deal 405.00% Electro DMG. Start with 2 Charges. Gain 1 charge every 8s, up to 2 charges.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34017_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34017_UI.webp"
+  },
+  {
+    "id": "echo:thousand-puppet-pavilion",
+    "name": "Thousand-Puppet Pavilion",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace",
+      "sonata:flower-of-tinged-yearning"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34031_UI.webp",
+    "skillDescription": "Deal Havoc DMG to nearby targets and summon Blades of Thousand Memories. When inflicting Havoc Bane, consume a Blade of Thousand Memories to deal Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_34031_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_34031_UI.webp"
+  },
+  {
+    "id": "echo:thundering-mephis",
+    "name": "Thundering Mephis",
+    "cost": 4,
+    "sonataSetKeys": [
+      "sonata:void-thunder"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_222_UI.webp",
+    "skillDescription": "Transform into Thundering Mephis to deal Electro DMG. Increase the current character's Electro DMG and Resonance Liberation DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_222_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_222_UI.webp"
+  },
+  {
+    "id": "echo:abyssal-gladius",
+    "name": "Abyssal Gladius",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:midnight-veil",
+      "sonata:tidebreaking-courage",
+      "sonata:thread-of-severed-fate"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32026_UI.webp",
+    "skillDescription": "Transform into Abyssal Gladius and deal Glacio DMG to enemies. Hold the Echo Skill to launch a ranged attack that deals Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32026_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32026_UI.webp"
+  },
+  {
+    "id": "echo:abyssal-mercator",
+    "name": "Abyssal Mercator",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:eternal-radiance"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32027_UI.webp",
+    "skillDescription": "Transform into Abyssal Mercator and summon 3 Ice Spikes that deal Glacio DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32027_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32027_UI.webp"
+  },
+  {
+    "id": "echo:abyssal-patricius",
+    "name": "Abyssal Patricius",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32025_UI.webp",
+    "skillDescription": "Transform into Abyssal Patricius and deal Glacio DMG to enemies. Equipping this Echo in the main slot grants Glacio DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32025_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32025_UI.webp"
+  },
+  {
+    "id": "echo:autopuppet-scout",
+    "name": "Autopuppet Scout",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_1003_UI.webp",
+    "skillDescription": "Transform into Autopuppet Scout, to deal Glacio DMG to enemies nearby and generate Ice Walls.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_9995_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_9995_UI.webp"
+  },
+  {
+    "id": "echo:capitaneus",
+    "name": "Capitaneus",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:gusts-of-welkin",
+      "sonata:windward-pilgrimage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32033_UI.webp",
+    "skillDescription": "Summon a Capitaneus and deal Spectro DMG to enemies. Equipping this Echo in the main slot grants Spectro DMG Bonus and Heavy Attack DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32033_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32033_UI.webp"
+  },
+  {
+    "id": "echo:carapace",
+    "name": "Carapace",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_970_UI.webp",
+    "skillDescription": "Transform into Carapace to perform spinning attacks, dealing Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_970_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_970_UI.webp"
+  },
+  {
+    "id": "echo:chasm-guardian",
+    "name": "Chasm Guardian",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:rejuvenating-glow",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_211_UI.webp",
+    "skillDescription": "Transform into Chasm Guardian to perform a powerful strike that deals Havoc DMG. Lose some HP on hit and then recover HP over time.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_211_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_211_UI.webp"
+  },
+  {
+    "id": "echo:chop-chop",
+    "name": "Chop Chop",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:empyrean-anthem",
+      "sonata:tidebreaking-courage",
+      "sonata:dream-of-the-lost"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32028_UI.webp",
+    "skillDescription": "Summon a Chop Chop to unleash a succession of attacks, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32028_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32028_UI.webp"
+  },
+  {
+    "id": "echo:corrosaurus",
+    "name": "Corrosaurus",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:flaming-clawprint",
+      "sonata:flamewing-s-shadow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32044_UI.webp",
+    "skillDescription": "Summon a Corrosaurus to attack enemies, dealing 273.60% Fusion DMG. The Resonator with this Echo equipped in the main slot gainst 12.00% Fusion DMG Bonus and 20.00% Echo Skill DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32044_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32044_UI.webp"
+  },
+  {
+    "id": "echo:cuddle-wuddle",
+    "name": "Cuddle Wuddle",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:midnight-veil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_121_UI.webp",
+    "skillDescription": "Transform into Cuddle Wuddle and deal consecutive Physical DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_121_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_121_UI.webp"
+  },
+  {
+    "id": "echo:cyan-feathered-heron",
+    "name": "Cyan-Feathered Heron",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_131_UI.webp",
+    "skillDescription": "Transform into Cyan-Feathered Heron to charge at the enemies, dealing Aero DMG and interrupt enemy Special Skill.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_131_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_131_UI.webp"
+  },
+  {
+    "id": "echo:diurnus-knight",
+    "name": "Diurnus Knight",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32023_UI.webp",
+    "skillDescription": "Transform into Diurnus Knight and deal Spectro DMG to enemies. Deal increased DMG to enemies inflicted by Spectro Frazzle.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32023_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32023_UI.webp"
+  },
+  {
+    "id": "echo:flautist",
+    "name": "Flautist",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:void-thunder",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_201_UI.webp",
+    "skillDescription": "Transform into a Flautist to deal Electro DMG and recover Concerto Energy on hit.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_201_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_201_UI.webp"
+  },
+  {
+    "id": "echo:flora-reindeer",
+    "name": "Flora Reindeer",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:rite-of-gilded-revelation",
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32051_UI.webp",
+    "skillDescription": "Summons a Flora Reindeer to attack enemies, dealing Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32051_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32051_UI.webp"
+  },
+  {
+    "id": "echo:fog-lionarch",
+    "name": "Fog Lionarch",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace",
+      "sonata:heart-of-evil-s-purge",
+      "sonata:lamp-of-nether-road"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32067_UI.webp",
+    "skillDescription": "Summon Fog Lionarch to attack enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32067_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32067_UI.webp"
+  },
+  {
+    "id": "echo:forbidden-bastion",
+    "name": "Forbidden Bastion",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace",
+      "sonata:heart-of-evil-s-purge",
+      "sonata:lamp-of-nether-road"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32068_UI.webp",
+    "skillDescription": "Summon Forbidden Bastion to attack enemies, dealing Glacio DMG. Resonators with this Echo equipped in the main slot gain Healing Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32068_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32068_UI.webp"
+  },
+  {
+    "id": "echo:formrender",
+    "name": "Formrender",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:heart-of-sworn-vigil",
+      "sonata:flower-of-tinged-yearning"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32070_UI.webp",
+    "skillDescription": "Summon a Formrender to attack an enemy dealing Fusion DMG. Having this in the main slot grants Energy Regen.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32070_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32070_UI.webp"
+  },
+  {
+    "id": "echo:frostbite-coleoid",
+    "name": "Frostbite Coleoid",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:halo-of-starry-radiance",
+      "sonata:wishes-of-quiet-snowfall"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32057_UI.webp",
+    "skillDescription": "Summon a Frostbite Coeloid to punch enemies, dealing Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32057_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32057_UI.webp"
+  },
+  {
+    "id": "echo:glacio-dreadmane",
+    "name": "Glacio Dreadmane",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_985_UI.webp",
+    "skillDescription": "Transform into a Glacio Dreadmane to deal consecutive attacks. Can be cast in mid-air.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_985_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_985_UI.webp"
+  },
+  {
+    "id": "echo:glommoth",
+    "name": "Glommoth",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:trailblazing-star",
+      "sonata:wishes-of-quiet-snowfall"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32061_UI.webp",
+    "skillDescription": "Summon a Glommoth to attack enemies, dealing Glacio DMG and granding Glacio DMG Bonus to the incoming Resonator.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32061_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32061_UI.webp"
+  },
+  {
+    "id": "echo:havoc-dreadmane",
+    "name": "Havoc Dreadmane",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_984_UI.webp",
+    "skillDescription": "Transform into a Havoc Dreadmane to launch tail strikes, dealing Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_984_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_984_UI.webp"
+  },
+  {
+    "id": "echo:hoochief",
+    "name": "Hoochief",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:rejuvenating-glow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_989_UI.webp",
+    "skillDescription": "Transform into Hoochief Cyclone to deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_989_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_989_UI.webp"
+  },
+  {
+    "id": "echo:hurriclaw",
+    "name": "Hurriclaw",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:tidebreaking-courage",
+      "sonata:gusts-of-welkin",
+      "sonata:crown-of-valor"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32032_UI.webp",
+    "skillDescription": "Transform into Hurriclaw and charge forward, dealing Aero DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32032_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32032_UI.webp"
+  },
+  {
+    "id": "echo:ironhoof",
+    "name": "Ironhoof",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:wishes-of-quiet-snowfall",
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32053_UI.webp",
+    "skillDescription": "Transform into an Ironhoof to charge at enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32053_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32053_UI.webp"
+  },
+  {
+    "id": "echo:kerasaur",
+    "name": "Kerasaur",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:windward-pilgrimage",
+      "sonata:flaming-clawprint",
+      "sonata:flamewing-s-shadow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31062_UI.webp",
+    "skillDescription": "Transform into Kerasaur to leap into the air and slam down, dealing Aero DMG. Shortly after hitting the target, use Echo Skill again to charge at the target, dealing Aero DMG. The Resonator with this Echo equipped in their main slot gains Aero and Resonance Liberation DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31062_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31062_UI.webp"
+  },
+  {
+    "id": "echo:kronablight",
+    "name": "Kronablight",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:trailblazing-star",
+      "sonata:chromatic-foam"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32059_UI.webp",
+    "skillDescription": "Transform into a Kronablight to attack enemies, dealing Electro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32059_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32059_UI.webp"
+  },
+  {
+    "id": "echo:lightcrusher",
+    "name": "Lightcrusher",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_328_UI.webp",
+    "skillDescription": "Lunge forward as a Lightcrusher, dealing Spectro DMG. Hold the Echo Skill to lunge for a longer distance after gathering momentum in the Lightcrusher form.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_324_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_324_UI.webp"
+  },
+  {
+    "id": "echo:lumiscale-construct",
+    "name": "Lumiscale Construct",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:void-thunder"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_329_UI.webp",
+    "skillDescription": "Transform into a Lumiscale Construct and enter a Parry Stance. When attacked, perform a Counterattack. If you parry a Special Skill attack, interrupt it and deal extra damage.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_325_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_325_UI.webp"
+  },
+  {
+    "id": "echo:mining-reindeer",
+    "name": "Mining Reindeer",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32052_UI.webp",
+    "skillDescription": "Summons a Mining Reindeer to attack enemies, dealing Electro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32052_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32052_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-cyan-feathered-heron",
+    "name": "Nightmare: Cyan-Feathered Heron",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:law-of-harmony"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32046_UI.webp",
+    "skillDescription": "Transform into Cyan-Feathered Heron and charge at enemies, dealing 236.80% Aero DMG; This Echo Skill interrupts enemy Special Skills upon dealing damage.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32046_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32046_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-roseshroom",
+    "name": "Nightmare: Roseshroom",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:thread-of-severed-fate"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32048_UI.webp",
+    "skillDescription": "Summon a Roseshroom that fires a laser, dealing 57.07% Havoc DMG up to 3 times.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32048_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32048_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-tambourinist",
+    "name": "Nightmare: Tambourinist",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:dream-of-the-lost"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32043_UI.webp",
+    "skillDescription": "Summon a Tambourinist to aid the Resonators in the team in combat with Havoc DMG attacks.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32043_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32043_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-violet-feathered-heron",
+    "name": "Nightmare: Violet-Feathered Heron",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:crown-of-valor"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32045_UI.webp",
+    "skillDescription": "Transform into Violet-Feathered Heron and enter a Parry Stance. Counterattack when the Parry Stance is over, dealing 288.00% Electro DMG. If attacked during the Parry Stance, you can counterattack in advance and additionally recover 5 Concerto Energy.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32045_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32045_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-viridblaze-saurian",
+    "name": "Nightmare: Viridblaze Saurian",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:flamewing-s-shadow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32047_UI.webp",
+    "skillDescription": "Summon a Viridblaze Saurian to continuously spit fire, dealing 17.12% Fusion DMG 10 times.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32047_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32047_UI.webp"
+  },
+  {
+    "id": "echo:nocturnus-knight",
+    "name": "Nocturnus Knight",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:midnight-veil",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32024_UI.webp",
+    "skillDescription": "Transform into Nocturnus Knight and deal Havoc DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32024_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32024_UI.webp"
+  },
+  {
+    "id": "echo:pilgrim-s-shell",
+    "name": "Pilgrim's Shell",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:windward-pilgrimage",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32034_UI.webp",
+    "skillDescription": "Transform into a Pilgrim's Shell to attack nearby enemies and deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32034_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32034_UI.webp"
+  },
+  {
+    "id": "echo:questless-knight",
+    "name": "Questless Knight",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:midnight-veil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32022_UI.webp",
+    "skillDescription": "Transform into Questless Knight and deal Electro DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32022_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32022_UI.webp"
+  },
+  {
+    "id": "echo:rage-against-the-statue",
+    "name": "Rage Against the Statue",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:gusts-of-welkin",
+      "sonata:law-of-harmony"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32031_UI.webp",
+    "skillDescription": "Transform into Rage Against the Statue and deal Spectro DMG to enemies. Hold the Echo Skill to charge towards enemies, dealing Spectro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32031_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32031_UI.webp"
+  },
+  {
+    "id": "echo:reminiscence-kronaclaw",
+    "name": "Reminiscence - Kronaclaw",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:trailblazing-star",
+      "sonata:chromatic-foam"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32060_UI.webp",
+    "skillDescription": "Transform into a Kronaclaw to attack enemies, dealing Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32060_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32060_UI.webp"
+  },
+  {
+    "id": "echo:rocksteady-guardian",
+    "name": "Rocksteady Guardian",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:celestial-light",
+      "sonata:rejuvenating-glow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_241_UI.webp",
+    "skillDescription": "Transform into the Rocksteady Guardian to enter a Parry Stance. Counterattack when hit by Special Skill to interrupt enemy Special Skills and deal Spectro DMG based on Max HP.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_241_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_241_UI.webp"
+  },
+  {
+    "id": "echo:roseshroom",
+    "name": "Roseshroom",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_311_UI.webp",
+    "skillDescription": "Summon a Roseshroom to fire a laser, and deal Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_311_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_311_UI.webp"
+  },
+  {
+    "id": "echo:sabercat-prowler",
+    "name": "Sabercat Prowler",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:rite-of-gilded-revelation",
+      "sonata:sound-of-true-name"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32056_UI.webp",
+    "skillDescription": "Summon a Sabercat Reaver to attack enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32056_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32056_UI.webp"
+  },
+  {
+    "id": "echo:sabercat-reaver",
+    "name": "Sabercat Reaver",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:rite-of-gilded-revelation",
+      "sonata:sound-of-true-name"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32055_UI.webp",
+    "skillDescription": "Summon a Sabercat Reaver to attack enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32055_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32055_UI.webp"
+  },
+  {
+    "id": "echo:skywatch-lancer",
+    "name": "Skywatch Lancer",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:flash-of-electric-reflection",
+      "sonata:flower-of-tinged-yearning"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32069_UI.webp",
+    "skillDescription": "Summon a Skywatch Lancer to deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32069_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32069_UI.webp"
+  },
+  {
+    "id": "echo:soulfrayer",
+    "name": "Soulfrayer",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:heart-of-sworn-vigil",
+      "sonata:flash-of-electric-reflection"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32071_UI.webp",
+    "skillDescription": "Summon a Soulfrayer to attack enemies dealing Electro DMG and granting Electro DMG Bonus to the incoming Resonator.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32071_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32071_UI.webp"
+  },
+  {
+    "id": "echo:spacetrek-explorer",
+    "name": "Spacetrek Explorer",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:halo-of-starry-radiance",
+      "sonata:chromatic-foam",
+      "sonata:sound-of-true-name"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32054_UI.webp",
+    "skillDescription": "Summon a Spacetrek Explorer to grant a shield to Resonators.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32054_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32054_UI.webp"
+  },
+  {
+    "id": "echo:spearback",
+    "name": "Spearback",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:moonlit-clouds",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_986_UI.webp",
+    "skillDescription": "Summon a Spearback to perform continuous claw strikes, dealing Physical DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_986_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_986_UI.webp"
+  },
+  {
+    "id": "echo:stonewall-bracer",
+    "name": "Stonewall Bracer",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:rejuvenating-glow",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_181_UI.webp",
+    "skillDescription": "Transform into Stonewall Bracer and charge forward. Successful hits grant a follow-up strike and a shield.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_181_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_181_UI.webp"
+  },
+  {
+    "id": "echo:tambourinist",
+    "name": "Tambourinist",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_201_UI.webp",
+    "skillDescription": "Summon a Tambourinist to let friendly units inflict additional Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_201_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_201_UI.webp"
+  },
+  {
+    "id": "echo:twin-nova-collapsar-blade",
+    "name": "Twin Nova - Collapsar Blade",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:rite-of-gilded-revelation",
+      "sonata:trailblazing-star",
+      "sonata:sound-of-true-name"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32050_UI.webp",
+    "skillDescription": "Transform into Twin Nova - Collapsar Blade to fire at enemies, dealing Electro DMG. The Resonator with this Echo equipped in the main slot gains Electro and Basic Attack Bonuses. Equipping Twin Nova - Nebulous Cannon at the same time grants special Echo Skill effects.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32050_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32050_UI.webp"
+  },
+  {
+    "id": "echo:twin-nova-nebulous-cannon",
+    "name": "Twin Nova - Nebulous Cannon",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:rite-of-gilded-revelation",
+      "sonata:chromatic-foam"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32049_UI.webp",
+    "skillDescription": "Transform into Twin Nova - Nebulous Cannon to launch slashes at enemies, dealing Spectro DMG. The Resonator with this Echo equipped in the main slot gains Spectro and Basic Attack Bonuses. Equipping Twin Nova - Collapsar Blade at the same time grants special Echo Skill effects.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32049_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32049_UI.webp"
+  },
+  {
+    "id": "echo:violet-feathered-heron",
+    "name": "Violet-Feathered Heron",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:void-thunder"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_121_UI.webp",
+    "skillDescription": "Transform into Violet-Feathered Heron to block enemy attacks. Counterattack to deal Electro DMG and recover Concerto Energy.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_121_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_121_UI.webp"
+  },
+  {
+    "id": "echo:viridblaze-saurian",
+    "name": "Viridblaze Saurian",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_291_UI.webp",
+    "skillDescription": "Summon a Viridblaze Saurian to continuously spit fire, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_291_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_291_UI.webp"
+  },
+  {
+    "id": "echo:vitreum-dancer",
+    "name": "Vitreum Dancer",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32029_UI.webp",
+    "skillDescription": "Transform into Vitreum Dancer and deal Electro DMG to enemies. Equipping this Echo in the main slot grants Electro DMG Bonus.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32029_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32029_UI.webp"
+  },
+  {
+    "id": "echo:voidwing-moth",
+    "name": "Voidwing Moth",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32066_UI.webp",
+    "skillDescription": "Press Echo Skill to transform in Voidwing Moth, dealing Spectro DMG. Hold Echo Skill to continuously attack, dealing Spectro DMG. Using this Echo Skill increases the ATK of the incoming Resonator.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32066_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32066_UI.webp"
+  },
+  {
+    "id": "echo:windlash-coleoid",
+    "name": "Windlash Coleoid",
+    "cost": 3,
+    "sonataSetKeys": [
+      "sonata:rite-of-gilded-revelation",
+      "sonata:wishes-of-quiet-snowfall"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_32058_UI.webp",
+    "skillDescription": "Transform into a Windlash Coeloid to kick enemies, dealing Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_32058_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_32058_UI.webp"
+  },
+  {
+    "id": "echo:aero-drake",
+    "name": "Aero Drake",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:tidebreaking-courage",
+      "sonata:gusts-of-welkin",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31055_UI.webp",
+    "skillDescription": "Summon an Aero Drake to deal Aero DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31055_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31055_UI.webp"
+  },
+  {
+    "id": "echo:aero-predator",
+    "name": "Aero Predator",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:void-thunder",
+      "sonata:sierra-gale"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_231_UI.webp",
+    "skillDescription": "Summon an Aero Predator to deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_231_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_231_UI.webp"
+  },
+  {
+    "id": "echo:aero-prism",
+    "name": "Aero Prism",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31051_UI.webp",
+    "skillDescription": "Summon an Aero Prism to deal Aero DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31051_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31051_UI.webp"
+  },
+  {
+    "id": "echo:aureate-picket",
+    "name": "Aureate Picket",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:heart-of-evil-s-purge",
+      "sonata:flash-of-electric-reflection"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31093_UI.webp",
+    "skillDescription": "Transform into an Aureat Picket, immediately recover HP, then deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31093_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31093_UI.webp"
+  },
+  {
+    "id": "echo:baby-viridblaze-saurian",
+    "name": "Baby Viridblaze Saurian",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:void-thunder",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_281_UI.webp",
+    "skillDescription": "Transform into a Baby Viridblaze Saurian, rest in place to restore HP.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_281_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_281_UI.webp"
+  },
+  {
+    "id": "echo:bloomburst-puppet",
+    "name": "Bloomburst Puppet",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:heart-of-sworn-vigil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31104_UI.webp",
+    "skillDescription": "Summon a Bloomburst Puppet to attack enemies dealing Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31104_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31104_UI.webp"
+  },
+  {
+    "id": "echo:calcified-junrock",
+    "name": "Calcified Junrock",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:empyrean-anthem",
+      "sonata:tidebreaking-courage",
+      "sonata:crown-of-valor"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31050_UI.webp",
+    "skillDescription": "Summon a Calcified Junrock to heal nearby Resonators in the team.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31050_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31050_UI.webp"
+  },
+  {
+    "id": "echo:chest-mimic",
+    "name": "Chest Mimic",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:midnight-veil",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31048_UI.webp",
+    "skillDescription": "Summon a Chest Mimic to deal consecutive Spectro DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31048_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31048_UI.webp"
+  },
+  {
+    "id": "echo:chirpuff",
+    "name": "Chirpuff",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_971_UI.webp",
+    "skillDescription": "Summon a Chirpuff to blast a powerful gust of wind. Deals Aero DMG and knocks enemies back.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_971_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_971_UI.webp"
+  },
+  {
+    "id": "echo:chop-chop-headless",
+    "name": "Chop Chop: Headless",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31040_UI.webp",
+    "skillDescription": "Summon a Chop Chop: Headless to deal Fusion DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31040_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31040_UI.webp"
+  },
+  {
+    "id": "echo:chop-chop-leftless",
+    "name": "Chop Chop: Leftless",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31041_UI.webp",
+    "skillDescription": "Summon a Chop Chop: Leftless to deal Spectro DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31041_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31041_UI.webp"
+  },
+  {
+    "id": "echo:chop-chop-rightless",
+    "name": "Chop Chop: Rightless",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31042_UI.webp",
+    "skillDescription": "Summon a Chop Chop: Rightless to deal Havoc DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31042_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31042_UI.webp"
+  },
+  {
+    "id": "echo:clang-bang",
+    "name": "Clang Bang",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_1001_UI.webp",
+    "skillDescription": "Summon a Clang Bang that follows the enemy and eventually self-combusts, dealing Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_9993_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_9993_UI.webp"
+  },
+  {
+    "id": "echo:cruisewing",
+    "name": "Cruisewing",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:celestial-light",
+      "sonata:rejuvenating-glow",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_251_UI.webp",
+    "skillDescription": "Summon a Cruisewing to heal friendly units.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_251_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_251_UI.webp"
+  },
+  {
+    "id": "echo:devotee-s-flesh",
+    "name": "Devotee's Flesh",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:gusts-of-welkin",
+      "sonata:windward-pilgrimage",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31061_UI.webp",
+    "skillDescription": "Summon a Devotee's Flesh to deal Aero DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31061_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31061_UI.webp"
+  },
+  {
+    "id": "echo:diamondclaw",
+    "name": "Diamondclaw",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:moonlit-clouds",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_987_UI.webp",
+    "skillDescription": "Transform into Diamondclaw to enter a Defense Stance. Counterattack to deal Physical DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_987_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_987_UI.webp"
+  },
+  {
+    "id": "echo:diggy-duggy",
+    "name": "Diggy Duggy",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31047_UI.webp",
+    "skillDescription": "Transform into Diggy Duggy and deal Physical DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31047_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31047_UI.webp"
+  },
+  {
+    "id": "echo:dwarf-cassowary",
+    "name": "Dwarf Cassowary",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:rejuvenating-glow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_330_UI.webp",
+    "skillDescription": "Summon a Dwarf Cassowary to attack, dealing Physical DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_326_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_326_UI.webp"
+  },
+  {
+    "id": "echo:electro-drake",
+    "name": "Electro Drake",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:midnight-veil",
+      "sonata:gusts-of-welkin",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31056_UI.webp",
+    "skillDescription": "Summon an Electro Drake to deal Electric DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31056_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31056_UI.webp"
+  },
+  {
+    "id": "echo:electro-predator",
+    "name": "Electro Predator",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:void-thunder"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_031_UI.webp",
+    "skillDescription": "Summon an Electro Predator to fire a rain of arrows, dealing Electro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_031_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_031_UI.webp"
+  },
+  {
+    "id": "echo:excarat",
+    "name": "Excarat",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_271_UI.webp",
+    "skillDescription": "Transform into Excarat to quickly advance and become immune to damage.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_271_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_271_UI.webp"
+  },
+  {
+    "id": "echo:fae-ignis",
+    "name": "Fae Ignis",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:midnight-veil",
+      "sonata:dream-of-the-lost"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31043_UI.webp",
+    "skillDescription": "Summon a Fae Ignis to deal Havoc DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31043_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31043_UI.webp"
+  },
+  {
+    "id": "echo:fission-junrock",
+    "name": "Fission Junrock",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:void-thunder",
+      "sonata:rejuvenating-glow",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_021_UI.webp",
+    "skillDescription": "Summon a Fission Junrock for healing. If not in combat, it picks up minerals or plants nearby for you.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_021_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_021_UI.webp"
+  },
+  {
+    "id": "echo:flora-drone",
+    "name": "Flora Drone",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:rite-of-gilded-revelation",
+      "sonata:sound-of-true-name",
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31077_UI.webp",
+    "skillDescription": "Summon a Flora Drone, dealing Aero DMG to enemies and healing Resonators.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31077_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31077_UI.webp"
+  },
+  {
+    "id": "echo:fog-lionarch-body",
+    "name": "Fog Lionarch: Body",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace",
+      "sonata:heart-of-sworn-vigil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31100_UI.webp",
+    "skillDescription": "Summon Fog Lionarch: Body to attack enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31100_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31100_UI.webp"
+  },
+  {
+    "id": "echo:fog-lionarch-head",
+    "name": "Fog Lionarch: Head",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace",
+      "sonata:heart-of-sworn-vigil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31101_UI.webp",
+    "skillDescription": "Summon Fog Lionarch: Head to attack enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31101_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31101_UI.webp"
+  },
+  {
+    "id": "echo:frostscourge-stalker",
+    "name": "Frostscourge Stalker",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:midnight-veil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31039_UI.webp",
+    "skillDescription": "Summon a Frostscourge Stalker to deal Glacio DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31039_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31039_UI.webp"
+  },
+  {
+    "id": "echo:fusion-drake",
+    "name": "Fusion Drake",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:windward-pilgrimage",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31058_UI.webp",
+    "skillDescription": "Summon a Fusion Drake to deal Fusion DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31058_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31058_UI.webp"
+  },
+  {
+    "id": "echo:fusion-dreadmane",
+    "name": "Fusion Dreadmane",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:rejuvenating-glow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_980_UI.webp",
+    "skillDescription": "Summon a Fusion Dreadmane to fiercely strike the enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_980_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_980_UI.webp"
+  },
+  {
+    "id": "echo:fusion-prism",
+    "name": "Fusion Prism",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:molten-rift",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_151_UI.webp",
+    "skillDescription": "Summon a Fusion Prism that deals Fusion DMG with crystal shards.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_151_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_151_UI.webp"
+  },
+  {
+    "id": "echo:fusion-warrior",
+    "name": "Fusion Warrior",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:void-thunder",
+      "sonata:sierra-gale"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_041_UI.webp",
+    "skillDescription": "Transform into Fusion Warrior to block enemy attacks. Deal Fusion DMG and reduce this Echo Skill's CD when the block is successful.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_041_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_041_UI.webp"
+  },
+  {
+    "id": "echo:galescourge-stalker",
+    "name": "Galescourge Stalker",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31037_UI.webp",
+    "skillDescription": "Summon a Galescourge Stalker to heal nearby party members.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31037_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31037_UI.webp"
+  },
+  {
+    "id": "echo:geospider-s4",
+    "name": "Geospider S4",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:halo-of-starry-radiance",
+      "sonata:trailblazing-star"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31079_UI.webp",
+    "skillDescription": "Summon a Geospider S4 to attack enemies, dealing Spectro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31079_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31079_UI.webp"
+  },
+  {
+    "id": "echo:glacio-drake",
+    "name": "Glacio Drake",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:gusts-of-welkin",
+      "sonata:windward-pilgrimage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31057_UI.webp",
+    "skillDescription": "Summon a Glacio Drake to deal Glacio DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31057_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31057_UI.webp"
+  },
+  {
+    "id": "echo:glacio-predator",
+    "name": "Glacio Predator",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_101_UI.webp",
+    "skillDescription": "Summon a Glacio Predator to throw ice spears and deal Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_101_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_101_UI.webp"
+  },
+  {
+    "id": "echo:glacio-prism",
+    "name": "Glacio Prism",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:havoc-eclipse",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_141_UI.webp",
+    "skillDescription": "Summon a Glacio Prism that deals Glacio DMG with crystal shards.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_141_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_141_UI.webp"
+  },
+  {
+    "id": "echo:golden-junrock",
+    "name": "Golden Junrock",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:eternal-radiance",
+      "sonata:law-of-harmony"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31049_UI.webp",
+    "skillDescription": "Summon a Golden Junrock to deal Spectro DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31049_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31049_UI.webp"
+  },
+  {
+    "id": "echo:gulpuff",
+    "name": "Gulpuff",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_111_UI.webp",
+    "skillDescription": "Summon a Gulpuff to blow bubbles and cause Glacio damage.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_111_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_111_UI.webp"
+  },
+  {
+    "id": "echo:havoc-drake",
+    "name": "Havoc Drake",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:windward-pilgrimage",
+      "sonata:flaming-clawprint",
+      "sonata:thread-of-severed-fate"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31060_UI.webp",
+    "skillDescription": "Summon a Havoc Drake to deal Havoc DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31060_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31060_UI.webp"
+  },
+  {
+    "id": "echo:havoc-prism",
+    "name": "Havoc Prism",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:void-thunder",
+      "sonata:celestial-light",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_171_UI.webp",
+    "skillDescription": "Summon a Havoc Prism that deals Havoc DMG with crystal shards.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_171_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_171_UI.webp"
+  },
+  {
+    "id": "echo:havoc-warrior",
+    "name": "Havoc Warrior",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:celestial-light",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_051_UI.webp",
+    "skillDescription": "Transform into a Havoc Warrior to continuously deal Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_051_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_051_UI.webp"
+  },
+  {
+    "id": "echo:hoartoise",
+    "name": "Hoartoise",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_969_UI.webp",
+    "skillDescription": "Transform into a Hoartoise and slowly restore HP.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_969_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_969_UI.webp"
+  },
+  {
+    "id": "echo:hocus-pocus",
+    "name": "Hocus Pocus",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31045_UI.webp",
+    "skillDescription": "Summon a Hocus Pocus to deal consecutive Havoc DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31045_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31045_UI.webp"
+  },
+  {
+    "id": "echo:hooscamp",
+    "name": "Hooscamp",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_988_UI.webp",
+    "skillDescription": "Transform into Hooscamp Flinger and pounce, dealing Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_988_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_988_UI.webp"
+  },
+  {
+    "id": "echo:iceglint-dancer",
+    "name": "Iceglint Dancer",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:trailblazing-star",
+      "sonata:wishes-of-quiet-snowfall",
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31083_UI.webp",
+    "skillDescription": "Transform into an Iceglint Dancer to attack enemies, dealing Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31083_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31083_UI.webp"
+  },
+  {
+    "id": "echo:jade-nether-serpent",
+    "name": "Jade Nether Serpent",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:heart-of-sworn-vigil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31103_UI.webp",
+    "skillDescription": "Summon a Jade Nether Serpent to deal Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31103_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31103_UI.webp"
+  },
+  {
+    "id": "echo:kernel-puppet-anger",
+    "name": "Kernel Puppet: Anger",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:heart-of-evil-s-purge",
+      "sonata:heart-of-sworn-vigil"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31095_UI.webp",
+    "skillDescription": "Summon Kernel Puppet: Anger to attack enemies, deaing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31095_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31095_UI.webp"
+  },
+  {
+    "id": "echo:kernel-puppet-fright",
+    "name": "Kernel Puppet: Fright",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:lamp-of-nether-road",
+      "sonata:flower-of-tinged-yearning"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31099_UI.webp",
+    "skillDescription": "Summon Kernel Puppet: Fright to attack enemies, dealing Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31099_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31099_UI.webp"
+  },
+  {
+    "id": "echo:kernel-puppet-grief",
+    "name": "Kernel Puppet: Grief",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:lamp-of-nether-road",
+      "sonata:flower-of-tinged-yearning"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31098_UI.webp",
+    "skillDescription": "Summon Kernel Puppet: Grief to attack enemies, dealing Spectro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31098_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31098_UI.webp"
+  },
+  {
+    "id": "echo:kernel-puppet-joy",
+    "name": "Kernel Puppet: Joy",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace",
+      "sonata:flower-of-tinged-yearning"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31094_UI.webp",
+    "skillDescription": "Summon Kernel Puppet: Joy to attack enemies, dealing Physical DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31094_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31094_UI.webp"
+  },
+  {
+    "id": "echo:kernel-puppet-reflection",
+    "name": "Kernel Puppet: Reflection",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:heart-of-evil-s-purge",
+      "sonata:flower-of-tinged-yearning"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31097_UI.webp",
+    "skillDescription": "Summon Kernel Puppet: Reflection to attack enemies, dealing Electro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31097_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31097_UI.webp"
+  },
+  {
+    "id": "echo:kernel-puppet-worry",
+    "name": "Kernel Puppet: Worry",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:heart-of-evil-s-purge",
+      "sonata:flash-of-electric-reflection"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31096_UI.webp",
+    "skillDescription": "Summon Kernel Puppet: Worry to attack enemies, dealing Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31096_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31096_UI.webp"
+  },
+  {
+    "id": "echo:la-guardia",
+    "name": "La Guardia",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:midnight-veil",
+      "sonata:gusts-of-welkin",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31052_UI.webp",
+    "skillDescription": "Transform into La Guardia and deal Physical DMG to enemies. Hold the Echo Skill to launch a ranged attack that deals Physical DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31052_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31052_UI.webp"
+  },
+  {
+    "id": "echo:lava-larva",
+    "name": "Lava Larva",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_326_UI.webp",
+    "skillDescription": "Summon a Lava Larva that continuously attacks enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_322_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_322_UI.webp"
+  },
+  {
+    "id": "echo:lottie-lost",
+    "name": "Lottie Lost",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:frosty-resolve",
+      "sonata:tidebreaking-courage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_071_UI.webp",
+    "skillDescription": "Summon a Lottie Lost to deal Spectro DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_071_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_071_UI.webp"
+  },
+  {
+    "id": "echo:mining-drone",
+    "name": "Mining Drone",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:halo-of-starry-radiance",
+      "sonata:rite-of-gilded-revelation",
+      "sonata:sound-of-true-name",
+      "sonata:reel-of-spliced-memories"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31078_UI.webp",
+    "skillDescription": "Transform into a Mining Drone to attack enemies, dealing Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31078_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31078_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-aero-predator",
+    "name": "Nightmare: Aero Predator",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:crown-of-valor"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31066_UI.webp",
+    "skillDescription": "Summon an Aero Predator that throws a dart forward. The dart will bounce between enemies up to three times, dealing 28.80% Aero DMG each time it hits.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31066_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31066_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-baby-roseshroom",
+    "name": "Nightmare: Baby Roseshroom",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:flamewing-s-shadow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31073_UI.webp",
+    "skillDescription": "Summon a Baby Roseshroom that fires a laser, dealing 32.00%+64 Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31073_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31073_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-baby-viridblaze-saurian",
+    "name": "Nightmare: Baby Viridblaze Saurian",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:flamewing-s-shadow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31072_UI.webp",
+    "skillDescription": "Transform into Baby Viridblaze Saurian to rest in place, and slowly restore HP.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31072_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31072_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-chirpuff",
+    "name": "Nightmare: Chirpuff",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:law-of-harmony"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31068_UI.webp",
+    "skillDescription": "Summons a Chirpuff that self-inflates and blasts a powerful gust of wind forward 3 times. Each blast inflicts 38.40% Aero DMG and pushes enemies backwards.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31068_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31068_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-dwarf-cassowary",
+    "name": "Nightmare: Dwarf Cassowary",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:thread-of-severed-fate"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31076_UI.webp",
+    "skillDescription": "Summon a Dwarf Cassowary that tracks and attacks the enemy, dealing 38.40% Physical DMG 3 time(s).",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31076_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31076_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-electro-predator",
+    "name": "Nightmare: Electro Predator",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:crown-of-valor"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31065_UI.webp",
+    "skillDescription": "Summon an Electro Predator to shoot the enemy 5 times. The first 4 shots deals 17.28% Electro DMG, and the last deals 46.08 Electro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31065_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31065_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-glacio-predator",
+    "name": "Nightmare: Glacio Predator",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:dream-of-the-lost"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31064_UI.webp",
+    "skillDescription": "Summon a Glacio Predator to throw ice spears and deal Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31064_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31064_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-gulpuff",
+    "name": "Nightmare: Gulpuff",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:law-of-harmony"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31067_UI.webp",
+    "skillDescription": "Summons a Gulpuff that blows bubbles 5 times, each dealing 23.04% Glacio DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31067_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31067_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-havoc-warrior",
+    "name": "Nightmare: Havoc Warrior",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:dream-of-the-lost"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31063_UI.webp",
+    "skillDescription": "Transform into Havoc Warrior to continuously deal Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31063_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31063_UI.webp"
+  },
+  {
+    "id": "echo:nightmare-tick-tack",
+    "name": "Nightmare: Tick Tack",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:thread-of-severed-fate"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31075_UI.webp",
+    "skillDescription": "Summon a Tick Tack that charges and bites the enemy. The charge from Tick Tack will deal 68.48% Havoc DMG to the enemy, and the bite will deal 102.72% Havoc DMG to the enemy. Reduces enemy Vibration Strength by up to 5.00% during 5s.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31075_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31075_UI.webp"
+  },
+  {
+    "id": "echo:nimbus-wraith",
+    "name": "Nimbus Wraith",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:midnight-veil",
+      "sonata:empyrean-anthem",
+      "sonata:flamewing-s-shadow"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31044_UI.webp",
+    "skillDescription": "Summon a Nimbus Wraith to heal the active Resonator.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31044_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31044_UI.webp"
+  },
+  {
+    "id": "echo:porcelain-picket",
+    "name": "Porcelain Picket",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:lamp-of-nether-road",
+      "sonata:flash-of-electric-reflection"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31091_UI.webp",
+    "skillDescription": "Summon Porcelain Picket to deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31091_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31091_UI.webp"
+  },
+  {
+    "id": "echo:sabyr-boar",
+    "name": "Sabyr Boar",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:freezing-frost",
+      "sonata:sierra-gale",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_261_UI.webp",
+    "skillDescription": "Summon a Sabyr Boar to charge and deal Physical DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_261_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_261_UI.webp"
+  },
+  {
+    "id": "echo:sacerdos",
+    "name": "Sacerdos",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:gusts-of-welkin",
+      "sonata:windward-pilgrimage"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31054_UI.webp",
+    "skillDescription": "Summon a Sacerdos to deal Aero DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31054_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31054_UI.webp"
+  },
+  {
+    "id": "echo:sagittario",
+    "name": "Sagittario",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:eternal-radiance",
+      "sonata:gusts-of-welkin",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31053_UI.webp",
+    "skillDescription": "Transform into Sagittario to move and deal Spectro DMG to enemies. Getiing attacked while moving in the Sagittario form triggers a damage avoiding enhanced Dodge Counter.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31053_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31053_UI.webp"
+  },
+  {
+    "id": "echo:shadow-stepper",
+    "name": "Shadow Stepper",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:trailblazing-star",
+      "sonata:chromatic-foam",
+      "sonata:wishes-of-quiet-snowfall"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31084_UI.webp",
+    "skillDescription": "Summon a Shadow Stepper to attack enemies, dealing Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31084_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31084_UI.webp"
+  },
+  {
+    "id": "echo:smiter",
+    "name": "Smiter",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31090_UI.webp",
+    "skillDescription": "Summon Smiter to deal Spectro DMG",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31090_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31090_UI.webp"
+  },
+  {
+    "id": "echo:smolder",
+    "name": "Smolder",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:song-of-feathered-trace"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31102_UI.webp",
+    "skillDescription": "Summon Smolder to attack enemies, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31102_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31102_UI.webp"
+  },
+  {
+    "id": "echo:snip-snap",
+    "name": "Snip Snap",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:rejuvenating-glow",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_061_UI.webp",
+    "skillDescription": "Summon a Snip Snap that throws fireballs, dealing Fusion DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_061_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_061_UI.webp"
+  },
+  {
+    "id": "echo:spectro-drake",
+    "name": "Spectro Drake",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:windward-pilgrimage",
+      "sonata:flaming-clawprint"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31059_UI.webp",
+    "skillDescription": "Summon a Spectro Drake to deal Spectro DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31059_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31059_UI.webp"
+  },
+  {
+    "id": "echo:spectro-prism",
+    "name": "Spectro Prism",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:void-thunder",
+      "sonata:celestial-light"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_161_UI.webp",
+    "skillDescription": "Summon a Spectro Prism that deals Spectro DMG with laser.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_161_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_161_UI.webp"
+  },
+  {
+    "id": "echo:stone-picket",
+    "name": "Stone Picket",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:lamp-of-nether-road",
+      "sonata:flash-of-electric-reflection"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31092_UI.webp",
+    "skillDescription": "Summon Stone Picket to deal Aero DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31092_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31092_UI.webp"
+  },
+  {
+    "id": "echo:tick-tack",
+    "name": "Tick Tack",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:havoc-eclipse",
+      "sonata:rejuvenating-glow",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_091_UI.webp",
+    "skillDescription": "Summon a Tick Tack that deals Havoc DMG and reduces enemy Vibration Strength.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_091_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_091_UI.webp"
+  },
+  {
+    "id": "echo:traffic-illuminator",
+    "name": "Traffic Illuminator",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:molten-rift",
+      "sonata:void-thunder",
+      "sonata:sierra-gale"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_1000_UI.webp",
+    "skillDescription": "Summon a Traffic Illuminator to immobilize the enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_9992_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_9992_UI.webp"
+  },
+  {
+    "id": "echo:tremor-warrior",
+    "name": "Tremor Warrior",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:halo-of-starry-radiance",
+      "sonata:chromatic-foam",
+      "sonata:sound-of-true-name",
+      "sonata:wishes-of-quiet-snowfall"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31074_UI.webp",
+    "skillDescription": "Transform into a Tremor Warrior to attack enemies, dealing Electro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31074_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31074_UI.webp"
+  },
+  {
+    "id": "echo:vanguard-junrock",
+    "name": "Vanguard Junrock",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:void-thunder",
+      "sonata:rejuvenating-glow",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_011_UI.webp",
+    "skillDescription": "Summon a Vanguard Junrock that charges forward, dealing Physical DMG to enemies in its path.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_011_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_011_UI.webp"
+  },
+  {
+    "id": "echo:voltscourge-stalker",
+    "name": "Voltscourge Stalker",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:midnight-veil",
+      "sonata:empyrean-anthem"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31038_UI.webp",
+    "skillDescription": "Summon a Voltscourge Stalker to deal Electro DMG to enemies.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31038_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31038_UI.webp"
+  },
+  {
+    "id": "echo:whiff-whaff",
+    "name": "Whiff Whaff",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:rejuvenating-glow",
+      "sonata:moonlit-clouds"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_081_UI.webp",
+    "skillDescription": "Summon a Whiff Whaff that deals Aero DMG and produces a Low-pressure Zone.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_081_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_081_UI.webp"
+  },
+  {
+    "id": "echo:young-roseshroom",
+    "name": "Young Roseshroom",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:sierra-gale",
+      "sonata:havoc-eclipse"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31073_UI.webp",
+    "skillDescription": "Summon a Baby Roseshroom to fire a laser, and deal Havoc DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31073_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31073_UI.webp"
+  },
+  {
+    "id": "echo:zig-zag",
+    "name": "Zig Zag",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:celestial-light",
+      "sonata:moonlit-clouds",
+      "sonata:lingering-tunes"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods/T_IconMonsterGoods_071_UI.webp",
+    "skillDescription": "Summon a Zig Zag that deals Spectro DMG, and creates a Stagnation Zone.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_071_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_071_UI.webp"
+  },
+  {
+    "id": "echo:zip-zap",
+    "name": "Zip Zap",
+    "cost": 1,
+    "sonataSetKeys": [
+      "sonata:pact-of-neonlight-leap",
+      "sonata:rite-of-gilded-revelation",
+      "sonata:chromatic-foam"
+    ],
+    "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_31082_UI.webp",
+    "skillDescription": "Summon a Zip Zap to attack enemies, dealing Electro DMG.",
+    "iconMiddle": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods160/T_IconMonsterGoods160_31082_UI.webp",
+    "iconSmall": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterGoods80/T_IconMonsterGoods80_31082_UI.webp"
+  }
+]

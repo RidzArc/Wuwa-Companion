@@ -1,0 +1,54 @@
+:root {
+  /* Blueprint §2.2 Design Tokens */
+  --bg: #0d1117;
+  --surface: #151c25;
+  --surface-elevated: #1c2632;
+  --surface-hover: #263543;
+  --accent-primary: #54d6cf;
+  --accent-secondary: #d6b66d;
+  --text-primary: #f0f3f6;
+  --text-secondary: #a1afbc;
+  --text-muted: #687887;
+  --border: #2b3946;
+  --success: #70c99b;
+  --warning: #e5b76d;
+  --danger: #e47777;
+
+  /* Tactical Elements Accent Colors */
+  --element-glacio: #71c6ff;
+  --element-fusion: #ff6847;
+  --element-electro: #c370ff;
+  --element-aero: #44e29b;
+  --element-spectro: #ffe072;
+  --element-havoc: #d559a4;
+
+  /* Layout Spacing & Sizing (Comfortable density default) */
+  --sidebar-width: 256px;
+  --sidebar-collapsed-width: 72px;
+  --topbar-height: 64px;
+  --content-padding: 24px;
+  --radius-card: 6px;
+  --radius-control: 4px;
+  --density-card-padding: 16px;
+  --density-row-height: 48px;
+}
+
+[data-density="compact"] {
+  --content-padding: 16px;
+  --density-card-padding: 12px;
+  --density-row-height: 38px;
+}
+
+/* Accent themes */
+[data-accent="cyan"] {
+  --accent-primary: #54d6cf;
+}
+[data-accent="gold"] {
+  --accent-primary: #d6b66d;
+}
+[data-accent="violet"] {
+  --accent-primary: #a87ffb;
+}
+[data-accent="emerald"] {
+  --accent-primary: #4ade80;
+}

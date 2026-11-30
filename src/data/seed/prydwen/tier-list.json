@@ -1,0 +1,258 @@
+{
+  "version": "3.8",
+  "lastUpdated": "November 2026",
+  "modes": {
+    "toa": {
+      "name": "Tower of Adversity",
+      "characters": [
+        {
+          "characterId": "resonator:shorekeeper",
+          "name": "The Shorekeeper",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "rarity": 5,
+          "tier": "T0",
+          "recommendedSequence": "S0",
+          "role": "support",
+          "ratingSummary": "Universal premier support offering 100% teamwide Crit Rate buff, hefty energy generation, and healing."
+        },
+        {
+          "characterId": "resonator:verina",
+          "name": "Verina",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "rarity": 5,
+          "tier": "T0",
+          "recommendedSequence": "S0",
+          "role": "support",
+          "ratingSummary": "Irreplaceable All-Type DMG Deepen buffer with instantaneous Outro burst and cheat-death mechanic."
+        },
+        {
+          "characterId": "resonator:lily",
+          "name": "Lily",
+          "element": "Spectro",
+          "weaponType": "Pistols",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "support",
+          "ratingSummary": "v3.8 debut support/healer focused on team survivability and DMG amplification; not a primary main DPS."
+        },
+        {
+          "characterId": "resonator:jinhsi",
+          "name": "Jinhsi",
+          "element": "Spectro",
+          "weaponType": "Broadblade",
+          "rarity": 5,
+          "tier": "T0",
+          "recommendedSequence": "S0",
+          "role": "main_dps",
+          "ratingSummary": "Highest single-instance nuke in Wuthering Waves with Jué coordination and fast Concerto rotations."
+        },
+        {
+          "characterId": "resonator:camellya",
+          "name": "Camellya",
+          "element": "Havoc",
+          "weaponType": "Sword",
+          "rarity": 5,
+          "tier": "T0",
+          "recommendedSequence": "S0",
+          "role": "main_dps",
+          "ratingSummary": "Supreme sustained Havoc hypercarry with continuous blossom AOE scaling and high mobility."
+        },
+        {
+          "characterId": "resonator:changli",
+          "name": "Changli",
+          "element": "Fusion",
+          "weaponType": "Sword",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "hybrid",
+          "ratingSummary": "Supreme dual-DPS driver with quickswap mechanics and massive Fusion / Resonance Liberation Deepen."
+        },
+        {
+          "characterId": "resonator:yinlin",
+          "name": "Yinlin",
+          "element": "Electro",
+          "weaponType": "Rectifier",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "sub_dps",
+          "ratingSummary": "Unmatched off-field Electro coordinated attacks, heavy crit scaling, and Electro/Liberation Deepen."
+        },
+        {
+          "characterId": "resonator:zhezhi",
+          "name": "Zhezhi",
+          "element": "Glacio",
+          "weaponType": "Rectifier",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "sub_dps",
+          "ratingSummary": "Essential Glacio & Skill DMG amplifier with stellar energy recovery for Jinhsi and Carlotta."
+        },
+        {
+          "characterId": "resonator:sanhua",
+          "name": "Sanhua",
+          "element": "Glacio",
+          "weaponType": "Sword",
+          "rarity": 4,
+          "tier": "T0.5",
+          "recommendedSequence": "S6",
+          "role": "sub_dps",
+          "ratingSummary": "Fastest Concerto rotation in the game (3s). 38% Basic Attack Deepen makes her universally tier 0.5."
+        },
+        {
+          "characterId": "resonator:xiangli-yao",
+          "name": "Xiangli Yao",
+          "element": "Electro",
+          "weaponType": "Gauntlets",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "main_dps",
+          "ratingSummary": "Dominant single-target boss shredder with immense Liberation scaling alongside Yinlin."
+        },
+        {
+          "characterId": "resonator:jiyan",
+          "name": "Jiyan",
+          "element": "Aero",
+          "weaponType": "Broadblade",
+          "rarity": 5,
+          "tier": "T1",
+          "recommendedSequence": "S0",
+          "role": "main_dps",
+          "ratingSummary": "Supreme multi-wave crowd control and Heavy Attack piercing dragon attacks."
+        },
+        {
+          "characterId": "resonator:carlotta",
+          "name": "Carlotta",
+          "element": "Glacio",
+          "weaponType": "Broadblade",
+          "rarity": 5,
+          "tier": "T1",
+          "recommendedSequence": "S0",
+          "role": "main_dps",
+          "ratingSummary": "High freeze burst and shatter damage with Zhezhi / Sanhua setups."
+        },
+        {
+          "characterId": "resonator:phoebe",
+          "name": "Phoebe",
+          "element": "Havoc",
+          "weaponType": "Rectifier",
+          "rarity": 5,
+          "tier": "T1",
+          "recommendedSequence": "S0",
+          "role": "sub_dps",
+          "ratingSummary": "Versatile Havoc sub-DPS and debuffer with long-range off-field projectiles."
+        },
+        {
+          "characterId": "resonator:mortefi",
+          "name": "Mortefi",
+          "element": "Fusion",
+          "weaponType": "Pistols",
+          "rarity": 4,
+          "tier": "T1",
+          "recommendedSequence": "S6",
+          "role": "sub_dps",
+          "ratingSummary": "Top-tier 4★ off-field turret with Heavy Attack Deepen, prime partner for Jiyan."
+        },
+        {
+          "characterId": "resonator:danjin",
+          "name": "Danjin",
+          "element": "Havoc",
+          "weaponType": "Sword",
+          "rarity": 4,
+          "tier": "T1.5",
+          "recommendedSequence": "S6",
+          "role": "hybrid",
+          "ratingSummary": "High-risk high-reward HP drain burst with 23% Havoc DMG Deepen for Camellya and Havoc Rover."
+        },
+        {
+          "characterId": "resonator:baizhi",
+          "name": "Baizhi",
+          "element": "Glacio",
+          "weaponType": "Rectifier",
+          "rarity": 4,
+          "tier": "T2",
+          "recommendedSequence": "S6",
+          "role": "support",
+          "ratingSummary": "Dependable F2P healer with euphoria buffs for third-floor ToA teams."
+        }
+      ]
+    },
+    "whiwa": {
+      "name": "Whimpering Wastes",
+      "characters": [
+        {
+          "characterId": "resonator:camellya",
+          "name": "Camellya",
+          "element": "Havoc",
+          "weaponType": "Sword",
+          "rarity": 5,
+          "tier": "T0",
+          "recommendedSequence": "S0",
+          "role": "main_dps",
+          "ratingSummary": "T0 wave clearer. Endless crimson vine AoE coverage easily decimates waves of mobs."
+        },
+        {
+          "characterId": "resonator:jiyan",
+          "name": "Jiyan",
+          "element": "Aero",
+          "weaponType": "Broadblade",
+          "rarity": 5,
+          "tier": "T0",
+          "recommendedSequence": "S0",
+          "role": "main_dps",
+          "ratingSummary": "Vortex gathering pulls all enemies from across the map, ensuring maximum clear speed."
+        },
+        {
+          "characterId": "resonator:shorekeeper",
+          "name": "The Shorekeeper",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "rarity": 5,
+          "tier": "T0",
+          "recommendedSequence": "S0",
+          "role": "support",
+          "ratingSummary": "Flawless Stellar Field coverage and continuous party heal in frantic multi-wave combat."
+        },
+        {
+          "characterId": "resonator:lily",
+          "name": "Lily",
+          "element": "Spectro",
+          "weaponType": "Pistols",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "support",
+          "ratingSummary": "Provides team survivability and DMG amplification; her AoE damage is useful, but she is not a primary main DPS."
+        },
+        {
+          "characterId": "resonator:yinlin",
+          "name": "Yinlin",
+          "element": "Electro",
+          "weaponType": "Rectifier",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "sub_dps",
+          "ratingSummary": "Chameleon puppets link groups together for simultaneous multi-target electrocution."
+        },
+        {
+          "characterId": "resonator:changli",
+          "name": "Changli",
+          "element": "Fusion",
+          "weaponType": "Sword",
+          "rarity": 5,
+          "tier": "T0.5",
+          "recommendedSequence": "S0",
+          "role": "hybrid",
+          "ratingSummary": "Wide blazing sweeps and aerial dive attacks clear out elite spawns rapidly."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Vite
+.vite/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors/IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Local/temp
+*.local
+
+# Sensitive/internal local docs (do not publish)
+INVESTIGATION-SUMMARY.md
+wuwaguide-login-flow.md
+
+# Internal planning/docs (keep local, not published)
+AGENT.md
+ARCHITECTURE.md
+BLUEPRINT.md
+M8-OCR-CONCEPT-NOTES.md
+PRYDWEN-INTEGRATION-PLAN.md
+
+# Local bundled assets (runtime uses remote Encore/Kuro CDN)
+public/assets/
+src/data/assets-manifest.json
+
+# Internal/one-off scripts (keep only auto-action dependency)
+scripts/*
+!scripts/sync-prydwen.mjs
+!scripts/import-kb-bundle.mjs
+

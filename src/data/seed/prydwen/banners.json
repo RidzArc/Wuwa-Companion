@@ -1,0 +1,195 @@
+{
+  "version": "3.8",
+  "phase": "Phase 1",
+  "startDate": "November 12, 2026",
+  "endDate": "December 03, 2026",
+  "announcementNotice": "Prydwen Version 3.8 Phase 1: Lily debut banner corrected to Support/Healer; reruns for Sigrika and Qiuyuan.",
+  "mainBanner": {
+    "characterId": "resonator:lily",
+    "name": "Lily",
+    "title": "Bloom of Yesterday's Dreamsoil",
+    "element": "Spectro",
+    "weaponType": "Pistols",
+    "rarity": 5,
+    "isDebut": true,
+    "image": "https://guide-res.aki-game.net/introduction/material/f1ef1026ebbfcfb125c8cfe4b63de8ad/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "fallbackImage": "https://guide-res.aki-game.net/introduction/material/f1ef1026ebbfcfb125c8cfe4b63de8ad/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "signatureWeapon": {
+      "name": "Lullaby",
+      "type": "Pistols",
+      "rarity": 5,
+      "icon": "https://guide-res.aki-game.net/introduction/material/6b94b82c68eb83e1d3ad74847a44af79/04490ea39fc3c85aea74fc9dcf1ca20e.png"
+    },
+    "briefDescription": "Spectro support/healer focused on team survivability and DMG amplification; not a primary main DPS."
+  },
+  "rerunBanners": [
+    {
+      "characterId": "resonator:sigrika",
+      "name": "Sigrika",
+      "title": "Rune Meister: Cipher Dissolved",
+      "element": "Glacio",
+      "weaponType": "Rectifier",
+      "rarity": 5,
+      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/a3b0035d8d82501df8c7f8fd5591fb39.png",
+      "fallbackImage": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/52f422d633124cf6e287e57dda5cb98f.png",
+      "signatureWeapon": {
+        "name": "Cipher Dissolver",
+        "type": "Rectifier",
+        "rarity": 5
+      }
+    },
+    {
+      "characterId": "resonator:qiuyuan",
+      "name": "Qiuyuan",
+      "title": "The Blind Swordsman of One Thousand Blades",
+      "element": "Aero",
+      "weaponType": "Sword",
+      "rarity": 5,
+      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/d5e2a4a3f93538f69107a2ee95222de4.png",
+      "fallbackImage": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/5c55ba3c1d477731d683752375c8c22f.png",
+      "signatureWeapon": {
+        "name": "Thousand Blades",
+        "type": "Sword",
+        "rarity": 5
+      }
+    }
+  ],
+  "fourStars": [
+    {
+      "characterId": "resonator:sanhua",
+      "name": "Sanhua",
+      "element": "Glacio",
+      "weaponType": "Sword",
+      "rarity": 4,
+      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/016f91853740e75f2548041f7b86db3b.png"
+    },
+    {
+      "characterId": "resonator:mortefi",
+      "name": "Mortefi",
+      "element": "Fusion",
+      "weaponType": "Pistols",
+      "rarity": 4,
+      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/50a37085725e57ca1904015e848d5d07.png"
+    },
+    {
+      "characterId": "resonator:yangyang",
+      "name": "Yangyang",
+      "element": "Aero",
+      "weaponType": "Sword",
+      "rarity": 4,
+      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/87d919a165e38fd43355d8bbec5a3e2e.png"
+    }
+  ],
+  "regions": {
+    "asia": {
+      "endDateIso": "2026-12-03T11:59:00+08:00",
+      "utcOffset": "+08:00",
+      "label": "Asia (UTC+8)"
+    },
+    "america": {
+      "endDateIso": "2026-12-03T11:59:00-05:00",
+      "utcOffset": "-05:00",
+      "label": "America (UTC-5)"
+    },
+    "europe": {
+      "endDateIso": "2026-12-03T11:59:00+01:00",
+      "utcOffset": "+01:00",
+      "label": "Europe (UTC+1)"
+    }
+  },
+  "upcomingBanners": [
+    {
+      "id": "upcoming-anna",
+      "name": "Anna",
+      "rarity": 5,
+      "isNew": true,
+      "expectedPatch": "PATCH 4.0 PHASE 1",
+      "expectedStart": "TBA",
+      "description": "Anna is the upcoming limited 5-star expected to debut in Patch 4.0 Phase 1. More information about Anna will be added as soon as it is announced.",
+      "featuredRateUp": "Anna",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1795147244867-1f4b04ac3fbbe7b1ad3b39331035c3f9.webp",
+      "transformStyle": "translate(-65.9%, 52%) scale(4.6)"
+    },
+    {
+      "id": "upcoming-april",
+      "name": "April",
+      "rarity": 5,
+      "isNew": true,
+      "expectedPatch": "PATCH 4.X",
+      "expectedStart": "TBA",
+      "description": "April is the upcoming limited 5-star expected to debut in Patch 4.X. More information about April will be added as soon as it is announced.",
+      "featuredRateUp": "April",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981685185-fbe6b91de7d95fb234daa7c8a32f120b.webp",
+      "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
+    },
+    {
+      "id": "upcoming-cairn",
+      "name": "Cairn",
+      "rarity": 5,
+      "isNew": true,
+      "expectedPatch": "PATCH 4.X",
+      "expectedStart": "TBA",
+      "description": "Cairn is the upcoming limited 5-star expected to debut in Patch 4.X. More information about Cairn will be added as soon as it is announced.",
+      "featuredRateUp": "Cairn",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981838421-25980fe8a39e5ed0121509dbbc55b48b.webp",
+      "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
+    },
+    {
+      "id": "upcoming-gordia",
+      "name": "Gordia",
+      "rarity": 5,
+      "isNew": true,
+      "expectedPatch": "PATCH 4.X",
+      "expectedStart": "TBA",
+      "description": "Gordia is the upcoming limited 5-star expected to debut in Patch 4.X. More information about Gordia will be added as soon as it is announced.",
+      "featuredRateUp": "Gordia",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981726680-5fd82fff58b78f5d7f51aff6c81224fa.webp",
+      "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
+    },
+    {
+      "id": "upcoming-iya",
+      "name": "I.Ya",
+      "rarity": 5,
+      "isNew": true,
+      "expectedPatch": "PATCH 4.X",
+      "expectedStart": "TBA",
+      "description": "I.Ya is the upcoming limited 5-star expected to debut in Patch 4.X. More information about I. Ya will be added as soon as it is announced.",
+      "featuredRateUp": "Iya",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981895105-035720e4de80512263b53d9c9b617028.webp",
+      "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
+    },
+    {
+      "id": "upcoming-lucielle",
+      "name": "Lucille",
+      "rarity": 5,
+      "isNew": true,
+      "expectedPatch": "PATCH 4.0 PHASE 2",
+      "expectedStart": "TBA",
+      "description": "Lucille is the upcoming limited 5-star expected to debut in Patch 4.0 Phase 2. More information about Lucille will be added as soon as it is announced.",
+      "featuredRateUp": "Lucielle",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1795147148353-b8e79a4a172b677e1440df9b06721b3a.webp",
+      "transformStyle": "translate(-73.4%, 22.8%) scale(4.6)"
+    },
+    {
+      "id": "upcoming-simulsys",
+      "name": "Simulsys",
+      "rarity": 5,
+      "isNew": true,
+      "expectedPatch": "PATCH 4.X",
+      "expectedStart": "TBA",
+      "description": "Simulsys is the upcoming limited 5-star expected to debut in Patch 4.X. More information about Simulsys will be added as soon as it is announced.",
+      "featuredRateUp": "Simulsys",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981556381-7e8306154ebd62e332d925c7d4233b21.webp",
+      "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
+    }
+  ],
+  "upcomingPreview": {
+    "version": "3.8",
+    "phase": "Phase 2",
+    "characters": [
+      "Phoebe",
+      "Carlotta"
+    ],
+    "description": "Version 3.8 Phase 2 features Phoebe (Havoc Rectifier) and Carlotta (Glacio Broadblade) starting December 03."
+  }
+}

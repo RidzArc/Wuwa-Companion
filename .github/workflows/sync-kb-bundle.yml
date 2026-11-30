@@ -1,0 +1,49 @@
+﻿name: Sync KB Bundle
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [kb-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-kb-bundle
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Wuwa-Companion
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Checkout wuwa-knowledge
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: RidzArc/wuwa-knowledge
+          path: wuwa-knowledge
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "20"
+
+      - name: Import KB bundle
+        run: node scripts/import-kb-bundle.mjs ./wuwa-knowledge
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet -- src/data/seed/kb-chunks.generated.json; then
+            echo "No KB bundle changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/seed/kb-chunks.generated.json
+          git commit -m "chore: sync KB bundle from wuwa-knowledge"
+          git push

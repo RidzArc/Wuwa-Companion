@@ -1,0 +1,249 @@
+{
+  "version": "3.8",
+  "lastUpdated": "November 2026",
+  "teams": [
+    {
+      "id": "team-lily-hyper",
+      "name": "Lily Spectro Support",
+      "tier": "T0.5",
+      "elementFocus": "Spectro",
+      "synergyScore": 92,
+      "optimalMode": "Tower of Adversity & Whimpering Wastes",
+      "rotationSummary": "Shorekeeper setup -> main DPS rotation -> Lily Intro for healing/DMG amplification and Spectro utility -> Outro to carry.",
+      "strengths": [
+        "Team survivability and sustain from Lily's support kit",
+        "DMG amplification window for the on-field carry",
+        "Flexible slot in Spectro-oriented teams"
+      ],
+      "slots": [
+        {
+          "characterId": "resonator:lily",
+          "name": "Lily",
+          "element": "Spectro",
+          "weaponType": "Pistols",
+          "role": "Support",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.webp"
+        },
+        {
+          "characterId": "resonator:sanhua",
+          "name": "Sanhua",
+          "element": "Glacio",
+          "weaponType": "Sword",
+          "role": "Sub DPS",
+          "sequenceRecommendation": "S6",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_7_UI.webp",
+          "spares": [
+            { "characterId": "resonator:zhezhi", "name": "Zhezhi", "element": "Glacio" },
+            { "characterId": "resonator:yinlin", "name": "Yinlin", "element": "Electro" }
+          ]
+        },
+        {
+          "characterId": "resonator:shorekeeper",
+          "name": "The Shorekeeper",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "role": "Sustain / Buffer",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_28_UI.webp",
+          "spares": [
+            { "characterId": "resonator:verina", "name": "Verina", "element": "Spectro" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-camellya-hyper",
+      "name": "Camellya Havoc Bloom",
+      "tier": "T0",
+      "elementFocus": "Havoc",
+      "synergyScore": 97,
+      "optimalMode": "Tower of Adversity Hazard Zone",
+      "rotationSummary": "Verina/Shorekeeper Intro -> Sanhua Concerto Outro -> Camellya aerial stance, Basic 5 bloom, Liberation execution.",
+      "strengths": [
+        "Sustained highest single-target DPS in the game",
+        "Seamless swap rotations with zero downtime",
+        "Extremely flexible support pairings"
+      ],
+      "slots": [
+        {
+          "characterId": "resonator:camellya",
+          "name": "Camellya",
+          "element": "Havoc",
+          "weaponType": "Sword",
+          "role": "Main DPS",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_29_UI.webp"
+        },
+        {
+          "characterId": "resonator:sanhua",
+          "name": "Sanhua",
+          "element": "Glacio",
+          "weaponType": "Sword",
+          "role": "Sub DPS",
+          "sequenceRecommendation": "S6",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_7_UI.webp",
+          "spares": [
+            { "characterId": "resonator:danjin", "name": "Danjin", "element": "Havoc" },
+            { "characterId": "resonator:phoebe", "name": "Phoebe", "element": "Havoc" }
+          ]
+        },
+        {
+          "characterId": "resonator:verina",
+          "name": "Verina",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "role": "Sustain / Buffer",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_3_UI.webp",
+          "spares": [
+            { "characterId": "resonator:shorekeeper", "name": "The Shorekeeper", "element": "Spectro" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-jinhsi-celestial",
+      "name": "Jinhsi Dragon Nuke",
+      "tier": "T0",
+      "elementFocus": "Spectro",
+      "synergyScore": 96,
+      "optimalMode": "Tower of Adversity Central Tower",
+      "rotationSummary": "Verina Liberation -> Zhezhi coordinated painter summons -> Jinhsi Incarnation 50-stack Illuminous Dragon Breath.",
+      "strengths": [
+        "Unrivaled single-target damage burst ceiling",
+        "Zhezhi builds Jinhsi's Incarnation stacks twice as fast",
+        "Low mechanical execution floor with massive returns"
+      ],
+      "slots": [
+        {
+          "characterId": "resonator:jinhsi",
+          "name": "Jinhsi",
+          "element": "Spectro",
+          "weaponType": "Broadblade",
+          "role": "Main DPS",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_24_UI.webp"
+        },
+        {
+          "characterId": "resonator:zhezhi",
+          "name": "Zhezhi",
+          "element": "Glacio",
+          "weaponType": "Rectifier",
+          "role": "Sub DPS",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_27_UI.webp",
+          "spares": [
+            { "characterId": "resonator:yinlin", "name": "Yinlin", "element": "Electro" },
+            { "characterId": "resonator:yuanwu", "name": "Yuanwu", "element": "Electro" }
+          ]
+        },
+        {
+          "characterId": "resonator:verina",
+          "name": "Verina",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "role": "Sustain / Buffer",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_3_UI.webp",
+          "spares": [
+            { "characterId": "resonator:shorekeeper", "name": "The Shorekeeper", "element": "Spectro" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-changli-dual",
+      "name": "Changli Quickswap Inferno",
+      "tier": "T0.5",
+      "elementFocus": "Fusion",
+      "synergyScore": 94,
+      "optimalMode": "Tower of Adversity & Boss Arenas",
+      "rotationSummary": "Quickswap seamlessly between Changli True Sight executions and Xiangli Yao / Encore burst windows.",
+      "strengths": [
+        "Virtually immune to interruptions thanks to continuous invulnerability frames",
+        "High DPS floor with rapid dual-resonance charging",
+        "Super high skill ceiling and fun gameplay"
+      ],
+      "slots": [
+        {
+          "characterId": "resonator:changli",
+          "name": "Changli",
+          "element": "Fusion",
+          "weaponType": "Sword",
+          "role": "Main DPS",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_26_UI.webp"
+        },
+        {
+          "characterId": "resonator:xiangli-yao",
+          "name": "Xiangli Yao",
+          "element": "Electro",
+          "weaponType": "Gauntlets",
+          "role": "Sub DPS",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_25_UI.webp",
+          "spares": [
+            { "characterId": "resonator:encore", "name": "Encore", "element": "Fusion" },
+            { "characterId": "resonator:chixia", "name": "Chixia", "element": "Fusion" }
+          ]
+        },
+        {
+          "characterId": "resonator:shorekeeper",
+          "name": "The Shorekeeper",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "role": "Sustain / Buffer",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_28_UI.webp"
+        }
+      ]
+    },
+    {
+      "id": "team-jiyan-aero",
+      "name": "Jiyan Aero Pierce",
+      "tier": "T1",
+      "elementFocus": "Aero",
+      "synergyScore": 91,
+      "optimalMode": "Whimpering Wastes & Multi-Wave ToA",
+      "rotationSummary": "Verina Buff -> Mortefi S6 Outro (38% Heavy Deepen) -> Jiyan Qingloong Dragon Piercing onslaught.",
+      "strengths": [
+        "Best mob gathering in the game",
+        "Heavy attack scaling shreds high-poise elite enemies",
+        "Very accessible F2P support in Mortefi"
+      ],
+      "slots": [
+        {
+          "characterId": "resonator:jiyan",
+          "name": "Jiyan",
+          "element": "Aero",
+          "weaponType": "Broadblade",
+          "role": "Main DPS",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_11_UI.webp"
+        },
+        {
+          "characterId": "resonator:mortefi",
+          "name": "Mortefi",
+          "element": "Fusion",
+          "weaponType": "Pistols",
+          "role": "Sub DPS",
+          "sequenceRecommendation": "S6",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_13_UI.webp",
+          "spares": [
+            { "characterId": "resonator:aalto", "name": "Aalto", "element": "Aero" }
+          ]
+        },
+        {
+          "characterId": "resonator:verina",
+          "name": "Verina",
+          "element": "Spectro",
+          "weaponType": "Rectifier",
+          "role": "Sustain / Buffer",
+          "sequenceRecommendation": "S0",
+          "image": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_3_UI.webp"
+        }
+      ]
+    }
+  ]
+}
