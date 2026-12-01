@@ -7,6 +7,7 @@ export type PrydwenRole = "main_dps" | "sub_dps" | "support" | "hybrid";
 export type RegionKey = "asia" | "america" | "europe";
 
 export interface PrydwenBannerRegion {
+  startDateIso?: string;
   endDateIso: string;
   utcOffset: string;
   label: string;
@@ -70,6 +71,72 @@ export interface PrydwenUpcomingBanner {
   transformStyle?: string;
 }
 
+export interface PrydwenWeaponBannerItem {
+  weaponId: string;
+  name: string;
+  type: WeaponType;
+  rarity: Rarity;
+  icon: string;
+  featuredForResonator?: string;
+  isDebut?: boolean;
+}
+
+export interface PrydwenFourStarWeaponRateUp {
+  weaponId: string;
+  name: string;
+  type: WeaponType;
+  rarity: 4;
+  icon?: string;
+}
+
+export interface PrydwenPhaseWeaponBanners {
+  featuredWeapon: PrydwenWeaponBannerItem;
+  rerunWeapons: PrydwenWeaponBannerItem[];
+  fourStars: PrydwenFourStarWeaponRateUp[];
+}
+
+export interface PrydwenSpecialCharacterReverbItem {
+  characterId: string;
+  name: string;
+  element: ElementType;
+  weaponType: WeaponType;
+  rarity: 5;
+  fallbackImage?: string;
+  signatureWeaponName?: string;
+}
+
+export interface PrydwenSpecialWeaponReverbItem {
+  weaponId: string;
+  name: string;
+  type: WeaponType;
+  rarity: 5;
+  icon: string;
+  signatureForResonator: string;
+}
+
+export interface PrydwenSpecialReverbBanner<T> {
+  id: string;
+  name: string;
+  title: string;
+  type: "character" | "weapon";
+  duration: string;
+  description: string;
+  items: T[];
+}
+
+export interface PrydwenPhaseData {
+  version: string;
+  phase: string;
+  startDate: string;
+  endDate: string;
+  announcementNotice: string;
+  mainBanner: PrydwenMainBanner;
+  rerunBanners: PrydwenRerunBanner[];
+  fourStars: PrydwenFourStarRateUp[];
+  weaponBanners?: PrydwenPhaseWeaponBanners;
+  regions?: Record<RegionKey, PrydwenBannerRegion>;
+}
+
 export interface PrydwenBannersData {
   version: string;
   phase: string;
@@ -79,14 +146,20 @@ export interface PrydwenBannersData {
   mainBanner: PrydwenMainBanner;
   rerunBanners: PrydwenRerunBanner[];
   fourStars: PrydwenFourStarRateUp[];
+  weaponBanners?: PrydwenPhaseWeaponBanners;
   regions: Record<RegionKey, PrydwenBannerRegion>;
   upcomingBanners: PrydwenUpcomingBanner[];
   upcomingPreview?: {
     version: string;
     phase: string;
+    startDate?: string;
+    endDate?: string;
     characters: string[];
     description: string;
   };
+  phase2?: PrydwenPhaseData;
+  starpathReverb?: PrydwenSpecialReverbBanner<PrydwenSpecialCharacterReverbItem>;
+  tideforgeReverb?: PrydwenSpecialReverbBanner<PrydwenSpecialWeaponReverbItem>;
 }
 
 export interface PrydwenTierCharacter {

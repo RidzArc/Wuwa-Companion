@@ -6,6 +6,7 @@ import valueTierListSeed from "@/data/seed/prydwen/value-tier-list.json";
 import type {
   PrydwenBannersData,
   PrydwenMainBanner,
+  PrydwenPhaseData,
   PrydwenTierListData,
   PrydwenTeamTierListData,
   PrydwenValueTierListData,
@@ -14,7 +15,7 @@ import type {
 } from "@/domain/prydwen";
 
 const STORAGE_KEYS = {
-  BANNERS: "wuwa_prydwen_banners_v38",
+  BANNERS: "wuwa_prydwen_banners_v38_p2",
   TIER_LIST: "wuwa_prydwen_tier_list_v38",
   TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v38",
   VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v38",
@@ -53,6 +54,14 @@ export const prydwenService = {
   getMainDebutBanner(): PrydwenMainBanner {
     const banners = this.getBanners();
     return banners.mainBanner;
+  },
+
+  /**
+   * Get Phase 2 Banner details (Version 3.8 Phase 2)
+   */
+  getPhase2Banner(): PrydwenPhaseData | undefined {
+    const banners = this.getBanners();
+    return banners.phase2;
   },
 
   /**
@@ -155,6 +164,50 @@ export const prydwenService = {
         seconds: 0,
         remainingMs: 0,
         formatted: "Banner Ended",
+        isEnded: true,
+      };
+    }
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    let formatted = "";
+    if (days > 0) {
+      formatted = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    } else {
+      formatted = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    return {
+      days,
+      hours,
+      minutes,
+      seconds,
+      remainingMs: diff,
+      formatted,
+      isEnded: false,
+    };
+  },
+
+  /**
+   * Calculate live ticking countdown for an arbitrary target ISO date string
+   */
+  calculateCountdown(targetIso: string): CountdownResult {
+    const targetDate = new Date(targetIso).getTime();
+    const now = Date.now();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        remainingMs: 0,
+        formatted: "Convene Active",
         isEnded: true,
       };
     }

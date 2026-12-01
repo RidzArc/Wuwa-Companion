@@ -27,6 +27,19 @@ export function buildBannerChunk(): KnowledgeChunk {
     .join("\n");
   const fourStars = banners.fourStars.map((r) => `${r.name} (4★ ${r.element} ${r.weaponType})`).join(", ");
 
+  const phase2 = banners.phase2;
+  const phase2RerunDetails = phase2
+    ? phase2.rerunBanners
+        .map(
+          (r) =>
+            `- **Phase 2 Rerun 5★: ${r.name}** (${r.title} · 5★ ${r.element} ${r.weaponType})\n  * Artwork: ${r.image || r.fallbackImage}\n  * Signature Weapon: ${r.signatureWeapon.name} (5★ ${r.signatureWeapon.type})`
+        )
+        .join("\n")
+    : "";
+  const phase2FourStars = phase2
+    ? phase2.fourStars.map((r) => `${r.name} (4★ ${r.element} ${r.weaponType})`).join(", ")
+    : "Danjin (4★ Havoc Sword), Baizhi (4★ Glacio Rectifier), Yuanwu (4★ Electro Gauntlets)";
+
   const upcomingBannersList = (banners.upcomingBanners || [])
     .map(
       (u) =>
@@ -38,8 +51,16 @@ export function buildBannerChunk(): KnowledgeChunk {
     main.name.toLowerCase(),
     ...banners.rerunBanners.map((r) => r.name.toLowerCase()),
     ...banners.fourStars.map((f) => f.name.toLowerCase()),
+    ...(phase2 ? [phase2.mainBanner.name.toLowerCase(), ...phase2.rerunBanners.map((r) => r.name.toLowerCase()), ...phase2.fourStars.map((f) => f.name.toLowerCase())] : []),
     ...(banners.upcomingBanners || []).map((u) => u.name.toLowerCase()),
     ...(banners.upcomingPreview?.characters || []).map((c) => c.toLowerCase()),
+    "yangyang xuanling",
+    "xuanling",
+    "suisui",
+    "hiyuki",
+    "azure oath",
+    "firstlight's herald",
+    "frostburn",
   ];
 
   const dynamicAliases = Array.from(
@@ -54,6 +75,32 @@ export function buildBannerChunk(): KnowledgeChunk {
       "rateup",
       "rerun",
       "phase",
+      "phase 1",
+      "phase 2",
+      "phase ii",
+      "second banner",
+      "banner kedua",
+      "starpath",
+      "starpath reverb",
+      "starpath reverb ii",
+      "tideforge",
+      "tideforge reverb",
+      "tideforge reverb ii",
+      "weapon banner",
+      "weapon banners",
+      "banner weapon",
+      "banner senjata",
+      "selective banner",
+      "camellya",
+      "roccia",
+      "phoebe",
+      "brant",
+      "red spring",
+      "tragicomedy",
+      "luminous hymn",
+      "unflickering valor",
+      "solsworn ciphers",
+      "emerald sentence",
       "version",
       "patch",
       "leak",
@@ -65,10 +112,10 @@ export function buildBannerChunk(): KnowledgeChunk {
     ])
   );
 
-  const provenanceHeader = `[banner:v${banners.version.replace('.', '-')}] Prydwen Version ${banners.version} Banner Schedule & Upcoming Leaks/Teasers | OFFICIAL & COMMUNITY TRACKED | status: verified | verified in v${banners.version}`;
+  const provenanceHeader = `[banner:v${banners.version.replace('.', '-')}] Prydwen Version ${banners.version} Banner Schedule, Weapon Banners & Reverbs | OFFICIAL & COMMUNITY TRACKED | status: verified | verified in v${banners.version}`;
 
   const content = `${provenanceHeader}
-### Wuthering Waves Banner Schedule (Version ${banners.version} ${banners.phase}, bundled snapshot — may lag behind the live game; tell Rover to confirm in-game)
+### Wuthering Waves Character Banner Schedule (Version ${banners.version} ${banners.phase}, bundled snapshot — may lag behind the live game; tell Rover to confirm in-game)
 - **Active Debut 5★ Resonator:** ${main.name} (${main.title} · 5★ ${main.element} ${main.weaponType})
   * Artwork: ${main.image || main.fallbackImage}
   * Signature Weapon: ${main.signatureWeapon.name} (5★ ${main.signatureWeapon.type})
@@ -77,6 +124,30 @@ ${rerunDetails}
 - **Featured 4★ Rate-Up Resonators:** ${fourStars}
 - **Active Period:** ${banners.startDate} to ${banners.endDate}
 - **Notice:** ${banners.announcementNotice}
+
+### Next Character Banners (Version ${banners.version} Phase 2: Dec 03 – Dec 23, 2026)
+- **Phase 2 Featured 5★ Resonator:** ${phase2?.mainBanner.name || "Yangyang Xuanling"} (${phase2?.mainBanner.title || "Succor and Smite"} · 5★ ${phase2?.mainBanner.element || "Havoc"} ${phase2?.mainBanner.weaponType || "Sword"})
+  * Artwork: ${phase2?.mainBanner.image || phase2?.mainBanner.fallbackImage}
+  * Signature Weapon: ${phase2?.mainBanner.signatureWeapon.name || "Azure Oath"} (5★ ${phase2?.mainBanner.signatureWeapon.type || "Sword"})
+  * Overview: ${phase2?.mainBanner.briefDescription || "Limited 5-star Havoc Sword Resonator specializing in Havoc DMG amplification."}
+${phase2RerunDetails}
+- **Phase 2 Featured 4★ Rate-Up Resonators:** ${phase2FourStars}
+- **Phase 2 Active Period:** ${phase2?.startDate || "December 03, 2026"} to ${phase2?.endDate || "December 23, 2026"}
+- **Phase 2 Notice:** ${banners.upcomingPreview?.description || phase2?.announcementNotice}
+
+### Weapon Convenes (Version ${banners.version} Phases 1 & 2)
+- **Phase 1 Weapon Convene (${banners.startDate} – ${banners.endDate}):**
+  * Featured 5★ Weapon: Lullaby (5★ Pistols, signature weapon for Lily)
+  * Rerun 5★ Weapons: Solsworn Ciphers (5★ Gauntlets for Sigrika), Emerald Sentence (5★ Sword for Qiuyuan)
+  * 4★ Rate-Up Weapons: Cadenza (Pistols), Celestial Spiral (Gauntlets), Comet Flare (Rectifier)
+- **Phase 2 Weapon Convene (${phase2?.startDate || "Dec 03"} – ${phase2?.endDate || "Dec 23"}):**
+  * Featured 5★ Weapon: Azure Oath (5★ Sword, signature weapon for Yangyang Xuanling)
+  * Rerun 5★ Weapons: Firstlight's Herald (5★ Rectifier for Suisui), Frostburn (5★ Sword for Hiyuki)
+  * 4★ Rate-Up Weapons: Commando of Conviction (Sword), Variation (Rectifier), Hollow Mirage (Gauntlets)
+
+### Special Selective Convenes (Patch 3.8 Entirety: Nov 12 – Dec 23, 2026)
+- **Starpath Reverb II (Selective 5★ Resonator):** Rover can select either Camellya (5★ Havoc Sword), Roccia (5★ Havoc Gauntlets), Phoebe (5★ Spectro Rectifier), or Brant (5★ Fusion Sword) as their rate-up and swap choice at any time.
+- **The Tideforge Reverb II (Selective 5★ Weapon):** Rover can select either Red Spring (5★ Sword for Camellya), Tragicomedy (5★ Gauntlets for Roccia), Luminous Hymn (5★ Rectifier for Phoebe), or Unflickering Valor (5★ Sword for Brant) as their rate-up and swap choice at any time.
 
 ### Teased & Upcoming Banners (Tracked Expected Releases / Leaks from Prydwen)
 - **Immediate Next Phase (v${banners.version} Phase 2):** ${banners.upcomingPreview?.description || "Upcoming phase announcements pending."}

@@ -705,7 +705,7 @@ export function AssistantPage() {
               </div>
               <div className="flex justify-between py-0.5 border-b border-[#2B3946]/30">
                 <span className="text-[#A1AFBC]">Live Banner Schedule</span>
-                <span className="font-mono text-[#F0F3F6]">Version {CURRENT_BANNER_WATCH.version} Phase II</span>
+                <span className="font-mono text-[#F0F3F6]">Version {CURRENT_BANNER_WATCH.version} (Phase 1 & 2)</span>
               </div>
               <div className="flex justify-between py-0.5">
                 <span className="text-[#A1AFBC]">Context Optimization</span>
