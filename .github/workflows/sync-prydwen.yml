@@ -26,6 +26,8 @@ jobs:
           node-version: "20"
 
       - name: Execute Prydwen Synchronizer
+        env:
+          BROWSERLESS_API_KEY: ${{ secrets.BROWSERLESS_API_KEY }}
         run: node scripts/sync-prydwen.mjs
 
       - name: Check for git changes
