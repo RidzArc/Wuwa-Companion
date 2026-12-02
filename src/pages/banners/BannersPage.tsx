@@ -5,9 +5,7 @@ import {
   Sparkles,
   Clock,
   Globe,
-  RefreshCw,
   ExternalLink,
-  CheckCircle2,
   Calendar,
   ChevronRight,
   Sword,
@@ -530,8 +528,6 @@ function PhaseConveneSection({
 export function BannersPage() {
   const [banners] = useState(() => prydwenService.getBanners());
   const [selectedRegion, setSelectedRegion] = useState<RegionKey | "auto">("auto");
-  const [checkingUpdate, setCheckingUpdate] = useState(false);
-  const [updateMsg, setUpdateMsg] = useState<string | null>(null);
 
   const ownedResonators = useLiveQuery(() => accountDb.resonators.toArray(), []);
   const ownedIdSet = new Set((ownedResonators || []).filter((r) => r.owned).map((r) => r.characterId));
@@ -548,17 +544,6 @@ export function BannersPage() {
       }
     }
   }, []);
-
-  async function handleCheckUpdate() {
-    setCheckingUpdate(true);
-    setUpdateMsg(null);
-    try {
-      const res = await prydwenService.checkForUpdates();
-      setUpdateMsg(res.message);
-    } finally {
-      setCheckingUpdate(false);
-    }
-  }
 
   // Phase 1 structured dataset
   const phase1Data: PrydwenPhaseData = useMemo(
@@ -604,28 +589,7 @@ export function BannersPage() {
             Active and upcoming character & weapon convenes, special selective reverbs, live countdowns, and roster pull evaluation.
           </p>
         </div>
-
-        {/* Action Controls */}
-        <div className="flex items-center gap-2.5">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handleCheckUpdate}
-            disabled={checkingUpdate}
-            className="text-xs text-[#54D6CF] border-[#54D6CF]/40 bg-[#54D6CF]/10 hover:bg-[#54D6CF]/20 gap-1.5"
-          >
-            <RefreshCw className={cn("h-3.5 w-3.5", checkingUpdate && "animate-spin")} />
-            <span>{checkingUpdate ? "Checking..." : "Check for Updates"}</span>
-          </Button>
-        </div>
       </div>
-
-      {updateMsg && (
-        <div className="p-3 rounded-[6px] border border-[#54D6CF]/30 bg-[#54D6CF]/10 text-xs text-[#54D6CF] flex items-center gap-2">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{updateMsg}</span>
-        </div>
-      )}
 
       {/* QUICK JUMP ANCHOR PILLS */}
       <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
