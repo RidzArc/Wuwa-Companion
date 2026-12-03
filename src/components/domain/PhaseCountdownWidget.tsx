@@ -31,14 +31,27 @@ export function PhaseCountdownWidget({
   endDateIso,
   className,
 }: PhaseCountdownWidgetProps) {
-  const banners = useMemo(() => prydwenService.getBanners(), []);
-  const effectiveVersionPhase = versionPhase || `${banners.version} ${banners.phase}`;
-  const effectivePhaseTitle = phaseTitle || `${banners.phase.toUpperCase()} ENDS IN`;
-  const effectiveEndDateIso = endDateIso || banners.regions.asia.endDateIso;
-
   const [selectedTz, setSelectedTz] = useState<string>("auto");
   const [tzMenuOpen, setTzMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Dynamic active phase resolution
+  const activePhaseInfo = useMemo(() => prydwenService.getActivePhaseData(), []);
+  const currentPhase = activePhaseInfo.currentPhase;
+  const isPhaseEnded = activePhaseInfo.currentStatus === "ended";
+
+  const effectiveVersionPhase = versionPhase || `${currentPhase.version} ${currentPhase.phase}`;
+  const effectivePhaseTitle =
+    phaseTitle ||
+    (isPhaseEnded
+      ? `${currentPhase.phase.toUpperCase()} ENDED`
+      : `${currentPhase.phase.toUpperCase()} ENDS IN`);
+
+  const effectiveEndDateIso = useMemo(() => {
+    if (endDateIso) return endDateIso;
+    const region = prydwenService.detectUserRegion();
+    return currentPhase.regions?.[region]?.endDateIso || currentPhase.regions?.asia?.endDateIso || "";
+  }, [endDateIso, currentPhase]);
 
   // Target timestamp
   const targetDate = useMemo(() => new Date(effectiveEndDateIso), [effectiveEndDateIso]);
@@ -105,9 +118,9 @@ export function PhaseCountdownWidget({
       // Format using current system locale
       return new Intl.DateTimeFormat(undefined, options).format(targetDate);
     } catch {
-      return `${banners.endDate} (Server Time)`;
+      return `${currentPhase.endDate} (Server Time)`;
     }
-  }, [targetDate, selectedTz, banners.endDate]);
+  }, [targetDate, selectedTz, currentPhase.endDate]);
 
   const activeTzOption = TIMEZONE_OPTIONS.find((t) => t.id === selectedTz) || TIMEZONE_OPTIONS[0];
 

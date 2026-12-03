@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
   Clock,
@@ -16,10 +16,14 @@ import { ElementBadge } from "./ElementBadge";
 import { cn } from "@/lib/cn";
 
 export function FloatingMainBanner() {
-  const [banners] = useState(() => prydwenService.getBanners());
-  const mainBanner = banners.mainBanner;
-
   const [selectedRegion, setSelectedRegion] = useState<RegionKey | "auto">("auto");
+  const activePhaseInfo = useMemo(
+    () => prydwenService.getActivePhaseData(selectedRegion),
+    [selectedRegion]
+  );
+  const currentPhase = activePhaseInfo.currentPhase;
+  const mainBanner = currentPhase.mainBanner;
+
   const [collapsed, setCollapsed] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [countdown, setCountdown] = useState<CountdownResult>(() =>
@@ -35,6 +39,14 @@ export function FloatingMainBanner() {
   }, [selectedRegion]);
 
   if (dismissed || !mainBanner) return null;
+
+  const isPhaseEnded = activePhaseInfo.currentStatus === "ended";
+  const bannerTag = isPhaseEnded
+    ? `v${currentPhase.version} ${currentPhase.phase.toUpperCase()} ENDED`
+    : mainBanner.isDebut
+    ? `v${currentPhase.version} DEBUT BANNER`
+    : `v${currentPhase.version} ${currentPhase.phase.toUpperCase()} BANNER`;
+  const timerLabel = activePhaseInfo.currentStatus === "upcoming" ? "Opening In:" : "Closing In:";
 
   return (
     <div className="fixed bottom-4 right-4 z-40 select-none">
@@ -75,7 +87,7 @@ export function FloatingMainBanner() {
             <div className="flex items-center gap-1.5">
               <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-extrabold bg-[#D6B66D]/15 text-[#D6B66D] border border-[#D6B66D]/30 uppercase">
                 <Sparkles className="h-2.5 w-2.5" />
-                <span>v{banners.version} DEBUT BANNER</span>
+                <span>{bannerTag}</span>
               </span>
             </div>
 
@@ -137,7 +149,7 @@ export function FloatingMainBanner() {
             <div className="flex items-center justify-between text-[11px]">
               <span className="text-[#A1AFBC] flex items-center gap-1 font-mono">
                 <Clock className="h-3.5 w-3.5 text-[#54D6CF]" />
-                <span>Closing In:</span>
+                <span>{timerLabel}</span>
               </span>
               <span className="font-mono font-extrabold text-xs text-[#54D6CF] tracking-wide">
                 {countdown.formatted}

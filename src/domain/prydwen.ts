@@ -124,6 +124,24 @@ export interface PrydwenSpecialReverbBanner<T> {
   items: T[];
 }
 
+export type PhaseStatus = "active" | "upcoming" | "ended";
+
+export interface ResolvedPhase {
+  id: string;
+  phaseData: PrydwenPhaseData;
+  status: PhaseStatus;
+  isLive: boolean;
+}
+
+export interface ActivePhaseResult {
+  currentPhase: PrydwenPhaseData;
+  currentStatus: PhaseStatus;
+  isPhase2Active: boolean;
+  p1Status: PhaseStatus;
+  p2Status: PhaseStatus;
+  orderedPhases: ResolvedPhase[];
+}
+
 export interface PrydwenPhaseData {
   version: string;
   phase: string;

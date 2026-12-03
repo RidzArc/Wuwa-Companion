@@ -18,16 +18,21 @@ export function buildBannerChunk(): KnowledgeChunk {
   }
 
   const banners = prydwenService.getBanners();
-  const main = banners.mainBanner;
-  const rerunDetails = banners.rerunBanners
+  const activePhaseInfo = prydwenService.getActivePhaseData();
+  const currentPhase = activePhaseInfo.currentPhase;
+  const isPhase2Active = activePhaseInfo.isPhase2Active;
+
+  const phase1 = prydwenService.getPhase1Data();
+  const phase2 = prydwenService.getPhase2Data();
+
+  const phase1RerunDetails = phase1.rerunBanners
     .map(
       (r) =>
-        `- **Active Rerun 5★: ${r.name}** (${r.title} · 5★ ${r.element} ${r.weaponType})\n  * Artwork: ${r.image || r.fallbackImage}\n  * Signature Weapon: ${r.signatureWeapon.name} (5★ ${r.signatureWeapon.type})`
+        `- **Phase 1 Rerun 5★: ${r.name}** (${r.title} · 5★ ${r.element} ${r.weaponType})\n  * Artwork: ${r.image || r.fallbackImage}\n  * Signature Weapon: ${r.signatureWeapon.name} (5★ ${r.signatureWeapon.type})`
     )
     .join("\n");
-  const fourStars = banners.fourStars.map((r) => `${r.name} (4★ ${r.element} ${r.weaponType})`).join(", ");
+  const phase1FourStars = phase1.fourStars.map((r) => `${r.name} (4★ ${r.element} ${r.weaponType})`).join(", ");
 
-  const phase2 = banners.phase2;
   const phase2RerunDetails = phase2
     ? phase2.rerunBanners
         .map(
@@ -48,9 +53,9 @@ export function buildBannerChunk(): KnowledgeChunk {
     .join("\n");
 
   const dynamicCharacterNames = [
-    main.name.toLowerCase(),
-    ...banners.rerunBanners.map((r) => r.name.toLowerCase()),
-    ...banners.fourStars.map((f) => f.name.toLowerCase()),
+    phase1.mainBanner.name.toLowerCase(),
+    ...phase1.rerunBanners.map((r) => r.name.toLowerCase()),
+    ...phase1.fourStars.map((f) => f.name.toLowerCase()),
     ...(phase2 ? [phase2.mainBanner.name.toLowerCase(), ...phase2.rerunBanners.map((r) => r.name.toLowerCase()), ...phase2.fourStars.map((f) => f.name.toLowerCase())] : []),
     ...(banners.upcomingBanners || []).map((u) => u.name.toLowerCase()),
     ...(banners.upcomingPreview?.characters || []).map((c) => c.toLowerCase()),
@@ -114,18 +119,32 @@ export function buildBannerChunk(): KnowledgeChunk {
 
   const provenanceHeader = `[banner:v${banners.version.replace('.', '-')}] Prydwen Version ${banners.version} Banner Schedule, Weapon Banners & Reverbs | OFFICIAL & COMMUNITY TRACKED | status: verified | verified in v${banners.version}`;
 
-  const content = `${provenanceHeader}
-### Wuthering Waves Character Banner Schedule (Version ${banners.version} ${banners.phase}, bundled snapshot — may lag behind the live game; tell Rover to confirm in-game)
-- **Active Debut 5★ Resonator:** ${main.name} (${main.title} · 5★ ${main.element} ${main.weaponType})
-  * Artwork: ${main.image || main.fallbackImage}
-  * Signature Weapon: ${main.signatureWeapon.name} (5★ ${main.signatureWeapon.type})
-  * Overview: ${main.briefDescription}
-${rerunDetails}
-- **Featured 4★ Rate-Up Resonators:** ${fourStars}
-- **Active Period:** ${banners.startDate} to ${banners.endDate}
-- **Notice:** ${banners.announcementNotice}
+  const phaseSections = isPhase2Active
+    ? `### Currently Active Character Convenes (Version ${currentPhase.version} ${currentPhase.phase}: ${currentPhase.startDate} to ${currentPhase.endDate} — LIVE NOW)
+- **Active 5★ Resonator:** ${currentPhase.mainBanner.name} (${currentPhase.mainBanner.title} · 5★ ${currentPhase.mainBanner.element} ${currentPhase.mainBanner.weaponType})
+  * Artwork: ${currentPhase.mainBanner.image || currentPhase.mainBanner.fallbackImage}
+  * Signature Weapon: ${currentPhase.mainBanner.signatureWeapon.name} (5★ ${currentPhase.mainBanner.signatureWeapon.type})
+  * Overview: ${currentPhase.mainBanner.briefDescription}
+${phase2RerunDetails}
+- **Featured 4★ Rate-Up Resonators:** ${phase2FourStars}
+- **Active Period:** ${currentPhase.startDate} to ${currentPhase.endDate}
+- **Notice:** ${currentPhase.announcementNotice}
 
-### Next Character Banners (Version ${banners.version} Phase 2: Dec 03 – Dec 23, 2026)
+### Previous Phase Convenes (Version ${phase1.version} ${phase1.phase} — Ended ${phase1.endDate})
+- **Previous 5★ Resonators:** ${phase1.mainBanner.name} (Debut 5★ ${phase1.mainBanner.element} ${phase1.mainBanner.weaponType}, ${phase1.mainBanner.signatureWeapon.name}), ${phase1.rerunBanners.map((r) => r.name).join(", ")}
+${phase1RerunDetails}
+- **Previous 4★ Rate-Ups:** ${phase1FourStars}`
+    : `### Currently Active Character Convenes (Version ${phase1.version} ${phase1.phase}: ${phase1.startDate} to ${phase1.endDate} — LIVE NOW)
+- **Active Debut 5★ Resonator:** ${phase1.mainBanner.name} (${phase1.mainBanner.title} · 5★ ${phase1.mainBanner.element} ${phase1.mainBanner.weaponType})
+  * Artwork: ${phase1.mainBanner.image || phase1.mainBanner.fallbackImage}
+  * Signature Weapon: ${phase1.mainBanner.signatureWeapon.name} (5★ ${phase1.mainBanner.signatureWeapon.type})
+  * Overview: ${phase1.mainBanner.briefDescription}
+${phase1RerunDetails}
+- **Featured 4★ Rate-Up Resonators:** ${phase1FourStars}
+- **Active Period:** ${phase1.startDate} to ${phase1.endDate}
+- **Notice:** ${phase1.announcementNotice}
+
+### Next Character Banners (Version ${phase2?.version || "3.8"} ${phase2?.phase || "Phase 2"}: ${phase2?.startDate || "Dec 03"} – ${phase2?.endDate || "Dec 23, 2026"})
 - **Phase 2 Featured 5★ Resonator:** ${phase2?.mainBanner.name || "Yangyang Xuanling"} (${phase2?.mainBanner.title || "Succor and Smite"} · 5★ ${phase2?.mainBanner.element || "Havoc"} ${phase2?.mainBanner.weaponType || "Sword"})
   * Artwork: ${phase2?.mainBanner.image || phase2?.mainBanner.fallbackImage}
   * Signature Weapon: ${phase2?.mainBanner.signatureWeapon.name || "Azure Oath"} (5★ ${phase2?.mainBanner.signatureWeapon.type || "Sword"})
@@ -133,7 +152,10 @@ ${rerunDetails}
 ${phase2RerunDetails}
 - **Phase 2 Featured 4★ Rate-Up Resonators:** ${phase2FourStars}
 - **Phase 2 Active Period:** ${phase2?.startDate || "December 03, 2026"} to ${phase2?.endDate || "December 23, 2026"}
-- **Phase 2 Notice:** ${banners.upcomingPreview?.description || phase2?.announcementNotice}
+- **Phase 2 Notice:** ${banners.upcomingPreview?.description || phase2?.announcementNotice}`;
+
+  const content = `${provenanceHeader}
+${phaseSections}
 
 ### Weapon Convenes (Version ${banners.version} Phases 1 & 2)
 - **Phase 1 Weapon Convene (${banners.startDate} – ${banners.endDate}):**

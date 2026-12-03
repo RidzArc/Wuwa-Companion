@@ -18,8 +18,11 @@ export function BannerWatch() {
   const navigate = useNavigate();
   const [checkRoster, setCheckRoster] = useState(false);
 
-  // Dynamic Prydwen Banner dataset (Version 3.8)
+  // Dynamic Prydwen Banner dataset & active phase resolution
   const banners = useMemo(() => prydwenService.getBanners(), []);
+  const activePhaseInfo = useMemo(() => prydwenService.getActivePhaseData(), []);
+  const currentPhase = activePhaseInfo.currentPhase;
+  const isPhase2Active = activePhaseInfo.isPhase2Active;
 
   // Query actual player resonators from Dexie to check ownership
   const ownedResonators = useLiveQuery<ResonatorRecord[]>(
@@ -40,21 +43,22 @@ export function BannerWatch() {
     return map;
   }, [ownedResonators]);
 
-  // Combine Main Debut Banner (Lily) + Reruns (Sigrika, Qiuyuan) into 3 active cards
+  // Dynamically resolve currently active 3 featured Resonators (Main + Reruns)
   const featuredResonators = useMemo(() => {
-    const list = [
+    const main = currentPhase.mainBanner;
+    return [
       {
         id: "banner-main",
-        characterId: banners.mainBanner.characterId,
-        name: banners.mainBanner.name,
-        titleTag: `NEW DEBUT · ${banners.mainBanner.element.toUpperCase()} ${banners.mainBanner.weaponType.toUpperCase()}`,
-        element: banners.mainBanner.element,
-        weaponType: banners.mainBanner.weaponType,
-        rarity: banners.mainBanner.rarity,
-        fallbackImage: banners.mainBanner.fallbackImage,
-        signatureWeapon: banners.mainBanner.signatureWeapon,
+        characterId: main.characterId,
+        name: main.name,
+        titleTag: `${main.isDebut ? "NEW DEBUT" : "FEATURED"} · ${main.element.toUpperCase()} ${main.weaponType.toUpperCase()}`,
+        element: main.element,
+        weaponType: main.weaponType,
+        rarity: main.rarity,
+        fallbackImage: main.fallbackImage,
+        signatureWeapon: main.signatureWeapon,
       },
-      ...banners.rerunBanners.map((r, idx) => ({
+      ...currentPhase.rerunBanners.map((r, idx) => ({
         id: `banner-rerun-${idx}`,
         characterId: r.characterId,
         name: r.name,
@@ -66,32 +70,50 @@ export function BannerWatch() {
         signatureWeapon: r.signatureWeapon,
       })),
     ];
-    return list;
-  }, [banners]);
+  }, [currentPhase]);
 
-  const fourStarsText = banners.fourStars.map((r) => r.name).join(", ");
+  const fourStarsText = currentPhase.fourStars.map((r) => r.name).join(", ");
 
-  const phase2Resonators = useMemo(() => {
+  // Next upcoming convenes preview (Patch 4.0 if Phase 2 is active, or Phase 2 if Phase 1 is active)
+  const nextPreview = useMemo(() => {
+    if (isPhase2Active) {
+      const upcoming = banners.upcomingBanners?.slice(0, 2) || [];
+      return {
+        title: "PATCH 4.0 · TEASED",
+        names: upcoming.map((u) => u.name).join(" · ") || "Upcoming Convenes",
+        statusLabel: "Teased Lineup · View →",
+        targetHash: "#teased-banners",
+        items: upcoming.map((u) => ({
+          name: u.name,
+          image: u.image,
+          transformStyle: u.transformStyle,
+        })),
+      };
+    }
+
     if (banners.phase2) {
-      return [
-        {
-          id: "banner-p2-main",
-          characterId: banners.phase2.mainBanner.characterId,
-          name: banners.phase2.mainBanner.name,
-          element: banners.phase2.mainBanner.element,
-          fallbackImage: banners.phase2.mainBanner.fallbackImage,
-        },
-        ...banners.phase2.rerunBanners.map((r, idx) => ({
-          id: `banner-p2-rerun-${idx}`,
-          characterId: r.characterId,
+      const p2Resonators = [
+        banners.phase2.mainBanner,
+        ...banners.phase2.rerunBanners,
+      ];
+      return {
+        title: `v${banners.version} · PHASE 2`,
+        names: p2Resonators.map((r) => r.name).join(" · "),
+        statusLabel: `Starts ${banners.phase2.startDate} · View →`,
+        targetHash: "#phase-2",
+        items: p2Resonators.map((r) => ({
           name: r.name,
+          characterId: r.characterId,
           element: r.element,
           fallbackImage: r.fallbackImage,
         })),
-      ];
+      };
     }
-    return [];
-  }, [banners]);
+
+    return null;
+  }, [isPhase2Active, banners]);
+
+  const activeHash = isPhase2Active ? "#phase-2" : "#phase-1";
 
   return (
     <section className="space-y-4">
@@ -113,9 +135,9 @@ export function BannerWatch() {
 
         {/* Live Phase Countdown & Timezone Widget */}
         <PhaseCountdownWidget
-          versionPhase={`${banners.version} ${banners.phase}`}
-          phaseTitle={`${banners.phase.toUpperCase()} ENDS IN`}
-          endDateIso={banners.regions.asia.endDateIso}
+          versionPhase={`${currentPhase.version} ${currentPhase.phase}`}
+          phaseTitle={`${currentPhase.phase.toUpperCase()} ENDS IN`}
+          endDateIso={currentPhase.regions?.asia?.endDateIso}
           className="self-start sm:self-auto shrink-0"
         />
       </div>
@@ -127,7 +149,7 @@ export function BannerWatch() {
           {/* Panel Header */}
           <div className="flex items-center justify-between border-b border-[#2B3946]/50 pb-3">
             <div
-              onClick={() => navigate("/banners#phase-1")}
+              onClick={() => navigate(`/banners${activeHash}`)}
               className="flex items-center gap-2 cursor-pointer hover:opacity-85 transition-opacity"
             >
               <span className="relative flex h-2 w-2">
@@ -139,29 +161,33 @@ export function BannerWatch() {
               </span>
               <span className="text-xs text-[#687887]">·</span>
               <span className="text-xs font-semibold text-[#F0F3F6]">
-                Version {banners.version} {banners.phase}
+                Version {currentPhase.version} {currentPhase.phase}
               </span>
             </div>
 
             <div
-              onClick={() => navigate("/banners#phase-1")}
+              onClick={() => navigate(`/banners${activeHash}`)}
               className="flex items-center gap-1.5 text-xs text-[#A1AFBC] font-mono cursor-pointer hover:text-[#54D6CF] transition-colors"
             >
               <Clock className="h-3.5 w-3.5 text-[#54D6CF]" />
-              <span>Ends {banners.endDate}</span>
+              <span>Ends {currentPhase.endDate}</span>
             </div>
           </div>
 
           {/* 3 Character Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             {featuredResonators.map((char) => {
-              const ownedInst = ownedMap.get(char.characterId) || ownedMap.get(`resonator:${char.name.toLowerCase()}`);
+              const ownedInst =
+                ownedMap.get(char.characterId) ||
+                ownedMap.get(`resonator:${char.name.toLowerCase()}`);
               const isOwned = Boolean(ownedInst);
 
               return (
                 <div
                   key={char.id}
-                  onClick={() => navigate(`/resonators/${char.characterId.replace(/^resonator:/, "")}`)}
+                  onClick={() =>
+                    navigate(`/resonators/${char.characterId.replace(/^resonator:/, "")}`)
+                  }
                   className={cn(
                     "group relative flex flex-col rounded-[8px] border overflow-hidden transition-all duration-200 cursor-pointer select-none",
                     checkRoster && isOwned
@@ -258,7 +284,7 @@ export function BannerWatch() {
             </button>
 
             <p className="text-[11px] text-[#A1AFBC] leading-relaxed">
-              <span className="text-[#F0F3F6] font-medium">{banners.announcementNotice}</span>{" "}
+              <span className="text-[#F0F3F6] font-medium">{currentPhase.announcementNotice}</span>{" "}
               <span className="text-[#8C7A52] font-medium">Four-star rate-ups: {fourStarsText}.</span>
             </p>
           </div>
@@ -269,7 +295,7 @@ export function BannerWatch() {
           <div className="space-y-3">
             {/* Panel Header */}
             <div
-              onClick={() => navigate("/banners#phase-2")}
+              onClick={() => navigate(`/banners${nextPreview?.targetHash || activeHash}`)}
               className="border-b border-[#2B3946]/50 pb-3 cursor-pointer group/la flex items-center justify-between"
             >
               <div>
@@ -287,14 +313,23 @@ export function BannerWatch() {
 
             {/* Description Paragraph */}
             <p className="text-xs text-[#A1AFBC] leading-relaxed">
-              Version {banners.version} {banners.phase} runs through {banners.endDate} at 11:59, server time. {banners.upcomingPreview?.description}
+              {isPhase2Active
+                ? `Version ${currentPhase.version} ${currentPhase.phase} is live through ${currentPhase.endDate} at 11:59, server time. ${
+                    banners.upcomingBanners?.length
+                      ? `Next up: Patch 4.0 teased lineup featuring ${banners.upcomingBanners
+                          .slice(0, 2)
+                          .map((u) => u.name)
+                          .join(" and ")}.`
+                      : ""
+                  }`
+                : `Version ${currentPhase.version} ${currentPhase.phase} runs through ${currentPhase.endDate} at 11:59, server time. ${banners.upcomingPreview?.description || ""}`}
             </p>
 
             {/* Phase Comparison Boxes */}
             <div className="grid grid-cols-2 gap-2.5 pt-1">
-              {/* Box 1: Current Phase 1 */}
+              {/* Box 1: Currently Active Phase */}
               <div
-                onClick={() => navigate("/banners#phase-1")}
+                onClick={() => navigate(`/banners${activeHash}`)}
                 className="rounded-[6px] border border-[#54D6CF]/50 bg-[#111720] p-2.5 flex flex-col justify-between space-y-2 cursor-pointer hover:border-[#54D6CF] transition-colors group/p1"
               >
                 <div className="flex -space-x-2 overflow-hidden py-1">
@@ -308,7 +343,7 @@ export function BannerWatch() {
                         kind="resonator"
                         slot="portrait"
                         itemName={ch.name}
-                        element={ch.element}
+                        element={charToElement(ch.element)}
                         fallbackUrl={ch.fallbackImage}
                         className="h-full w-full object-cover"
                       />
@@ -318,7 +353,7 @@ export function BannerWatch() {
 
                 <div className="space-y-0.5">
                   <span className="text-[9px] font-bold uppercase tracking-wider text-[#54D6CF] font-mono block truncate">
-                    v{banners.version} · {banners.phase.toUpperCase()}
+                    v{currentPhase.version} · {currentPhase.phase.toUpperCase()}
                   </span>
                   <span className="text-xs font-bold text-[#F0F3F6] group-hover/p1:text-[#54D6CF] transition-colors block truncate">
                     {featuredResonators.map((r) => r.name).join(" · ")}
@@ -329,42 +364,53 @@ export function BannerWatch() {
                 </div>
               </div>
 
-              {/* Box 2: Upcoming Phase 2 */}
-              <div
-                onClick={() => navigate("/banners#phase-2")}
-                className="rounded-[6px] border border-[#2B3946] bg-[#111720] p-2.5 flex flex-col justify-between space-y-2 cursor-pointer hover:border-[#D6B66D]/70 transition-colors group/p2"
-              >
-                <div className="flex -space-x-2 overflow-hidden py-1">
-                  {phase2Resonators.map((ch, idx) => (
-                    <div
-                      key={idx}
-                      className="relative h-10 w-10 rounded-full border-2 border-[#111720] bg-[#1C2632] overflow-hidden shrink-0 shadow-sm"
-                    >
-                      <AssetImage
-                        catalogId={ch.characterId}
-                        kind="resonator"
-                        slot="portrait"
-                        itemName={ch.name}
-                        element={ch.element}
-                        fallbackUrl={ch.fallbackImage}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
+              {/* Box 2: Next Upcoming Phase / Teased Lineup */}
+              {nextPreview && (
+                <div
+                  onClick={() => navigate(`/banners${nextPreview.targetHash}`)}
+                  className="rounded-[6px] border border-[#2B3946] bg-[#111720] p-2.5 flex flex-col justify-between space-y-2 cursor-pointer hover:border-[#D6B66D]/70 transition-colors group/p2"
+                >
+                  <div className="flex -space-x-2 overflow-hidden py-1">
+                    {nextPreview.items.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className="relative h-10 w-10 rounded-full border-2 border-[#111720] bg-[#1C2632] overflow-hidden shrink-0 shadow-sm"
+                      >
+                        {"image" in item && item.image ? (
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="h-full w-full object-cover"
+                            style={item.transformStyle ? { transform: item.transformStyle } : undefined}
+                          />
+                        ) : "characterId" in item && item.characterId ? (
+                          <AssetImage
+                            catalogId={item.characterId}
+                            kind="resonator"
+                            slot="portrait"
+                            itemName={item.name}
+                            element={item.element}
+                            fallbackUrl={item.fallbackImage}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : null}
+                      </div>
+                    ))}
+                  </div>
 
-                <div className="space-y-0.5">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-[#D6B66D] font-mono block truncate">
-                    v{banners.version} · {banners.phase2?.phase.toUpperCase() || banners.upcomingPreview?.phase.toUpperCase() || "PHASE 2"}
-                  </span>
-                  <span className="text-xs font-bold text-[#F0F3F6] group-hover/p2:text-[#D6B66D] transition-colors block truncate">
-                    {phase2Resonators.map((r) => r.name).join(" · ")}
-                  </span>
-                  <span className="text-[10px] font-semibold text-[#D6B66D] block truncate">
-                    Starts {banners.phase2?.startDate || banners.upcomingPreview?.startDate || "Upcoming"} · View →
-                  </span>
+                  <div className="space-y-0.5">
+                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#D6B66D] font-mono block truncate">
+                      {nextPreview.title}
+                    </span>
+                    <span className="text-xs font-bold text-[#F0F3F6] group-hover/p2:text-[#D6B66D] transition-colors block truncate">
+                      {nextPreview.names}
+                    </span>
+                    <span className="text-[10px] font-semibold text-[#D6B66D] block truncate">
+                      {nextPreview.statusLabel}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
 
@@ -378,4 +424,8 @@ export function BannerWatch() {
       </div>
     </section>
   );
+}
+
+function charToElement(el: string): any {
+  return el;
 }

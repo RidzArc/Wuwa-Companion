@@ -16,11 +16,21 @@ import { Button } from "@/components/ui/Button";
 import { ElementBadge } from "@/components/domain/ElementBadge";
 import { AssetImage } from "@/components/domain/AssetImage";
 import { prydwenService, type CountdownResult } from "@/services/prydwenService";
-import type { RegionKey, PrydwenPhaseData } from "@/domain/prydwen";
+import type { RegionKey, PrydwenPhaseData, PhaseStatus } from "@/domain/prydwen";
 import { accountDb } from "@/data/db/accountDb";
 import { cn } from "@/lib/cn";
 
-const ELEMENT_THEME: Record<string, { border: string; glow: string; frame: string; badge: string; tag: string; bgGradient: string }> = {
+const ELEMENT_THEME: Record<
+  string,
+  {
+    border: string;
+    glow: string;
+    frame: string;
+    badge: string;
+    tag: string;
+    bgGradient: string;
+  }
+> = {
   Spectro: {
     border: "border-[#D6B66D]/50",
     glow: "bg-[#D6B66D]/10",
@@ -74,7 +84,7 @@ const ELEMENT_THEME: Record<string, { border: string; glow: string; frame: strin
 interface PhaseConveneSectionProps {
   id: string;
   phaseData: PrydwenPhaseData;
-  isUpcoming?: boolean;
+  status: PhaseStatus;
   selectedRegion: RegionKey | "auto";
   onSelectRegion: (r: RegionKey | "auto") => void;
   ownedIdSet: Set<string>;
@@ -83,53 +93,55 @@ interface PhaseConveneSectionProps {
 function PhaseConveneSection({
   id,
   phaseData,
-  isUpcoming = false,
+  status,
   selectedRegion,
   onSelectRegion,
   ownedIdSet,
 }: PhaseConveneSectionProps) {
   const main = phaseData.mainBanner;
 
+  const isLive = status === "active";
+  const isEnded = status === "ended";
+  const isUpcoming = status === "upcoming";
+
   // Resolve countdown target date dynamically based on region configuration
-  const effectiveRegion = selectedRegion === "auto" ? prydwenService.detectUserRegion() : selectedRegion;
+  const effectiveRegion =
+    selectedRegion === "auto" ? prydwenService.detectUserRegion() : selectedRegion;
   const regionConfig = phaseData.regions?.[effectiveRegion];
 
-  const now = Date.now();
-  const startDateIso = regionConfig?.startDateIso;
-  const endDateIso = regionConfig?.endDateIso;
-
-  const isCountingToStart = Boolean(startDateIso && now < new Date(startDateIso).getTime());
   const targetIso = useMemo(() => {
-    if (isCountingToStart && startDateIso) {
-      return startDateIso;
+    if (isUpcoming && regionConfig?.startDateIso) {
+      return regionConfig.startDateIso;
     }
-    if (endDateIso) {
-      return endDateIso;
+    if (isLive && regionConfig?.endDateIso) {
+      return regionConfig.endDateIso;
     }
     return "";
-  }, [isCountingToStart, startDateIso, endDateIso]);
+  }, [isUpcoming, isLive, regionConfig]);
 
   const [countdown, setCountdown] = useState<CountdownResult>(() =>
-    targetIso ? prydwenService.calculateCountdown(targetIso) : {
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-      remainingMs: 0,
-      formatted: isUpcoming ? "Starts Soon" : "Active",
-      isEnded: false,
-    }
+    targetIso
+      ? prydwenService.calculateCountdown(targetIso, isUpcoming)
+      : {
+          days: 0,
+          hours: 0,
+          minutes: 0,
+          seconds: 0,
+          remainingMs: 0,
+          formatted: isEnded ? "Convene Ended" : isUpcoming ? "Starts Soon" : "Active",
+          isEnded: true,
+        }
   );
 
   useEffect(() => {
-    if (!targetIso) return;
+    if (!targetIso || isEnded) return;
     const timer = setInterval(() => {
-      setCountdown(prydwenService.calculateCountdown(targetIso));
+      setCountdown(prydwenService.calculateCountdown(targetIso, isUpcoming));
     }, 1000);
     return () => clearInterval(timer);
-  }, [targetIso]);
+  }, [targetIso, isUpcoming, isEnded]);
 
-  const timerLabel = isCountingToStart ? "Starts In:" : "Time Remaining:";
+  const timerLabel = isUpcoming ? "Starts In:" : isEnded ? "Convene Status:" : "Time Remaining:";
 
   // Dynamic Tier placement lookup from Prydwen Tier List
   const tierData = useMemo(() => prydwenService.getTierList(), []);
@@ -145,7 +157,22 @@ function PhaseConveneSection({
 
   // Dynamic element styling from element theme lookup
   const elementTheme = ELEMENT_THEME[main.element] || ELEMENT_THEME.Spectro;
-  const badgeText = main.isDebut ? "NEW DEBUT 5★" : isUpcoming ? "NEXT FEATURED 5★" : "FEATURED 5★";
+  const badgeText = isEnded
+    ? "CONVENE ENDED"
+    : isUpcoming
+    ? "NEXT FEATURED 5★"
+    : main.isDebut
+    ? "NEW DEBUT 5★"
+    : "FEATURED 5★";
+
+  const badgeBg = isEnded
+    ? "bg-[#2B3946] text-[#A1AFBC] border border-[#3E4F61]"
+    : elementTheme.badge;
+
+  const cardBorder = isEnded ? "border-[#2B3946]" : elementTheme.border;
+  const cardGradient = isEnded
+    ? "bg-gradient-to-r from-[#11151C] via-[#141B23] to-[#0E1217]"
+    : elementTheme.bgGradient;
 
   return (
     <section id={id} className="space-y-6 scroll-mt-6">
@@ -153,44 +180,57 @@ function PhaseConveneSection({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#2B3946]/50 pb-2.5">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            {!isUpcoming && (
+            {isLive && (
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#54D6CF] opacity-75" />
             )}
             <span
               className={cn(
                 "relative inline-flex rounded-full h-2 w-2",
-                isUpcoming ? "bg-[#D6B66D]" : "bg-[#54D6CF]"
+                isLive ? "bg-[#54D6CF]" : isUpcoming ? "bg-[#D6B66D]" : "bg-[#687887]"
               )}
             />
           </span>
-          <span className={cn("text-xs font-bold uppercase tracking-wider font-mono", elementTheme.tag)}>
+          <span
+            className={cn(
+              "text-xs font-bold uppercase tracking-wider font-mono",
+              isEnded ? "text-[#8896A6]" : elementTheme.tag
+            )}
+          >
             Version {phaseData.version} · {phaseData.phase}
           </span>
           <span className="text-xs text-[#687887]">·</span>
-          <span className="text-xs text-[#A1AFBC]">
-            {isUpcoming ? "Upcoming Convene" : "Currently Live"}
+          <span
+            className={cn(
+              "text-xs font-semibold",
+              isLive ? "text-[#54D6CF]" : isUpcoming ? "text-[#D6B66D]" : "text-[#8896A6]"
+            )}
+          >
+            {isLive ? "Currently Live" : isUpcoming ? "Upcoming Convene" : "Convene Ended"}
           </span>
         </div>
 
         <div className="text-xs text-[#687887] font-mono">
-          <span>{phaseData.startDate} – {phaseData.endDate}</span>
+          <span>
+            {phaseData.startDate} – {phaseData.endDate}
+          </span>
         </div>
       </div>
 
       {/* FEATURED MAIN BANNER SPOTLIGHT */}
-      <div
-        className={cn(
-          "rounded-[10px] border p-5 shadow-xl relative overflow-hidden transition-all",
-          elementTheme.border,
-          elementTheme.bgGradient
+      <div className={cn("rounded-[10px] border p-5 shadow-xl relative overflow-hidden transition-all", cardBorder, cardGradient)}>
+        {!isEnded && (
+          <div className={cn("absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl pointer-events-none", elementTheme.glow)} />
         )}
-      >
-        <div className={cn("absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl pointer-events-none", elementTheme.glow)} />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           {/* Character Art Preview */}
           <div className="lg:col-span-4 flex justify-center">
-            <div className={cn("relative aspect-[3/4] w-48 sm:w-56 rounded-[8px] overflow-hidden border-2 bg-[#0D1117] shadow-2xl", elementTheme.frame)}>
+            <div
+              className={cn(
+                "relative aspect-[3/4] w-48 sm:w-56 rounded-[8px] overflow-hidden border-2 bg-[#0D1117] shadow-2xl",
+                isEnded ? "border-[#3A4959] opacity-80" : elementTheme.frame
+              )}
+            >
               <AssetImage
                 catalogId={main.characterId}
                 kind="resonator"
@@ -200,14 +240,20 @@ function PhaseConveneSection({
                 fallbackUrl={main.fallbackImage}
                 className="h-full w-full object-cover"
               />
-              <div className={cn("absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold font-mono text-[#0D1117] uppercase shadow-sm", elementTheme.badge)}>
+              <div
+                className={cn(
+                  "absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase shadow-sm",
+                  badgeBg,
+                  isEnded ? "text-[#A1AFBC]" : "text-[#0D1117]"
+                )}
+              >
                 {badgeText}
               </div>
               <div className="absolute bottom-0 inset-x-0 p-2.5 bg-gradient-to-t from-[#0D1117] via-[#0D1117]/80 to-transparent">
                 <span className="text-xs font-bold text-[#F0F3F6] block truncate">
                   {main.signatureWeapon.name}
                 </span>
-                <span className={cn("text-[10px] font-mono", elementTheme.tag)}>
+                <span className={cn("text-[10px] font-mono", isEnded ? "text-[#8896A6]" : elementTheme.tag)}>
                   Signature 5★ {main.signatureWeapon.type}
                 </span>
               </div>
@@ -218,21 +264,26 @@ function PhaseConveneSection({
           <div className="lg:col-span-8 space-y-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className={cn("text-xs font-bold font-mono uppercase tracking-wider", elementTheme.tag)}>
+                <span
+                  className={cn(
+                    "text-xs font-bold font-mono uppercase tracking-wider",
+                    isEnded ? "text-[#8896A6]" : elementTheme.tag
+                  )}
+                >
                   FEATURED EVENT CONVENE
                 </span>
                 <span className="text-xs text-[#A1AFBC]">·</span>
                 <span className="text-xs text-[#A1AFBC] font-mono">{phaseData.phase}</span>
                 <span className="text-xs text-[#A1AFBC]">·</span>
-                <span className="text-xs text-[#687887] font-mono">{phaseData.startDate} – {phaseData.endDate}</span>
+                <span className="text-xs text-[#687887] font-mono">
+                  {phaseData.startDate} – {phaseData.endDate}
+                </span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F0F3F6] tracking-tight">
                 {main.name}
               </h2>
               {main.title && (
-                <p className="text-xs text-[#54D6CF] font-medium">
-                  "{main.title}"
-                </p>
+                <p className="text-xs text-[#54D6CF] font-medium">"{main.title}"</p>
               )}
               <div className="flex items-center gap-2 pt-1">
                 <ElementBadge element={main.element} />
@@ -253,41 +304,55 @@ function PhaseConveneSection({
               {main.briefDescription}
             </p>
 
-            {/* Live Countdown Clock Card */}
+            {/* Live Countdown / Ended Clock Card */}
             <div className="rounded-[8px] border border-[#2B3946] bg-[#0D1117]/90 p-3.5 max-w-xl space-y-2.5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs text-[#A1AFBC]">
-                  <Clock className="h-4 w-4 text-[#54D6CF]" />
+                  <Clock
+                    className={cn(
+                      "h-4 w-4",
+                      isLive ? "text-[#54D6CF]" : isUpcoming ? "text-[#D6B66D]" : "text-[#687887]"
+                    )}
+                  />
                   <span className="font-semibold text-[#F0F3F6]">{timerLabel}</span>
                 </div>
-                <div className="font-mono text-base font-extrabold text-[#54D6CF] tracking-wider">
-                  {countdown.formatted}
+                <div
+                  className={cn(
+                    "font-mono text-base font-extrabold tracking-wider",
+                    isLive ? "text-[#54D6CF]" : isUpcoming ? "text-[#D6B66D]" : "text-[#8896A6]"
+                  )}
+                >
+                  {isEnded ? "Convene Ended" : countdown.formatted}
                 </div>
               </div>
 
-              {/* Timezone Switcher */}
+              {/* Timezone Switcher or End date record */}
               <div className="flex items-center justify-between pt-2 border-t border-[#2B3946]/50 text-xs">
-                <span className="text-[11px] text-[#687887] flex items-center gap-1">
+                <span className="text-[11px] text-[#687887] flex items-center gap-1 font-mono">
                   <Globe className="h-3.5 w-3.5" />
-                  <span>Server Zone:</span>
+                  <span>
+                    {isEnded ? `Ended on ${phaseData.endDate}` : `Server Zone:`}
+                  </span>
                 </span>
-                <div className="flex items-center gap-1.5">
-                  {(["auto", "asia", "america", "europe"] as const).map((r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => onSelectRegion(r)}
-                      className={cn(
-                        "px-2 py-1 rounded font-mono uppercase text-[10px] transition-colors cursor-pointer",
-                        selectedRegion === r
-                          ? "bg-[#54D6CF]/20 text-[#54D6CF] font-bold border border-[#54D6CF]/40"
-                          : "bg-[#151C25] text-[#A1AFBC] border border-[#2B3946] hover:text-[#F0F3F6]"
-                      )}
-                    >
-                      {r}
-                    </button>
-                  ))}
-                </div>
+                {!isEnded && (
+                  <div className="flex items-center gap-1.5">
+                    {(["auto", "asia", "america", "europe"] as const).map((r) => (
+                      <button
+                        key={r}
+                        type="button"
+                        onClick={() => onSelectRegion(r)}
+                        className={cn(
+                          "px-2 py-1 rounded font-mono uppercase text-[10px] transition-colors cursor-pointer",
+                          selectedRegion === r
+                            ? "bg-[#54D6CF]/20 text-[#54D6CF] font-bold border border-[#54D6CF]/40"
+                            : "bg-[#151C25] text-[#A1AFBC] border border-[#2B3946] hover:text-[#F0F3F6]"
+                        )}
+                      >
+                        {r}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -316,7 +381,9 @@ function PhaseConveneSection({
           <CardHeader>
             <CardTitle className="text-sm font-bold flex items-center gap-2">
               <Calendar className="h-4 w-4 text-[#A87FFB]" />
-              <span>{phaseData.phase} Rerun Convenes (5★)</span>
+              <span>
+                {phaseData.phase} {isEnded ? "Past" : isUpcoming ? "Upcoming" : "Live"} Rerun Convenes (5★)
+              </span>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -371,7 +438,9 @@ function PhaseConveneSection({
           <CardHeader>
             <CardTitle className="text-sm font-bold flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-[#54D6CF]" />
-              <span>{phaseData.phase} Featured 4★ Rate-Up Resonators</span>
+              <span>
+                {phaseData.phase} {isEnded ? "Past" : isUpcoming ? "Upcoming" : "Live"} 4★ Rate-Up Resonators
+              </span>
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -429,7 +498,9 @@ function PhaseConveneSection({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <CardTitle className="text-sm font-bold flex items-center gap-2">
                 <Sword className="h-4 w-4 text-[#D6B66D]" />
-                <span>{phaseData.phase} Weapon Convenes (Featured & Reruns)</span>
+                <span>
+                  {phaseData.phase} Weapon Convenes ({isEnded ? "Ended" : isUpcoming ? "Upcoming" : "Live"})
+                </span>
               </CardTitle>
               <span className="text-[10px] font-mono font-bold text-[#A1AFBC] uppercase tracking-wider">
                 Weapon Pity: 80 · 100% Guaranteed Featured Choice
@@ -532,6 +603,13 @@ export function BannersPage() {
   const ownedResonators = useLiveQuery(() => accountDb.resonators.toArray(), []);
   const ownedIdSet = new Set((ownedResonators || []).filter((r) => r.owned).map((r) => r.characterId));
 
+  // Dynamically resolve phases with the active phase prioritized to the top
+  const activePhaseInfo = useMemo(
+    () => prydwenService.getActivePhaseData(selectedRegion),
+    [selectedRegion]
+  );
+  const orderedPhases = activePhaseInfo.orderedPhases;
+
   // Smooth scroll support when landing via hash anchor (e.g. #phase-1, #phase-2, #special-reverbs)
   useEffect(() => {
     const hash = window.location.hash;
@@ -544,26 +622,6 @@ export function BannersPage() {
       }
     }
   }, []);
-
-  // Phase 1 structured dataset
-  const phase1Data: PrydwenPhaseData = useMemo(
-    () => ({
-      version: banners.version,
-      phase: banners.phase,
-      startDate: banners.startDate,
-      endDate: banners.endDate,
-      announcementNotice: banners.announcementNotice,
-      mainBanner: banners.mainBanner,
-      rerunBanners: banners.rerunBanners,
-      fourStars: banners.fourStars,
-      weaponBanners: banners.weaponBanners,
-      regions: banners.regions,
-    }),
-    [banners]
-  );
-
-  // Phase 2 structured dataset directly from dataset
-  const phase2Data = banners.phase2;
 
   function scrollToSection(id: string) {
     const el = document.getElementById(id);
@@ -594,25 +652,33 @@ export function BannersPage() {
       {/* QUICK JUMP ANCHOR PILLS */}
       <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
         <span className="text-[#687887]">Quick Jump:</span>
-        <button
-          type="button"
-          onClick={() => scrollToSection("phase-1")}
-          className="px-2.5 py-1 rounded-[5px] bg-[#111720] border border-[#54D6CF]/40 text-[#54D6CF] hover:bg-[#54D6CF]/10 transition-colors cursor-pointer flex items-center gap-1 font-bold"
-        >
-          <span>{phase1Data.phase} (Active)</span>
-          <ChevronRight className="h-3 w-3" />
-        </button>
-
-        {phase2Data && (
-          <button
-            type="button"
-            onClick={() => scrollToSection("phase-2")}
-            className="px-2.5 py-1 rounded-[5px] bg-[#111720] border border-[#D6B66D]/40 text-[#D6B66D] hover:bg-[#D6B66D]/10 transition-colors cursor-pointer flex items-center gap-1 font-bold"
-          >
-            <span>{phase2Data.phase} (Upcoming)</span>
-            <ChevronRight className="h-3 w-3" />
-          </button>
-        )}
+        {orderedPhases.map((p) => {
+          const isLive = p.status === "active";
+          const isEnded = p.status === "ended";
+          const label = isLive
+            ? `${p.phaseData.phase} (Active)`
+            : isEnded
+            ? `${p.phaseData.phase} (Ended)`
+            : `${p.phaseData.phase} (Upcoming)`;
+          return (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => scrollToSection(p.id)}
+              className={cn(
+                "px-2.5 py-1 rounded-[5px] border transition-colors cursor-pointer flex items-center gap-1 font-bold",
+                isLive
+                  ? "bg-[#111720] border-[#54D6CF]/40 text-[#54D6CF] hover:bg-[#54D6CF]/10"
+                  : isEnded
+                  ? "bg-[#111720] border-[#2B3946] text-[#687887] hover:text-[#A1AFBC]"
+                  : "bg-[#111720] border-[#D6B66D]/40 text-[#D6B66D] hover:bg-[#D6B66D]/10"
+              )}
+            >
+              <span>{label}</span>
+              <ChevronRight className="h-3 w-3" />
+            </button>
+          );
+        })}
 
         {(banners.starpathReverb || banners.tideforgeReverb) && (
           <button
@@ -635,27 +701,18 @@ export function BannersPage() {
         </button>
       </div>
 
-      {/* PHASE 1 SECTION (CURRENT CONVENES: CHARACTER + WEAPON) */}
-      <PhaseConveneSection
-        id="phase-1"
-        phaseData={phase1Data}
-        isUpcoming={false}
-        selectedRegion={selectedRegion}
-        onSelectRegion={setSelectedRegion}
-        ownedIdSet={ownedIdSet}
-      />
-
-      {/* PHASE 2 SECTION (UPCOMING CONVENES: CHARACTER + WEAPON - IDENTICAL FORMAT) */}
-      {phase2Data && (
+      {/* DYNAMIC ORDERED PHASE SECTIONS: CURRENT ACTIVE IS AT THE TOP */}
+      {orderedPhases.map((p) => (
         <PhaseConveneSection
-          id="phase-2"
-          phaseData={phase2Data}
-          isUpcoming={true}
+          key={p.id}
+          id={p.id}
+          phaseData={p.phaseData}
+          status={p.status}
           selectedRegion={selectedRegion}
           onSelectRegion={setSelectedRegion}
           ownedIdSet={ownedIdSet}
         />
-      )}
+      ))}
 
       {/* STARPATH REVERB II & THE TIDEFORGE REVERB II HUB */}
       {(banners.starpathReverb || banners.tideforgeReverb) && (

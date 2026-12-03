@@ -12,10 +12,13 @@ import type {
   PrydwenValueTierListData,
   RegionKey,
   PrydwenBannerRegion,
+  PhaseStatus,
+  ResolvedPhase,
+  ActivePhaseResult,
 } from "@/domain/prydwen";
 
 const STORAGE_KEYS = {
-  BANNERS: "wuwa_prydwen_banners_v38_p2",
+  BANNERS: "wuwa_prydwen_banners_v38_p3",
   TIER_LIST: "wuwa_prydwen_tier_list_v38",
   TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v38",
   VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v38",
@@ -34,7 +37,7 @@ export interface CountdownResult {
 
 export const prydwenService = {
   /**
-   * Get Current Banners (Version 3.8 Phase 1)
+   * Get Current Banners seed data
    */
   getBanners(): PrydwenBannersData {
     try {
@@ -49,19 +52,138 @@ export const prydwenService = {
   },
 
   /**
-   * Get strictly the Main Debut 5★ Banner (e.g. Lily)
+   * Get Phase 1 Banner details (Version 3.8 Phase 1)
    */
-  getMainDebutBanner(): PrydwenMainBanner {
+  getPhase1Data(): PrydwenPhaseData {
     const banners = this.getBanners();
-    return banners.mainBanner;
+    return {
+      version: banners.version,
+      phase: banners.phase,
+      startDate: banners.startDate,
+      endDate: banners.endDate,
+      announcementNotice: banners.announcementNotice,
+      mainBanner: banners.mainBanner,
+      rerunBanners: banners.rerunBanners,
+      fourStars: banners.fourStars,
+      weaponBanners: banners.weaponBanners,
+      regions: banners.regions,
+    };
   },
 
   /**
    * Get Phase 2 Banner details (Version 3.8 Phase 2)
    */
-  getPhase2Banner(): PrydwenPhaseData | undefined {
+  getPhase2Data(): PrydwenPhaseData | undefined {
     const banners = this.getBanners();
     return banners.phase2;
+  },
+
+  /**
+   * Determine live status of a phase for a target region ("upcoming" | "active" | "ended")
+   */
+  getPhaseStatus(phase: PrydwenPhaseData, regionKey: RegionKey | "auto" = "auto"): PhaseStatus {
+    const effectiveRegion = regionKey === "auto" ? this.detectUserRegion() : regionKey;
+    const regionConfig = phase.regions?.[effectiveRegion];
+    if (!regionConfig) return "active";
+
+    const now = Date.now();
+    const start = regionConfig.startDateIso ? new Date(regionConfig.startDateIso).getTime() : 0;
+    const end = regionConfig.endDateIso ? new Date(regionConfig.endDateIso).getTime() : Infinity;
+
+    if (now < start) return "upcoming";
+    if (now >= end) return "ended";
+    return "active";
+  },
+
+  /**
+   * Dynamically resolves active, upcoming, and past phases with the live active phase prioritized
+   */
+  getActivePhaseData(regionKey: RegionKey | "auto" = "auto"): ActivePhaseResult {
+    const phase1 = this.getPhase1Data();
+    const phase2 = this.getPhase2Data();
+
+    const p1Status = this.getPhaseStatus(phase1, regionKey);
+    const p2Status = phase2 ? this.getPhaseStatus(phase2, regionKey) : ("upcoming" as PhaseStatus);
+
+    let currentPhase: PrydwenPhaseData;
+    let currentStatus: PhaseStatus;
+    let isPhase2Active = false;
+
+    if (p2Status === "active") {
+      currentPhase = phase2!;
+      currentStatus = "active";
+      isPhase2Active = true;
+    } else if (p1Status === "active") {
+      currentPhase = phase1;
+      currentStatus = "active";
+      isPhase2Active = false;
+    } else if (p2Status === "upcoming") {
+      currentPhase = p1Status === "ended" && phase2 ? phase2 : phase1;
+      currentStatus = "upcoming";
+      isPhase2Active = currentPhase === phase2;
+    } else {
+      currentPhase = phase2 || phase1;
+      currentStatus = "ended";
+      isPhase2Active = currentPhase === phase2;
+    }
+
+    // Ordered list of phases: currently live / active phase is placed at the top!
+    const orderedPhases: ResolvedPhase[] = [];
+    if (isPhase2Active || p1Status === "ended") {
+      if (phase2) {
+        orderedPhases.push({
+          id: "phase-2",
+          phaseData: phase2,
+          status: p2Status,
+          isLive: p2Status === "active",
+        });
+      }
+      orderedPhases.push({
+        id: "phase-1",
+        phaseData: phase1,
+        status: p1Status,
+        isLive: p1Status === "active",
+      });
+    } else {
+      orderedPhases.push({
+        id: "phase-1",
+        phaseData: phase1,
+        status: p1Status,
+        isLive: p1Status === "active",
+      });
+      if (phase2) {
+        orderedPhases.push({
+          id: "phase-2",
+          phaseData: phase2,
+          status: p2Status,
+          isLive: p2Status === "active",
+        });
+      }
+    }
+
+    return {
+      currentPhase,
+      currentStatus,
+      isPhase2Active,
+      p1Status,
+      p2Status,
+      orderedPhases,
+    };
+  },
+
+  /**
+   * Get the Main 5★ Banner of the currently active phase
+   */
+  getActiveMainBanner(regionKey: RegionKey | "auto" = "auto"): PrydwenMainBanner {
+    const { currentPhase } = this.getActivePhaseData(regionKey);
+    return currentPhase.mainBanner;
+  },
+
+  /**
+   * Get strictly the Main Debut 5★ Banner (e.g. Lily) or currently active banner
+   */
+  getMainDebutBanner(): PrydwenMainBanner {
+    return this.getActiveMainBanner();
   },
 
   /**
@@ -133,12 +255,12 @@ export const prydwenService = {
   },
 
   /**
-   * Calculate live ticking countdown for a target region
+   * Calculate live ticking countdown for a target region based on active phase
    */
-  calculateRegionCountdown(regionKey: RegionKey | "auto"): CountdownResult {
-    const banners = this.getBanners();
+  calculateRegionCountdown(regionKey: RegionKey | "auto" = "auto"): CountdownResult {
+    const { currentPhase, currentStatus } = this.getActivePhaseData(regionKey);
     const effectiveRegion = regionKey === "auto" ? this.detectUserRegion() : regionKey;
-    const regionConfig: PrydwenBannerRegion | undefined = banners.regions[effectiveRegion];
+    const regionConfig: PrydwenBannerRegion | undefined = currentPhase.regions?.[effectiveRegion];
 
     if (!regionConfig) {
       return {
@@ -147,55 +269,46 @@ export const prydwenService = {
         minutes: 0,
         seconds: 0,
         remainingMs: 0,
-        formatted: "Ended",
+        formatted: "Convene Ended",
         isEnded: true,
       };
     }
 
-    const targetDate = new Date(regionConfig.endDateIso).getTime();
-    const now = Date.now();
-    const diff = targetDate - now;
-
-    if (diff <= 0) {
+    const isUpcoming = currentStatus === "upcoming";
+    const targetIso = isUpcoming ? regionConfig.startDateIso : regionConfig.endDateIso;
+    if (!targetIso) {
       return {
         days: 0,
         hours: 0,
         minutes: 0,
         seconds: 0,
         remainingMs: 0,
-        formatted: "Banner Ended",
+        formatted: "Convene Ended",
         isEnded: true,
       };
     }
 
-    const totalSeconds = Math.floor(diff / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    let formatted = "";
-    if (days > 0) {
-      formatted = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-    } else {
-      formatted = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    }
-
-    return {
-      days,
-      hours,
-      minutes,
-      seconds,
-      remainingMs: diff,
-      formatted,
-      isEnded: false,
-    };
+    return this.calculateCountdown(targetIso, isUpcoming);
   },
 
   /**
    * Calculate live ticking countdown for an arbitrary target ISO date string
+   * @param targetIso target date in ISO format
+   * @param isStartDate whether targetIso is the start date (true) or end date (false)
    */
-  calculateCountdown(targetIso: string): CountdownResult {
+  calculateCountdown(targetIso: string, isStartDate = false): CountdownResult {
+    if (!targetIso) {
+      return {
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        remainingMs: 0,
+        formatted: isStartDate ? "Starts Soon" : "Convene Ended",
+        isEnded: true,
+      };
+    }
+
     const targetDate = new Date(targetIso).getTime();
     const now = Date.now();
     const diff = targetDate - now;
@@ -207,7 +320,7 @@ export const prydwenService = {
         minutes: 0,
         seconds: 0,
         remainingMs: 0,
-        formatted: "Convene Active",
+        formatted: isStartDate ? "Convene Active" : "Convene Ended",
         isEnded: true,
       };
     }
