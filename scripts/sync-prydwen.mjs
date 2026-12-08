@@ -162,6 +162,21 @@ function parseUpcomingBanners(html) {
   return results;
 }
 
+function parseCurrentBannerImages(html) {
+  const cardRegex =
+    /<article class="banner-card[^"]*"[^>]*data-section="current"[\s\S]*?<img src="([^"]+)"[\s\S]*?<p class="banner-name">([^<]+)<\/p>/g;
+  const map = new Map();
+  let m;
+  while ((m = cardRegex.exec(html)) !== null) {
+    const img = m[1].trim();
+    const name = m[2].trim().toLowerCase();
+    if (isAllowedImageUrl(img)) {
+      map.set(name, img);
+    }
+  }
+  return map;
+}
+
 async function syncPrydwenData() {
   console.log("=== Prydwen Dynamic Data Synchronizer ===");
   console.log(`Checking seed directory: ${SEED_DIR}`);
@@ -175,9 +190,38 @@ async function syncPrydwenData() {
 
   if (html) {
     const liveUpcoming = parseUpcomingBanners(html);
+    const liveCurrentImages = parseCurrentBannerImages(html);
+
+    let updated = false;
+
     if (liveUpcoming.length > 0) {
       console.log(`Successfully extracted ${liveUpcoming.length} live upcoming banners from Prydwen.`);
       bannersData.upcomingBanners = liveUpcoming;
+      updated = true;
+    }
+
+    if (liveCurrentImages.size > 0) {
+      // Update Phase 2 mainBanner if matches live current
+      if (bannersData.phase2?.mainBanner) {
+        const p2Name = bannersData.phase2.mainBanner.name.toLowerCase();
+        if (liveCurrentImages.has(p2Name)) {
+          bannersData.phase2.mainBanner.bannerImage = liveCurrentImages.get(p2Name);
+          console.log(`Updated Phase 2 bannerImage for ${bannersData.phase2.mainBanner.name}`);
+          updated = true;
+        }
+      }
+      // Update Phase 1 mainBanner if matches live current
+      if (bannersData.mainBanner) {
+        const p1Name = bannersData.mainBanner.name.toLowerCase();
+        if (liveCurrentImages.has(p1Name)) {
+          bannersData.mainBanner.bannerImage = liveCurrentImages.get(p1Name);
+          console.log(`Updated Phase 1 bannerImage for ${bannersData.mainBanner.name}`);
+          updated = true;
+        }
+      }
+    }
+
+    if (updated) {
       await fs.writeFile(bannersPath, JSON.stringify(bannersData, null, 2) + "\n", "utf-8");
       console.log(`Updated ${bannersPath} dynamically.`);
     } else {

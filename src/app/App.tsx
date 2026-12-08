@@ -14,6 +14,7 @@ export function App() {
       catalogRepo.seedCatalogIfEmpty(),
       accountRepo.clearDemoAccount(),
       resonatorsRepo.reconcileAutoBuildStatuses(),
+      resonatorsRepo.reconcileLegacySyncedLevels(),
     ])
       .catch((err) => {
         console.error("Failed to initialize database:", err);

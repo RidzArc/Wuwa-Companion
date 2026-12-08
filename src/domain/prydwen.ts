@@ -23,6 +23,7 @@ export interface PrydwenMainBanner {
   isDebut: boolean;
   image: string;
   fallbackImage?: string;
+  bannerImage?: string;
   signatureWeapon: {
     name: string;
     type: WeaponType;
@@ -41,6 +42,7 @@ export interface PrydwenRerunBanner {
   rarity: Rarity;
   image: string;
   fallbackImage?: string;
+  bannerImage?: string;
   signatureWeapon: {
     name: string;
     type: WeaponType;
@@ -121,6 +123,7 @@ export interface PrydwenSpecialReverbBanner<T> {
   type: "character" | "weapon";
   duration: string;
   description: string;
+  bannerImage?: string;
   items: T[];
 }
 

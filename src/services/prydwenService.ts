@@ -18,7 +18,7 @@ import type {
 } from "@/domain/prydwen";
 
 const STORAGE_KEYS = {
-  BANNERS: "wuwa_prydwen_banners_v38_p3",
+  BANNERS: "wuwa_prydwen_banners_v38_p4",
   TIER_LIST: "wuwa_prydwen_tier_list_v38",
   TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v38",
   VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v38",

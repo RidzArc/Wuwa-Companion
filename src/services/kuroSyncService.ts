@@ -877,18 +877,24 @@ export const kuroSyncService = {
         }
         if (existing) {
           // Replace all synced fields — don't keep stale data from a previous account/sync
-          await resonatorsRepo.update(existing.id, {
+          const updates: Partial<ResonatorInstance> = {
             owned: true,
             sequence: syncedSequence,
             grade: fetchedGrade,
             kuroPlayerData: fetchedKuroData,
             buildStatus: autoStatus,
-          });
+          };
+          // Cleanse legacy artifact where player's Union Level was mistakenly assigned to resonator level
+          if (player.level && existing.level === player.level) {
+            updates.level = 1;
+            updates.ascension = 0;
+          }
+          await resonatorsRepo.update(existing.id, updates);
           newlyAddedCount++;
         } else {
           await resonatorsRepo.claimOrAdd(matchedCatalog.id, {
-            level: player.level || 90,
-            ascension: 6,
+            level: 1, // Individual Resonator levels are not tracked by Kuro's guide API; defaults to Level 1
+            ascension: 0,
             sequence: syncedSequence,
             owned: true,
             grade: fetchedGrade,

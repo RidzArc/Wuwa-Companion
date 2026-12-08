@@ -216,7 +216,7 @@ export function BannerWatch() {
                         {isOwned ? (
                           <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#70C99B]/90 text-[#0D1117] text-[10px] font-extrabold shadow-sm backdrop-blur-xs">
                             <CheckCircle2 className="h-3 w-3" />
-                            <span>In Roster · Lv.{ownedInst?.level ?? "?"}</span>
+                            <span>In Roster{ownedInst?.level && ownedInst.level > 1 ? ` · Lv.${ownedInst.level}` : ""}</span>
                           </div>
                         ) : (
                           <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0D1117]/85 border border-[#2B3946] text-[#A1AFBC] text-[10px] font-bold backdrop-blur-xs">

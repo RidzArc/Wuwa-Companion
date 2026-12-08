@@ -26,7 +26,7 @@ export function retrieveKnowledgeContext(
     recentUserMessages?: string[];
   }
 ): RetrievalResult {
-  const { resonators = [], catalog = [], recentUserMessages = [] } = options;
+  const { profile, resonators = [], catalog = [], recentUserMessages = [] } = options;
   const normQuery = normalizeQuery(query);
   const kbChunks = getKBChunks();
   const bannerChunk = buildBannerChunk();
@@ -111,14 +111,20 @@ export function retrieveKnowledgeContext(
           .map((s) => `${s.name}: ${s.current}`)
           .join(", ");
 
+        const hasValidLevel = Boolean(
+          foundResonator.level &&
+          foundResonator.level > 1 &&
+          foundResonator.level !== profile?.unionLevel
+        );
+        const levelProgression = hasValidLevel ? `Level ${foundResonator.level} · ` : "";
         accountTelemetryParts.push(
           `[account:resonator:${name.toLowerCase().replace(/[^a-z0-9]/g, "-")}] ${name} | IN-GAME SYNCED (OWNED) | status: verified
 ### Rover's Account Status: ${name} (OWNED)
 - Acquisition: ACQUIRED / OWNED
-- Progression: Level ${foundResonator.level} · Sequence S${foundResonator.sequence} · Status: ${foundResonator.buildStatus}${grade}${playerWeap}${echoCost}
+- Progression: ${levelProgression}Sequence S${foundResonator.sequence} · Status: ${foundResonator.buildStatus}${grade}${playerWeap}${echoCost}
 - Active Combat Stats: ${statsSummary || "Standard progression"}`
         );
-        sources.push(`Player Synced Data: ${name} (Lv. ${foundResonator.level})`);
+        sources.push(`Player Synced Data: ${name}${hasValidLevel ? ` (Lv. ${foundResonator.level})` : ""}`);
       } else {
         accountTelemetryParts.push(
           `[account:resonator:${entityName.toLowerCase().replace(/[^a-z0-9]/g, "-")}] ${entityName} | NOT OWNED | status: unacquired
@@ -149,7 +155,9 @@ export function retrieveKnowledgeContext(
         const role = cat?.roleTags?.length ? ` ${cat.roleTags.join("/")}` : "";
         const grade = r.grade ? ` [${r.grade}]` : "";
         const weap = r.kuroPlayerData?.weapon?.name ? ` (${r.kuroPlayerData.weapon.name})` : "";
-        return `${name} —${kit}${role} — Lv.${r.level} S${r.sequence}${grade}${weap}`;
+        const hasLvl = Boolean(r.level && r.level > 1 && r.level !== profile?.unionLevel);
+        const lvlStr = hasLvl ? `Lv.${r.level} ` : "";
+        return `${name} —${kit}${role} — ${lvlStr}S${r.sequence}${grade}${weap}`;
       })
       .join("\n");
 

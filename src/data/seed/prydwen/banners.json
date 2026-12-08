@@ -12,8 +12,9 @@
     "weaponType": "Pistols",
     "rarity": 5,
     "isDebut": true,
-    "image": "https://guide-res.aki-game.net/introduction/material/f1ef1026ebbfcfb125c8cfe4b63de8ad/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "image": "https://cdn.prydwen.gg/images/ww/bannners/1791345485326-8df5e29474c4c1e74df93aa3ef8ebf42.webp",
     "fallbackImage": "https://guide-res.aki-game.net/introduction/material/f1ef1026ebbfcfb125c8cfe4b63de8ad/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1791345485326-8df5e29474c4c1e74df93aa3ef8ebf42.webp",
     "signatureWeapon": {
       "name": "Lullaby",
       "type": "Pistols",
@@ -266,8 +267,9 @@
       "weaponType": "Sword",
       "rarity": 5,
       "isDebut": false,
-      "image": "https://guide-res.aki-game.net/introduction/material/55b3b96fcdfc9942bff4bf963ce2bf96/605b547fe33aa6a8ffd6db8c94e24ada.png",
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1793978549079-22101b72b5c3911729f37e8858c77ead.webp",
       "fallbackImage": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/605b547fe33aa6a8ffd6db8c94e24ada.png",
+      "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1793978549079-22101b72b5c3911729f37e8858c77ead.webp",
       "signatureWeapon": {
         "name": "Azure Oath",
         "type": "Sword",
@@ -284,8 +286,9 @@
         "element": "Glacio",
         "weaponType": "Rectifier",
         "rarity": 5,
-        "image": "https://guide-res.aki-game.net/introduction/material/a86ded28e834a8be7a7a8b74c2ce7bfa/6941a971665e80a206db56b0ad3c59b7.png",
+        "image": "https://cdn.prydwen.gg/images/ww/bannners/1793978048189-4a46a1621225c686afdc249223daec37.webp",
         "fallbackImage": "https://guide-res.aki-game.net/introduction/material/5776bc9b9fe180db76ecf76add47bf44/6941a971665e80a206db56b0ad3c59b7.png",
+        "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1793978048189-4a46a1621225c686afdc249223daec37.webp",
         "signatureWeapon": {
           "name": "Firstlight's Herald",
           "type": "Rectifier",
@@ -416,6 +419,7 @@
     "type": "character",
     "duration": "Patch 3.8 (Nov 12 – Dec 23, 2026)",
     "description": "The Starpath Reverb II Banner allows either Camellya, Roccia, Phoebe or Brant to be chosen as the rate-up, and you can swap your choice at any time. Runs for the entirety of Patch 3.8 alongside The Tideforge Reverb II.",
+    "bannerImage": "https://cdn.prydwen.gg/images/ww/generic/1793980705325-795d11faef4de206f3d69156d214599a.webp",
     "items": [
       {
         "characterId": "resonator:camellya",
@@ -462,6 +466,7 @@
     "type": "weapon",
     "duration": "Patch 3.8 (Nov 12 – Dec 23, 2026)",
     "description": "The Tideforge Reverb II Banner allows either Red Spring, Tragicomedy, Luminous Hymn or Unflickering Valor to be chosen as the rate-up, and you can swap your choice at any time. Runs for the entirety of Patch 3.8 alongside The Starpath Reverb II.",
+    "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1793981273459-d4b1ecabfc124354610e11f3dd84feaf.webp",
     "items": [
       {
         "weaponId": "weapon:red-spring",

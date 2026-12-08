@@ -157,6 +157,11 @@ function PhaseConveneSection({
 
   // Dynamic element styling from element theme lookup
   const elementTheme = ELEMENT_THEME[main.element] || ELEMENT_THEME.Spectro;
+  const bannerArtUrl =
+    main.bannerImage ||
+    (main.image && (main.image.includes("bannners") || main.image.includes("generic"))
+      ? main.image
+      : undefined);
   const badgeText = isEnded
     ? "CONVENE ENDED"
     : isUpcoming
@@ -223,45 +228,90 @@ function PhaseConveneSection({
         )}
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          {/* Character Art Preview */}
-          <div className="lg:col-span-4 flex justify-center">
-            <div
-              className={cn(
-                "relative aspect-[3/4] w-48 sm:w-56 rounded-[8px] overflow-hidden border-2 bg-[#0D1117] shadow-2xl",
-                isEnded ? "border-[#3A4959] opacity-80" : elementTheme.frame
-              )}
-            >
-              <AssetImage
-                catalogId={main.characterId}
-                kind="resonator"
-                slot="portrait"
-                itemName={main.name}
-                element={main.element}
-                fallbackUrl={main.fallbackImage}
-                className="h-full w-full object-cover"
-              />
+          {/* Hero Widescreen Banner (16:9) or Portrait Art Preview Fallback */}
+          {bannerArtUrl ? (
+            <div className="lg:col-span-7 flex flex-col justify-center">
               <div
                 className={cn(
-                  "absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase shadow-sm",
-                  badgeBg,
-                  isEnded ? "text-[#A1AFBC]" : "text-[#0D1117]"
+                  "relative aspect-[16/9] w-full rounded-[8px] overflow-hidden border-2 bg-[#0D1117] shadow-2xl group",
+                  isEnded ? "border-[#3A4959] opacity-80" : elementTheme.frame
                 )}
               >
-                {badgeText}
-              </div>
-              <div className="absolute bottom-0 inset-x-0 p-2.5 bg-gradient-to-t from-[#0D1117] via-[#0D1117]/80 to-transparent">
-                <span className="text-xs font-bold text-[#F0F3F6] block truncate">
-                  {main.signatureWeapon.name}
-                </span>
-                <span className={cn("text-[10px] font-mono", isEnded ? "text-[#8896A6]" : elementTheme.tag)}>
-                  Signature 5★ {main.signatureWeapon.type}
-                </span>
+                <img
+                  src={bannerArtUrl}
+                  alt={`${main.name} Banner`}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  loading="lazy"
+                />
+                <div
+                  className={cn(
+                    "absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-black font-mono uppercase shadow-lg tracking-wider",
+                    badgeBg,
+                    isEnded ? "text-[#A1AFBC]" : "text-[#0D1117]"
+                  )}
+                >
+                  {badgeText}
+                </div>
+                <div className="absolute bottom-0 inset-x-0 px-3.5 py-2 bg-gradient-to-t from-[#0D1117]/95 via-[#0D1117]/75 to-transparent flex items-center justify-between">
+                  <span className="text-xs font-bold text-[#F0F3F6] truncate drop-shadow-md">
+                    Signature: {main.signatureWeapon.name}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[10px] font-mono font-bold drop-shadow-md",
+                      isEnded ? "text-[#8896A6]" : elementTheme.tag
+                    )}
+                  >
+                    5★ {main.signatureWeapon.type}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="lg:col-span-4 flex justify-center">
+              <div
+                className={cn(
+                  "relative aspect-[3/4] w-48 sm:w-56 rounded-[8px] overflow-hidden border-2 bg-[#0D1117] shadow-2xl",
+                  isEnded ? "border-[#3A4959] opacity-80" : elementTheme.frame
+                )}
+              >
+                <AssetImage
+                  catalogId={main.characterId}
+                  kind="resonator"
+                  slot="portrait"
+                  itemName={main.name}
+                  element={main.element}
+                  fallbackUrl={main.fallbackImage}
+                  className="h-full w-full object-cover"
+                />
+                <div
+                  className={cn(
+                    "absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold font-mono uppercase shadow-sm",
+                    badgeBg,
+                    isEnded ? "text-[#A1AFBC]" : "text-[#0D1117]"
+                  )}
+                >
+                  {badgeText}
+                </div>
+                <div className="absolute bottom-0 inset-x-0 p-2.5 bg-gradient-to-t from-[#0D1117] via-[#0D1117]/80 to-transparent">
+                  <span className="text-xs font-bold text-[#F0F3F6] block truncate">
+                    {main.signatureWeapon.name}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[10px] font-mono",
+                      isEnded ? "text-[#8896A6]" : elementTheme.tag
+                    )}
+                  >
+                    Signature 5★ {main.signatureWeapon.type}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Banner Details & Live Timers */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className={cn(bannerArtUrl ? "lg:col-span-5" : "lg:col-span-8", "space-y-4")}>
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <span
@@ -732,7 +782,18 @@ export function BannersPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* STARPATH REVERB II */}
             {banners.starpathReverb && (
-              <Card className="border-[#D6B66D]/50 bg-gradient-to-b from-[#181D26] to-[#12161D] shadow-lg">
+              <Card className="border-[#D6B66D]/50 bg-gradient-to-b from-[#181D26] to-[#12161D] shadow-lg overflow-hidden">
+                {banners.starpathReverb.bannerImage && (
+                  <div className="relative aspect-[21/9] w-full overflow-hidden border-b border-[#2B3946]/50 bg-[#0D1117]">
+                    <img
+                      src={banners.starpathReverb.bannerImage}
+                      alt={banners.starpathReverb.name}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#181D26] via-transparent to-transparent opacity-75" />
+                  </div>
+                )}
                 <CardHeader className="border-b border-[#2B3946]/50 pb-3">
                   <div className="flex items-center justify-between gap-2">
                     <CardTitle className="text-sm font-bold flex items-center gap-2 text-[#F0F3F6]">
@@ -796,7 +857,18 @@ export function BannersPage() {
 
             {/* THE TIDEFORGE REVERB II */}
             {banners.tideforgeReverb && (
-              <Card className="border-[#54D6CF]/50 bg-gradient-to-b from-[#181D26] to-[#12161D] shadow-lg">
+              <Card className="border-[#54D6CF]/50 bg-gradient-to-b from-[#181D26] to-[#12161D] shadow-lg overflow-hidden">
+                {banners.tideforgeReverb.bannerImage && (
+                  <div className="relative aspect-[21/9] w-full overflow-hidden border-b border-[#2B3946]/50 bg-[#0D1117]">
+                    <img
+                      src={banners.tideforgeReverb.bannerImage}
+                      alt={banners.tideforgeReverb.name}
+                      className="h-full w-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#181D26] via-transparent to-transparent opacity-75" />
+                  </div>
+                )}
                 <CardHeader className="border-b border-[#2B3946]/50 pb-3">
                   <div className="flex items-center justify-between gap-2">
                     <CardTitle className="text-sm font-bold flex items-center gap-2 text-[#F0F3F6]">

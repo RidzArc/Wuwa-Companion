@@ -124,6 +124,26 @@ export const resonatorsRepo = {
     }
   },
 
+  /**
+   * Cleanses legacy synced resonators where player.level (account Union Level, e.g. 71)
+   * was mistakenly mapped to resonator.level during Kuro sync.
+   */
+  async reconcileLegacySyncedLevels(): Promise<void> {
+    const profile = await accountDb.profile.get("me");
+    if (!profile?.unionLevel) return;
+    const unionLvl = profile.unionLevel;
+    const records = await accountDb.resonators.toArray();
+    for (const r of records) {
+      if (r.level === unionLvl) {
+        await accountDb.resonators.update(r.id, {
+          level: 1,
+          ascension: 0,
+          updatedAt: Date.now(),
+        });
+      }
+    }
+  },
+
   async toggleFavorite(id: string): Promise<void> {
     const record = await accountDb.resonators.get(id);
     if (!record) return;

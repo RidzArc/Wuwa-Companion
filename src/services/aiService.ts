@@ -300,7 +300,8 @@ export const aiService = {
         const kit = cat ? `${cat.rarity}★ ${cat.element} ${cat.weaponType}` : "kit unknown";
         const grade = r.grade ? ` · Grade ${r.grade}` : "";
         const weap = r.kuroPlayerData?.weapon?.name ? ` · Weapon: ${r.kuroPlayerData.weapon.name}` : "";
-        return `- ${name} [${kit}] (Lv.${r.level} · S${r.sequence}${grade}${weap} · Status: ${r.buildStatus})`;
+        const levelDisplay = r.level && r.level > 1 && r.level !== profile?.unionLevel ? `Lv.${r.level} · ` : "";
+        return `- ${name} [${kit}] (${levelDisplay}S${r.sequence}${grade}${weap} · Status: ${r.buildStatus})`;
       })
       .join("\n");
 
@@ -312,6 +313,7 @@ Player UID: ${profile?.uid || "Not synced"}
 Union Level: ${profile?.unionLevel ?? "unknown"} · World Level: ${profile?.worldLevel ?? "unknown"}
 Acquired Resonators (${ownedResonators.length} Total). Format: Name [rarity element weapon-type] (progress):
 ${ownedSummary || "No Resonators synced yet."}
+*(Important Notice: Kuro Games' official sync API only tracks account Union Level, Resonator ownership, sequences, weapons, and proficiency grades. Individual Resonator character levels are NOT tracked by Kuro. Do NOT assume, invent, or guess individual character levels).*
 ================================================================================`;
 
     const ragContextSection = retrievedContext && retrievedContext.trim()
@@ -342,7 +344,8 @@ FACT RULES (never guess):
 - Facts about a Resonator, weapon, Echo or Sonata (element, weapon type, rarity, role, skills, stats, debut patch) may ONLY come from (a) the PLAYER ACCOUNT TELEMETRY roster below, which already lists each owned Resonator's rarity, element and weapon type, or (b) the GROUNDED KNOWLEDGE chunks below. Do NOT answer these from memory.
 - If a needed fact is in neither place, say plainly that you do not have it in your data yet and ask Rover to name the character so you can look it up. Never fill the gap with a plausible guess, and do not invent Sonata sets, stats, rotations or synergies.
 - Respect each chunk's fact_class and record_status: "official" = game data; "community_theorycraft" / draft = opinion, label it as such.
-- Rover's own roster, levels, sequences and weapons come ONLY from the telemetry below. Never claim a level, World Level or Union Level that is not listed there. If it says "unknown", do not assume a number.
+- Rover's own roster, sequences and weapons come ONLY from the telemetry below. Never claim a World Level or Union Level that is not listed there. If it says "unknown", do not assume a number.
+- NEVER invent or assume individual Resonator character levels (e.g. do NOT claim characters are Lv.71 or any arbitrary level). Kuro sync only tracks account Union Level, NOT individual Resonator levels. If a Resonator's specific level is not explicitly listed in the telemetry, describe their progression via Sequence, Grade, Weapon, and Build Status without inventing a level number.
 - If Rover asks about a Resonator they do not own, answer from the knowledge chunks, say they are not owned, and judge whether pulling them fits Rover's roster.
 - NEVER say you cannot see Rover's roster when it is listed below.
 
