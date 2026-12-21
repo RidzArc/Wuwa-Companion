@@ -16,14 +16,17 @@ import { cn } from "@/lib/cn";
 
 /* ------------------------------------------------------------------ data */
 
-const TIER_ORDER = ["T0", "T0.5", "T1", "T2"] as const;
+const TIER_ORDER = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"] as const;
 type TeamTier = (typeof TIER_ORDER)[number];
 
 const TIER_STYLES: Record<TeamTier, { label: string; note: string; color: string; filled: boolean }> = {
   T0: { label: "Apex compositions", note: "Define the meta", color: "#ddbf61", filled: true },
   "T0.5": { label: "Top competitive", note: "Exceptional performance", color: "#ddbf61", filled: false },
   T1: { label: "Strong compositions", note: "Reliable endgame teams", color: "#c1b9ae", filled: false },
-  T2: { label: "Situational", note: "Specialized value", color: "#777770", filled: false },
+  "T1.5": { label: "Solid choices", note: "High capability", color: "#c1b9ae", filled: false },
+  T2: { label: "Viable / Alternative", note: "Good performance", color: "#929290", filled: false },
+  T3: { label: "Niche / Legacy", note: "Requires heavy investment", color: "#777770", filled: false },
+  T4: { label: "Entry level", note: "Baseline options", color: "#555550", filled: false },
 };
 
 const ELEMENTS: ElementType[] = ["Glacio", "Fusion", "Electro", "Aero", "Spectro", "Havoc"];

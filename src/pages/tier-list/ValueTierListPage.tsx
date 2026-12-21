@@ -9,22 +9,47 @@ import { PageContainer } from "@/layout/PageContainer";
 import { ElementBadge } from "@/components/domain/ElementBadge";
 import { AssetImage } from "@/components/domain/AssetImage";
 import { prydwenService } from "@/services/prydwenService";
-import type { PrydwenValueTier, PrydwenValueTierItem } from "@/domain/prydwen";
+import type { PrydwenValueTier, PrydwenValueTierItem, PrydwenValueMode } from "@/domain/prydwen";
 import { accountDb } from "@/data/db/accountDb";
 import { cn } from "@/lib/cn";
 
 /* ------------------------------------------------------------------ data */
 
-const VALUE_TIERS: PrydwenValueTier[] = ["SS", "S", "A", "B"];
+const VALUE_TIERS: PrydwenValueTier[] = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
 
 const VALUE_TIER_STYLES: Record<PrydwenValueTier, { label: string; note: string; color: string; filled: boolean }> = {
+  T0: { label: "Account defining", note: "Must-pull, transformative", color: "#ddbf61", filled: true },
+  "T0.5": { label: "Extremely high value", note: "Top-tier account utility", color: "#ddbf61", filled: false },
+  T1: { label: "High priority", note: "Core meta value", color: "#c1b9ae", filled: false },
+  "T1.5": { label: "Solid value", note: "Strong and capable", color: "#c1b9ae", filled: false },
+  T2: { label: "Situational", note: "Specialized value", color: "#929290", filled: false },
+  T3: { label: "Niche value", note: "Specific team needs", color: "#777770", filled: false },
+  T4: { label: "Entry level", note: "Baseline options", color: "#555550", filled: false },
   SS: { label: "Account defining", note: "Must-pull, transformative", color: "#ddbf61", filled: true },
   S: { label: "High priority", note: "Core meta value", color: "#ddbf61", filled: false },
   A: { label: "Strong choice", note: "Specialized value", color: "#c1b9ae", filled: false },
   B: { label: "Situational", note: "Luxury or niche value", color: "#777770", filled: false },
 };
 
-const TIER_FILTERS: (PrydwenValueTier | "all")[] = ["all", "SS", "S", "A", "B"];
+const TIER_FILTERS: (PrydwenValueTier | "all")[] = ["all", "T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
+
+const VALUE_MODES: { id: PrydwenValueMode; label: string; bgImage?: string }[] = [
+  {
+    id: "overall",
+    label: "Overall (Value)",
+    bgImage: "https://cdn.prydwen.gg/images/ww/generic/1793980705325-795d11faef4de206f3d69156d214599a.webp",
+  },
+  {
+    id: "toa",
+    label: "Tower of Adversity (Value)",
+    bgImage: "https://cdn.prydwen.gg/images/wuthering-waves/teams/team_hiyuki.webp",
+  },
+  {
+    id: "whiwa",
+    label: "Whimpering Wastes (Value)",
+    bgImage: "https://cdn.prydwen.gg/images/ww/bannners/1793981273459-d4b1ecabfc124354610e11f3dd84feaf.webp",
+  },
+];
 
 const OWNERSHIP_FILTERS = [
   { id: "all", label: "All" },
@@ -33,6 +58,14 @@ const OWNERSHIP_FILTERS = [
 ] as const;
 
 type Ownership = (typeof OWNERSHIP_FILTERS)[number]["id"];
+
+function normalizeTier(tier: string): PrydwenValueTier {
+  if (tier === "SS") return "T0";
+  if (tier === "S") return "T0.5";
+  if (tier === "A") return "T1";
+  if (tier === "B") return "T2";
+  return (tier as PrydwenValueTier) || "T4";
+}
 
 function guidePath(characterId: string) {
   return `/resonators/${characterId.replace(/^resonator:/, "")}`;
@@ -131,6 +164,7 @@ function ValueCard({ item, owned }: { item: PrydwenValueTierItem; owned: boolean
 
 export function ValueTierListPage() {
   const [valueData] = useState(() => prydwenService.getValueTierList());
+  const [activeMode, setActiveMode] = useState<PrydwenValueMode>("overall");
   const [selectedTier, setSelectedTier] = useState<PrydwenValueTier | "all">("all");
   const [ownership, setOwnership] = useState<Ownership>("all");
   const [f2pOnly, setF2pOnly] = useState(false);
@@ -141,27 +175,51 @@ export function ValueTierListPage() {
     [ownedResonators]
   );
 
+  // Active items based on selected mode (Overall, ToA, or WhiWa)
+  const currentItems = useMemo(() => {
+    if (valueData.modes && valueData.modes[activeMode]) {
+      return valueData.modes[activeMode].items;
+    }
+    return valueData.items || [];
+  }, [valueData, activeMode]);
+
   const filteredItems = useMemo(
     () =>
-      valueData.items.filter((item) => {
-        if (selectedTier !== "all" && item.tier !== selectedTier) return false;
+      currentItems.filter((item) => {
+        const itemTier = normalizeTier(item.tier);
+        if (selectedTier !== "all" && itemTier !== selectedTier) return false;
         if (f2pOnly && !item.f2pFriendly) return false;
         const owned = ownedIdSet.has(item.characterId);
         if (ownership === "missing" && owned) return false;
         if (ownership === "owned" && !owned) return false;
         return true;
       }),
-    [valueData.items, selectedTier, ownership, f2pOnly, ownedIdSet]
+    [currentItems, selectedTier, ownership, f2pOnly, ownedIdSet]
   );
 
   const itemsByTier = useMemo(() => {
-    const groups: Record<PrydwenValueTier, PrydwenValueTierItem[]> = { SS: [], S: [], A: [], B: [] };
-    for (const item of filteredItems) groups[item.tier].push(item);
+    const groups: Record<PrydwenValueTier, PrydwenValueTierItem[]> = {
+      T0: [],
+      "T0.5": [],
+      T1: [],
+      "T1.5": [],
+      T2: [],
+      T3: [],
+      T4: [],
+      SS: [],
+      S: [],
+      A: [],
+      B: [],
+    };
+    for (const item of filteredItems) {
+      const norm = normalizeTier(item.tier);
+      if (groups[norm]) groups[norm].push(item);
+    }
     return groups;
   }, [filteredItems]);
 
-  const ownedCount = valueData.items.filter((i) => ownedIdSet.has(i.characterId)).length;
-  const missingCount = valueData.items.length - ownedCount;
+  const ownedCount = currentItems.filter((i) => ownedIdSet.has(i.characterId)).length;
+  const missingCount = currentItems.length - ownedCount;
   const filtersActive = selectedTier !== "all" || ownership !== "all" || f2pOnly;
 
   function clearFilters() {
@@ -188,13 +246,13 @@ export function ValueTierListPage() {
             </span>
           </div>
           <p className="mt-3 max-w-[56ch] text-[13px] leading-relaxed text-[#929290]">
-            Which Resonators are worth your Astrite, by Prydwen. Use it to decide what to pull next.
+            Which Resonators are worth your Astrite, by Prydwen. Compare overall account pull value, Tower of Adversity, or Whimpering Wastes priority.
           </p>
         </div>
 
         <dl className="flex gap-8 border-l border-[#383832] pl-8">
           {[
-            { k: "Ranked", v: valueData.items.length, tone: "text-[#fceee3]" },
+            { k: "Ranked", v: currentItems.length, tone: "text-[#fceee3]" },
             { k: "You own", v: ownedCount, tone: "text-[#70c99b]" },
             { k: "Missing", v: missingCount, tone: "text-[#ddbf61]" },
           ].map((s) => (
@@ -207,6 +265,66 @@ export function ValueTierListPage() {
           ))}
         </dl>
       </header>
+
+      {/* 3-WAY SUB-SECTION BANNER SWITCHER (Matching Prydwen UI) */}
+      <section aria-label="Value category modes" className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {VALUE_MODES.map((mode) => {
+            const isSelected = activeMode === mode.id;
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => setActiveMode(mode.id)}
+                className={cn(
+                  "relative h-20 sm:h-24 rounded-[6px] border overflow-hidden p-4 flex items-center justify-center text-center cursor-pointer transition-all duration-300 group select-none",
+                  isSelected
+                    ? "border-[#ff6a00] ring-2 ring-[#ff6a00]/40 shadow-[0_0_20px_rgba(255,106,0,0.25)]"
+                    : "border-[#383832] opacity-65 hover:opacity-100 hover:border-[#ddbf61]/60"
+                )}
+              >
+                {/* Background Image Texture */}
+                {mode.bgImage && (
+                  <img
+                    src={mode.bgImage}
+                    alt={mode.label}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                )}
+                {/* Vignette Overlay */}
+                <div
+                  className={cn(
+                    "absolute inset-0 transition-colors",
+                    isSelected
+                      ? "bg-gradient-to-t from-black/90 via-black/60 to-black/70"
+                      : "bg-black/75 group-hover:bg-black/60"
+                  )}
+                />
+                {/* Title */}
+                <div className="relative z-10">
+                  <h3
+                    className={cn(
+                      "font-extrabold text-sm sm:text-base tracking-wide transition-colors drop-shadow-md",
+                      isSelected ? "text-white scale-105" : "text-[#d0d0d0] group-hover:text-white"
+                    )}
+                  >
+                    {mode.label}
+                  </h3>
+                  <span
+                    className={cn(
+                      "text-[10px] font-mono tracking-wider block mt-0.5",
+                      isSelected ? "text-[#ff9800] font-bold" : "text-[#888880]"
+                    )}
+                  >
+                    {isSelected ? "Active View" : "Click to view"}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Filters */}
       <section aria-label="Value tier filters" className="space-y-3 border-y border-[#383832] py-5">
@@ -256,20 +374,12 @@ export function ValueTierListPage() {
             onClick={() => setF2pOnly((v) => !v)}
             aria-pressed={f2pOnly}
             className={cn(
-              "ml-2 flex cursor-pointer items-center gap-2 border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ddbf61]",
+              "cursor-pointer border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ddbf61]",
               f2pOnly
-                ? "border-[#70c99b]/60 bg-[#70c99b]/10 font-semibold text-[#70c99b]"
-                : "border-[#383832] text-[#929290] hover:border-[#929290]/60 hover:text-[#fceee3]"
+                ? "border-[#70c99b]/60 bg-[#70c99b]/12 font-semibold text-[#70c99b]"
+                : "border-[#383832] bg-[#1b1b19] text-[#929290] hover:border-[#929290]/60 hover:text-[#fceee3]"
             )}
           >
-            <span
-              className={cn(
-                "flex h-3.5 w-3.5 items-center justify-center border",
-                f2pOnly ? "border-[#70c99b] bg-[#70c99b] text-[#0f0f0e]" : "border-[#4f5551]"
-              )}
-            >
-              {f2pOnly && <Check className="h-2.5 w-2.5" strokeWidth={3.5} />}
-            </span>
             F2P friendly only
           </button>
 
@@ -277,19 +387,19 @@ export function ValueTierListPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="ml-1 flex cursor-pointer items-center gap-1 px-2 py-1.5 font-mono text-[11px] text-[#929290] transition-colors hover:text-[#ddbf61]"
+              className="inline-flex cursor-pointer items-center gap-1 border border-transparent px-2 py-1.5 font-mono text-[11px] text-[#929290] transition-colors hover:text-[#fceee3] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ddbf61]"
             >
-              <X className="h-3 w-3" /> Clear filters
+              <X className="h-3 w-3" /> Reset
             </button>
           )}
         </div>
       </section>
 
-      {/* Tiers */}
+      {/* Tier Sections */}
       <div className="space-y-6">
         {VALUE_TIERS.map((tier) => {
           const items = itemsByTier[tier];
-          if (items.length === 0) return null;
+          if (!items || items.length === 0) return null;
           const style = VALUE_TIER_STYLES[tier];
 
           return (
@@ -328,7 +438,11 @@ export function ValueTierListPage() {
 
               <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                 {items.map((item) => (
-                  <ValueCard key={item.characterId} item={item} owned={ownedIdSet.has(item.characterId)} />
+                  <ValueCard
+                    key={item.characterId}
+                    item={item}
+                    owned={ownedIdSet.has(item.characterId)}
+                  />
                 ))}
               </div>
             </m.section>

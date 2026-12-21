@@ -18,12 +18,28 @@ import type {
 } from "@/domain/prydwen";
 
 const STORAGE_KEYS = {
-  BANNERS: "wuwa_prydwen_banners_v38_p4",
-  TIER_LIST: "wuwa_prydwen_tier_list_v38",
-  TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v38",
-  VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v38",
+  BANNERS: "wuwa_prydwen_banners_v38_p5",
+  TIER_LIST: "wuwa_prydwen_tier_list_v38_p3",
+  TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v38_p3",
+  VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v38_p3",
   LAST_CHECK: "wuwa_prydwen_last_check_ts",
 };
+
+// Clean up any stale legacy cache keys from previous sessions
+if (typeof window !== "undefined") {
+  try {
+    for (const k of [
+      "wuwa_prydwen_value_tier_list_v38",
+      "wuwa_prydwen_value_tier_list_v38_p2",
+      "wuwa_prydwen_tier_list_v38",
+      "wuwa_prydwen_team_tier_list_v38",
+    ]) {
+      localStorage.removeItem(k);
+    }
+  } catch {
+    // ignore
+  }
+}
 
 export interface CountdownResult {
   days: number;
@@ -193,7 +209,10 @@ export const prydwenService = {
     try {
       const cached = localStorage.getItem(STORAGE_KEYS.TIER_LIST);
       if (cached) {
-        return JSON.parse(cached);
+        const parsed = JSON.parse(cached);
+        if (parsed?.modes?.toa?.characters?.length && parsed?.modes?.whiwa?.characters?.length) {
+          return parsed;
+        }
       }
     } catch {
       // Fallback
@@ -208,7 +227,10 @@ export const prydwenService = {
     try {
       const cached = localStorage.getItem(STORAGE_KEYS.TEAM_TIER_LIST);
       if (cached) {
-        return JSON.parse(cached);
+        const parsed = JSON.parse(cached);
+        if (parsed?.teams?.length && parsed.teams.length > 10) {
+          return parsed;
+        }
       }
     } catch {
       // Fallback
@@ -223,7 +245,10 @@ export const prydwenService = {
     try {
       const cached = localStorage.getItem(STORAGE_KEYS.VALUE_TIER_LIST);
       if (cached) {
-        return JSON.parse(cached);
+        const parsed = JSON.parse(cached);
+        if (parsed?.modes?.overall?.items?.length) {
+          return parsed;
+        }
       }
     } catch {
       // Fallback

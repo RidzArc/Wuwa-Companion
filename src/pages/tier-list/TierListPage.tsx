@@ -18,7 +18,7 @@ import { cn } from "@/lib/cn";
 
 /* ------------------------------------------------------------------ data */
 
-const TIERS: PrydwenTier[] = ["T0", "T0.5", "T1", "T1.5", "T2", "T3"];
+const TIERS: PrydwenTier[] = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
 
 /** Marker look per tier. The hotter the tier, the more gold; lower tiers fade to grey. */
 const TIER_STYLES: Record<PrydwenTier, { label: string; color: string; filled: boolean }> = {
@@ -28,6 +28,7 @@ const TIER_STYLES: Record<PrydwenTier, { label: string; color: string; filled: b
   "T1.5": { label: "Solid, viable", color: "#929290", filled: false },
   T2: { label: "Niche or budget", color: "#777770", filled: false },
   T3: { label: "Situational", color: "#4f5551", filled: false },
+  T4: { label: "Entry / Baseline", color: "#383832", filled: false },
 };
 
 const ELEMENTS: ElementType[] = ["Glacio", "Fusion", "Electro", "Aero", "Spectro", "Havoc"];
@@ -193,7 +194,7 @@ export function TierListPage() {
 
   const charactersByTier = useMemo(() => {
     const groups: Record<PrydwenTier, PrydwenTierCharacter[]> = {
-      T0: [], "T0.5": [], T1: [], "T1.5": [], T2: [], T3: [],
+      T0: [], "T0.5": [], T1: [], "T1.5": [], T2: [], T3: [], T4: [],
     };
     for (const c of filteredCharacters) if (groups[c.tier]) groups[c.tier].push(c);
     return groups;

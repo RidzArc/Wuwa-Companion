@@ -1,7 +1,7 @@
 import type { ElementType, WeaponType, Rarity } from "./types";
 
-export type PrydwenTier = "T0" | "T0.5" | "T1" | "T1.5" | "T2" | "T3";
-export type PrydwenValueTier = "SS" | "S" | "A" | "B";
+export type PrydwenTier = "T0" | "T0.5" | "T1" | "T1.5" | "T2" | "T3" | "T4";
+export type PrydwenValueTier = "T0" | "T0.5" | "T1" | "T1.5" | "T2" | "T3" | "T4" | "SS" | "S" | "A" | "B";
 export type PrydwenGameMode = "toa" | "whiwa"; // Tower of Adversity, Whimpering Wastes
 export type PrydwenRole = "main_dps" | "sub_dps" | "support" | "hybrid";
 export type RegionKey = "asia" | "america" | "europe";
@@ -229,7 +229,7 @@ export interface PrydwenTeamSlot {
 export interface PrydwenTeamComposition {
   id: string;
   name: string;
-  tier: "T0" | "T0.5" | "T1" | "T2";
+  tier: "T0" | "T0.5" | "T1" | "T1.5" | "T2" | "T3" | "T4";
   elementFocus: ElementType;
   slots: [PrydwenTeamSlot, PrydwenTeamSlot, PrydwenTeamSlot];
   synergyScore: number;
@@ -253,14 +253,30 @@ export interface PrydwenValueTierItem {
   tier: PrydwenValueTier;
   investmentTier: "Low" | "Medium" | "High";
   f2pFriendly: boolean;
-  pullPriority: "Must Pull" | "High Priority" | "Niche / Luxury" | "Situational";
+  pullPriority: string;
   roleVersatility: string;
   futureProofing: string;
   pullVerdict: string;
 }
 
+export type PrydwenValueMode = "overall" | "toa" | "whiwa";
+
 export interface PrydwenValueTierListData {
   version: string;
   lastUpdated: string;
-  items: PrydwenValueTierItem[];
+  items?: PrydwenValueTierItem[];
+  modes?: {
+    overall: {
+      name: string;
+      items: PrydwenValueTierItem[];
+    };
+    toa: {
+      name: string;
+      items: PrydwenValueTierItem[];
+    };
+    whiwa: {
+      name: string;
+      items: PrydwenValueTierItem[];
+    };
+  };
 }
