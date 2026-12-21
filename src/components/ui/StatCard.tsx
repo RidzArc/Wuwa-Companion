@@ -28,26 +28,26 @@ export function StatCard({
     <Card
       onClick={onClick}
       className={cn(
-        "relative overflow-hidden p-4 transition-all duration-200 border-[#2B3946] bg-[#151C25] hover:bg-[#1C2632] hover:border-[#54D6CF]/40",
+        "relative overflow-hidden p-4 transition-all duration-200 border-[#383832] bg-[#1B1B19] hover:bg-[#242421] hover:border-[#DDBF61]/40",
         onClick && "cursor-pointer active:translate-y-[1px]",
         className
       )}
     >
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wider text-[#A1AFBC]">
+        <span className="text-xs font-medium uppercase tracking-wider text-[#C1B9AE]">
           {label}
         </span>
-        <div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#1C2632] text-[#54D6CF] border border-[#2B3946]">
+        <div className="flex h-8 w-8 items-center justify-center bg-[#242421] text-[#DDBF61] border border-[#383832]">
           {icon}
         </div>
       </div>
 
       <div className="mt-3 flex items-baseline gap-2">
-        <span className="text-2xl font-bold tracking-tight text-[#F0F3F6]">
+        <span className="text-2xl font-bold tracking-tight text-[#FCEEE3]">
           {value}
         </span>
         {subValue && (
-          <span className="text-xs text-[#687887] font-medium">{subValue}</span>
+          <span className="text-xs text-[#929290] font-medium">{subValue}</span>
         )}
       </div>
 
@@ -56,7 +56,7 @@ export function StatCard({
           <span
             className={cn(
               "font-medium",
-              trend.positive ? "text-[#70C99B]" : "text-[#A1AFBC]"
+              trend.positive ? "text-[#70C99B]" : "text-[#C1B9AE]"
             )}
           >
             {trend.text}

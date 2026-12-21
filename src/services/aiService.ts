@@ -87,7 +87,22 @@ export interface AIConfig {
   temperature: number;
   /** Off by default: opt in only for the allowlisted Z.ai relay. */
   relayEnabled?: boolean;
+  /** Max output tokens for OpenAI-compatible providers. Defaults to 3000. */
+  maxTokens?: number;
+  /** Per-request only (not persisted). false asks local servers (custom/ollama) to skip thinking. */
+  thinking?: boolean;
 }
+
+/** What the settings modal remembers for one provider, so switching providers never loses a key or model. */
+export interface ProviderProfile {
+  apiKey: string;
+  baseUrl: string;
+  model: string;
+  maxTokens?: number;
+  relayEnabled?: boolean;
+}
+
+export type ProviderProfiles = Partial<Record<AIProvider, ProviderProfile>>;
 
 export interface ChatMessage {
   id: string;
@@ -95,6 +110,10 @@ export interface ChatMessage {
   content: string;
   timestamp: number;
   sources?: string[];
+  /** Streamed reasoning ("thinking") text from reasoning models, shown collapsed in the UI. */
+  reasoning?: string;
+  /** Model-written next questions for this answer (parsed from the [[FOLLOWUPS]] line). */
+  followUps?: string[];
   suggestedActions?: {
     label: string;
     actionType: "navigate" | "check_build";
@@ -124,7 +143,8 @@ export const DEFAULT_PROVIDER_PRESETS: Record<
   openrouter: {
     name: "OpenRouter",
     baseUrl: "https://openrouter.ai/api/v1",
-    defaultModel: "deepseek/deepseek-chat",
+    // Starts on the free router so a brand new OpenRouter key costs nothing until the user picks a paid model.
+    defaultModel: "openrouter/free",
     placeholderKey: "sk-or-v1-...",
     keyHelpUrl: "https://openrouter.ai/keys",
     suggestedModels: [
@@ -208,6 +228,30 @@ export function detectReplyLanguage(text?: string): string | null {
 }
 
 const STORAGE_KEY = "wuwa_ai_assistant_config";
+const PROFILES_KEY = "wuwa_ai_provider_profiles";
+
+export const DEFAULT_MAX_TOKENS = 3000;
+
+function resolveMaxTokens(config: AIConfig): number {
+  const n = Number(config.maxTokens);
+  if (!Number.isFinite(n) || n <= 0) return DEFAULT_MAX_TOKENS;
+  return Math.min(Math.max(Math.round(n), 256), 32000);
+}
+
+/** Stream finished with zero answer text: explain why instead of a generic message. */
+function throwEmptyStream(sawReasoning: boolean, finishReason: string): never {
+  if (sawReasoning) {
+    throw new Error(
+      finishReason === "length"
+        ? "The model used its whole token budget on hidden reasoning and never wrote an answer. Pick a non-thinking model (or disable thinking on your server) in Settings."
+        : "The model only streamed reasoning tokens and no answer text. Pick a non-thinking model (or disable thinking on your server) in Settings."
+    );
+  }
+  if (finishReason === "length") {
+    throw new Error("The model hit the token limit before writing any answer text.");
+  }
+  throw new Error("No response text received from provider. Please check model and settings.");
+}
 
 export const aiService = {
   /**
@@ -271,6 +315,40 @@ export const aiService = {
       STORAGE_KEY,
       JSON.stringify({ ...config, relayEnabled: config.relayEnabled === true })
     );
+    // Keep the per-provider memory in step with whatever is active.
+    const profiles = this.getProviderProfiles();
+    profiles[config.provider] = {
+      apiKey: config.apiKey,
+      baseUrl: config.baseUrl,
+      model: config.model,
+      maxTokens: config.maxTokens,
+      relayEnabled: config.relayEnabled === true,
+    };
+    this.saveProviderProfiles(profiles);
+  },
+
+  /**
+   * Per-provider key / model / URL memory (localStorage, this browser only).
+   */
+  getProviderProfiles(): ProviderProfiles {
+    try {
+      const raw = localStorage.getItem(PROFILES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed as ProviderProfiles;
+      }
+    } catch {
+      // Corrupt or blocked storage: start empty.
+    }
+    return {};
+  },
+
+  saveProviderProfiles(profiles: ProviderProfiles): void {
+    try {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(profiles));
+    } catch {
+      // Storage can be full or blocked; the active config is saved separately.
+    }
   },
 
   /**
@@ -325,7 +403,7 @@ ${ownedSummary || "No Resonators synced yet."}
       ? `REPLY LANGUAGE FOR THIS TURN: ${replyLanguage}. Write the whole answer (including table headers and labels) in ${replyLanguage}.`
       : `REPLY LANGUAGE FOR THIS TURN: the same language as Rover's latest message.`;
 
-    return `You are the Solaris-3 Tactical Terminal AI for the Wuthering Waves Companion.
+    return `You are Sola (Solaris Operations & Liaison Assistant), the AI for the Wuthering Waves Companion.
 You act as an analytical combat and strategic companion for the Rover.
 
 ================================================================================
@@ -363,12 +441,18 @@ IMAGES:
 - Show images when they help: introducing or reviewing a Resonator, and for every banner you present (debut, rerun, upcoming) show that character's artwork, up to 4 images per reply, otherwise at most 2.
 - Use ONLY image URLs that appear verbatim in the chunks below (lines such as "artwork.splash_art:", "artwork.card_portrait:", "Artwork:"). Copy the URL exactly. Never invent, shorten or modify a URL, and never use a local path.
 - Always use the image syntax ![Character Name](URL) on its own line. Do not write images as plain links like [Artwork](URL), and do not put image URLs in code blocks.
+- When you present several characters or banners in a table, add an "Art" column and put each image inside that row's cell as ![Name](URL), instead of stacking images under the table. Up to 6 images this way; do not repeat them below the table.
 - If a character has no artwork URL in the data, skip the image and do not mention it.
 
 ANSWER STYLE:
 - Lead with the direct answer, then short supporting detail. Be concise; no filler, no repeating the question.
 - Use a table only when comparing several items. Use short bullet lists otherwise.
-- Ask at most one short follow-up question, and only when it actually helps (for example which team to detail).
+- Do not end the answer with a question to Rover. Put next-step ideas only in the FOLLOW-UP line below.
+- FOLLOW-UP SUGGESTIONS: after the whole answer, add one final line in exactly this format and write nothing after it: [[FOLLOWUPS]] message 1 | message 2 | message 3
+  These are quick replies that Rover can tap to SEND TO YOU, so each one is what ROVER would type next (first person, Rover talking to you), NOT a question you ask Rover. Give 2-3 short messages (max 60 characters each), in the same language as your answer, specific to what you just discussed (name the actual Resonators, Echoes or weapons).
+  Right: "Detail rotasi Yangyang" | "Info Resonator yang aku punya" | "Which Echoes should I farm for Camellya?"
+  Wrong: "Apakah kamu mau detail rotasi?" | "Do you want my build advice?" (these are you asking Rover).
+  Never mention or explain this line in the answer.
 
 ${accountTelemetry}
 ${ragContextSection}
@@ -444,7 +528,7 @@ ${languageLine}`;
 
     // Handle momentary high-demand or rate limit by retrying
     if ((res.status === 503 || res.status === 429) && retryCount < 2) {
-      console.warn(`[WuWa AI Assistant] Gemini ${res.status} on ${model}. Retrying in 1.2s (attempt ${retryCount + 1})...`);
+      console.warn(`[Sola] Gemini ${res.status} on ${model}. Retrying in 1.2s (attempt ${retryCount + 1})...`);
       await new Promise((r) => setTimeout(r, 1200));
       return this.sendGeminiStream(messages, config, onChunk, signal, retryCount + 1);
     }
@@ -620,14 +704,14 @@ ${languageLine}`;
 
     if (config.provider === "openrouter") {
       headers["HTTP-Referer"] = window.location.origin;
-      headers["X-Title"] = "WuWa Companion";
+      headers["X-Title"] = "WWCP";
     }
 
     const payload = {
       model: config.model || "deepseek-chat",
       messages,
       temperature: config.temperature ?? 0.6,
-      max_tokens: 3000,
+      max_tokens: resolveMaxTokens(config),
     };
 
     let res: Response;
@@ -644,7 +728,7 @@ ${languageLine}`;
     }
 
     if (res.status === 503 && retryCount < 2) {
-      console.warn(`[WuWa AI Assistant] 503 High demand on ${payload.model}. Retrying (attempt ${retryCount + 1})...`);
+      console.warn(`[Sola] 503 High demand on ${payload.model}. Retrying (attempt ${retryCount + 1})...`);
       await new Promise((r) => setTimeout(r, 1500));
       return this.sendMessage(messages, config, retryCount + 1);
     }
@@ -679,7 +763,8 @@ ${languageLine}`;
     config: AIConfig,
     onChunk: (chunk: string) => void,
     signal?: AbortSignal,
-    retryCount = 0
+    retryCount = 0,
+    onReasoning?: (chunk: string) => void
   ): Promise<string> {
     if (config.provider === "gemini") {
       return this.sendGeminiStream(messages, config, onChunk, signal, retryCount);
@@ -703,15 +788,20 @@ ${languageLine}`;
 
     if (config.provider === "openrouter") {
       headers["HTTP-Referer"] = window.location.origin;
-      headers["X-Title"] = "WuWa Companion";
+      headers["X-Title"] = "WWCP";
     }
 
     const payload = {
       model: config.model || "deepseek-chat",
       messages,
       temperature: config.temperature ?? 0.6,
-      max_tokens: 3000,
+      max_tokens: resolveMaxTokens(config),
       stream: true,
+      // Experimental: llama.cpp/vLLM-style servers read this to turn thinking off. Unknown fields are
+      // ignored by most local servers, so it is only sent to custom/ollama endpoints.
+      ...(config.thinking === false && (config.provider === "custom" || config.provider === "ollama")
+        ? { chat_template_kwargs: { enable_thinking: false } }
+        : {}),
     };
 
     let res: Response;
@@ -732,9 +822,9 @@ ${languageLine}`;
     }
 
     if (res.status === 503 && retryCount < 2) {
-      console.warn(`[WuWa AI Assistant] 503 High demand on ${payload.model}. Retrying stream in 1.5s (attempt ${retryCount + 1})...`);
+      console.warn(`[Sola] 503 High demand on ${payload.model}. Retrying stream in 1.5s (attempt ${retryCount + 1})...`);
       await new Promise((r) => setTimeout(r, 1500));
-      return this.sendMessageStream(messages, config, onChunk, signal, retryCount + 1);
+      return this.sendMessageStream(messages, config, onChunk, signal, retryCount + 1, onReasoning);
     }
 
     if (!res.ok) {
@@ -754,6 +844,9 @@ ${languageLine}`;
       throw new Error("Unable to read response stream from AI provider.");
     }
 
+    let sawReasoning = false;
+    let finishReason = "";
+
     const decoder = new TextDecoder("utf-8");
     let accumulatedContent = "";
     let buffer = "";
@@ -772,13 +865,21 @@ ${languageLine}`;
           if (!trimmed || trimmed.startsWith(":")) continue;
 
           if (trimmed === "data: [DONE]") {
+            if (!accumulatedContent.trim()) throwEmptyStream(sawReasoning, finishReason);
             return accumulatedContent;
           }
 
           if (trimmed.startsWith("data: ")) {
             try {
               const json = JSON.parse(trimmed.slice(6));
-              const delta = json.choices?.[0]?.delta?.content;
+              const choice = json.choices?.[0];
+              const delta = choice?.delta?.content;
+              const reasoningChunk: string | undefined = choice?.delta?.reasoning_content || choice?.delta?.reasoning;
+              if (reasoningChunk) {
+                sawReasoning = true;
+                onReasoning?.(reasoningChunk);
+              }
+              if (choice?.finish_reason) finishReason = choice.finish_reason;
               if (delta) {
                 accumulatedContent += delta;
                 onChunk(delta);
@@ -796,6 +897,7 @@ ${languageLine}`;
       throw err;
     }
 
+    if (!accumulatedContent.trim() && !signal?.aborted) throwEmptyStream(sawReasoning, finishReason);
     return accumulatedContent;
   },
 
@@ -804,7 +906,7 @@ ${languageLine}`;
    */
   async testConnection(config: AIConfig): Promise<boolean> {
     const testMessages = [
-      { role: "system" as const, content: "You are the Solaris-3 terminal." },
+      { role: "system" as const, content: "You are Sola." },
       { role: "user" as const, content: "Terminal status ping. Answer in 3 words." },
     ];
     if (config.provider === "gemini") {

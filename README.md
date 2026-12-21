@@ -1,15 +1,15 @@
-# WuWa Companion
+# WWCP (Wuthering Waves Companion)
 
 A fan-made, local-first Wuthering Waves companion web app for tracking your roster, browsing catalog data, and getting AI-assisted guidance grounded in your account context.
 
-> **Unofficial fan project.** WuWa Companion is not affiliated with, endorsed by, sponsored by, or approved by Kuro Games. *Wuthering Waves* and related names/assets belong to their respective owners.
+> **Unofficial fan project.** WWCP is not affiliated with, endorsed by, sponsored by, or approved by Kuro Games. *Wuthering Waves* and related names/assets belong to their respective owners.
 
 ## Features
 
 - **Local-first account data**: roster/account state stored in the browser (IndexedDB/Dexie).
 - **Kuro sync**: import your account roster via Kuro login flow (no demo account flow).
 - **Data-driven catalogs**: resonators, echoes, weapons, builds, and game data loaded from bundled/static data.
-- **AI Assistant**: Wuthering Waves-focused assistant with configurable providers (Gemini, OpenRouter, DeepSeek, Groq, OpenAI, Ollama, Z.ai/custom OpenAI-compatible). AI provider keys are stored locally in browser `localStorage` by the app configuration.
+- **Sola, the AI assistant**: Wuthering Waves-focused assistant with configurable providers (Gemini, OpenRouter, DeepSeek, Groq, OpenAI, Ollama, Z.ai/custom OpenAI-compatible). AI provider keys are stored locally in browser `localStorage` by the app configuration.
 - **RAG knowledge**: uses a bundled generated KB (`src/data/seed/kb-chunks.generated.json`) for retrieval; no runtime catalog fetch required.
 - **Remote assets**: Encore.moe-based remote asset/detail fetching with fallbacks.
 

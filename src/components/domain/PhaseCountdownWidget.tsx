@@ -127,29 +127,29 @@ export function PhaseCountdownWidget({
   return (
     <div
       className={cn(
-        "relative rounded-[10px] border border-[#2B3946] bg-[#0E131A] p-2.5 sm:p-3 shadow-lg flex items-center gap-3 transition-all select-none",
+        "relative border border-[#383832] bg-[#0f0f0e] p-2.5 sm:p-3 shadow-lg flex items-center gap-3 transition-all select-none",
         className
       )}
     >
       {/* Glow dot indicator */}
       <span className="relative flex h-2.5 w-2.5 shrink-0 ml-0.5">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#54D6CF] opacity-75" />
-        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#54D6CF]" />
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#DDBF61] opacity-75" />
+        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#DDBF61]" />
       </span>
 
       {/* Main Countdown & Info */}
       <div className="flex flex-col min-w-0">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[#D6B66D] font-mono leading-none">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#DDBF61] font-mono leading-none">
           {effectivePhaseTitle}
         </span>
 
         <div className="flex items-baseline gap-1.5 my-0.5">
-          <span className="text-sm sm:text-base font-extrabold text-[#F0F3F6] font-mono tracking-tight whitespace-nowrap">
+          <span className="text-sm sm:text-base font-extrabold text-[#FCEEE3] font-mono tracking-tight whitespace-nowrap">
             {effectiveVersionPhase} · {timeLeft.hours}:{timeLeft.minutes}:{timeLeft.seconds}
           </span>
         </div>
 
-        <span className="text-[10px] text-[#8C9BA8] font-mono truncate">
+        <span className="text-[10px] text-[#929290] font-mono truncate">
           Ends {formattedEndDate}
         </span>
       </div>
@@ -161,12 +161,12 @@ export function PhaseCountdownWidget({
           <button
             type="button"
             onClick={() => setTzMenuOpen(!tzMenuOpen)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-[6px] border border-[#D6B66D]/80 bg-[#151C25] hover:bg-[#1C2632] text-[#F0F3F6] text-[11px] font-semibold transition-colors cursor-pointer shadow-sm"
+            className="flex items-center gap-1 px-2.5 py-1.5 border border-[#DDBF61]/80 bg-[#1B1B19] hover:bg-[#242421] text-[#FCEEE3] text-[11px] font-semibold transition-colors cursor-pointer shadow-sm"
           >
             <span className="truncate max-w-[90px] sm:max-w-[110px]">
               {activeTzOption.shortLabel}
             </span>
-            <ChevronDown className="h-3 w-3 text-[#D6B66D] shrink-0" />
+            <ChevronDown className="h-3 w-3 text-[#DDBF61] shrink-0" />
           </button>
 
           {/* Timezone Dropdown Menu */}
@@ -176,7 +176,7 @@ export function PhaseCountdownWidget({
                 className="fixed inset-0 z-40"
                 onClick={() => setTzMenuOpen(false)}
               />
-              <div className="absolute right-0 top-full mt-1.5 z-50 min-w-[170px] rounded-[6px] border border-[#2B3946] bg-[#0D1117] shadow-2xl py-1">
+              <div className="absolute right-0 top-full mt-1.5 z-50 min-w-[170px] border border-[#383832] bg-[#0f0f0e] shadow-2xl py-1">
                 {TIMEZONE_OPTIONS.map((opt) => (
                   <button
                     key={opt.id}
@@ -188,13 +188,13 @@ export function PhaseCountdownWidget({
                     className={cn(
                       "w-full text-left px-3 py-1.5 text-xs cursor-pointer transition-colors flex items-center justify-between",
                       selectedTz === opt.id
-                        ? "bg-[#1C2632] text-[#54D6CF] font-bold"
-                        : "text-[#A1AFBC] hover:bg-[#151C25] hover:text-[#F0F3F6]"
+                        ? "bg-[#242421] text-[#DDBF61] font-bold"
+                        : "text-[#C1B9AE] hover:bg-[#1B1B19] hover:text-[#FCEEE3]"
                     )}
                   >
                     <span>{opt.label}</span>
                     {selectedTz === opt.id && (
-                      <span className="text-[#54D6CF] text-[10px]">✓</span>
+                      <span className="text-[#DDBF61] text-[10px]">✓</span>
                     )}
                   </button>
                 ))}

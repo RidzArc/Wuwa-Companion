@@ -44,7 +44,7 @@ const TYPE_OPTIONS: { label: string; value: TypeFilter }[] = [
 ];
 
 const RARITY_COLORS: Record<number, string> = {
-  5: "border-[#D6B66D]/60 bg-[#D6B66D]/10 text-[#D6B66D]",
+  5: "border-[#DDBF61]/60 bg-[#DDBF61]/10 text-[#DDBF61]",
   4: "border-[#9B7BDB]/60 bg-[#9B7BDB]/10 text-[#9B7BDB]",
   3: "border-[#54A7CF]/60 bg-[#54A7CF]/10 text-[#54A7CF]",
 };
@@ -146,7 +146,7 @@ export function WeaponsPage() {
     return (
       <PageContainer>
         <div className="flex items-center justify-center min-h-[400px]">
-          <div className="animate-pulse text-[#A1AFBC] text-sm">Loading Weapon Armory...</div>
+          <div className="animate-pulse text-[#C1B9AE] text-sm">Loading Weapon Armory...</div>
         </div>
       </PageContainer>
     );
@@ -155,41 +155,40 @@ export function WeaponsPage() {
   return (
     <PageContainer>
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-xl md:text-2xl font-bold tracking-tight text-[#F0F3F6]">
-            Weapon Armory
-          </h2>
-          <p className="text-xs text-[#A1AFBC] mt-0.5">
-            {totalWeapons} Weapons · {assignedCount} Assigned · {lockedCount} Locked
-          </p>
+      <div className="relative overflow-hidden rounded-[8px] border border-[#383832] bg-gradient-to-br from-[#24241F] via-[#1B1B19] to-[#0f0f0e] px-5 py-5 sm:px-7 sm:py-6">
+        <div className="absolute -right-8 -top-16 h-52 w-52 rounded-full border border-[#DDBF61]/10" />
+        <div className="absolute -right-1 -top-9 h-36 w-36 rounded-full border border-[#DDBF61]/10" />
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="mb-2 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#DDBF61]"><Sword className="h-3.5 w-3.5" /> Solaris Equipment Registry</div>
+            <h2 className="text-2xl font-semibold tracking-tight text-[#FCEEE3] sm:text-3xl">Weapon Armory</h2>
+            <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#929290]">A catalogue of collected weapons, their refinements, and current assignments.</p>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[#383832]/70 pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+            <div><div className="text-xl font-semibold tabular-nums text-[#FCEEE3]">{totalWeapons}</div><div className="text-[9px] uppercase tracking-widest text-[#929290]">Collected</div></div>
+            <div><div className="text-xl font-semibold tabular-nums text-[#DDBF61]">{assignedCount}</div><div className="text-[9px] uppercase tracking-widest text-[#929290]">Assigned</div></div>
+            <div><div className="text-xl font-semibold tabular-nums text-[#FCEEE3]">{lockedCount}</div><div className="text-[9px] uppercase tracking-widest text-[#929290]">Protected</div></div>
+          </div>
         </div>
-      </div>
-
-      {/* Summary */}
-      <div className="grid grid-cols-3 gap-2.5">
-        <MiniStat label="Total" value={totalWeapons} icon={<Sword className="h-3.5 w-3.5" />} />
-        <MiniStat label="Assigned" value={assignedCount} icon={<User className="h-3.5 w-3.5" />} />
-        <MiniStat label="Locked" value={lockedCount} icon={<Lock className="h-3.5 w-3.5" />} />
       </div>
 
       {/* Filter Bar */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[180px] max-w-xs">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#687887]" />
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#929290]" />
           <input
             type="text"
             placeholder="Search weapons..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-8 pl-8 pr-3 rounded-[4px] border border-[#2B3946] bg-[#0D1117] text-xs text-[#F0F3F6] placeholder:text-[#687887] focus:outline-none focus:border-[#54D6CF]"
+            className="w-full h-8 pl-8 pr-3 rounded-[4px] border border-[#383832] bg-[#0f0f0e] text-xs text-[#FCEEE3] placeholder:text-[#929290] focus:outline-none focus:border-[#DDBF61]"
           />
         </div>
 
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as TypeFilter)}
-          className="h-8 px-2.5 rounded-[4px] border border-[#2B3946] bg-[#0D1117] text-xs text-[#F0F3F6] focus:outline-none focus:border-[#54D6CF]"
+          className="h-8 px-2.5 rounded-[4px] border border-[#383832] bg-[#0f0f0e] text-xs text-[#FCEEE3] focus:outline-none focus:border-[#DDBF61]"
         >
           {TYPE_OPTIONS.map((o) => (
             <option key={o.value} value={o.value}>{o.label}</option>
@@ -199,7 +198,7 @@ export function WeaponsPage() {
         <select
           value={String(rarityFilter)}
           onChange={(e) => setRarityFilter(e.target.value === "all" ? "all" : (Number(e.target.value) as Rarity))}
-          className="h-8 px-2.5 rounded-[4px] border border-[#2B3946] bg-[#0D1117] text-xs text-[#F0F3F6] focus:outline-none focus:border-[#54D6CF]"
+          className="h-8 px-2.5 rounded-[4px] border border-[#383832] bg-[#0f0f0e] text-xs text-[#FCEEE3] focus:outline-none focus:border-[#DDBF61]"
         >
           <option value="all">All Rarity</option>
           <option value="5">★★★★★</option>
@@ -210,7 +209,7 @@ export function WeaponsPage() {
         <select
           value={assignFilter}
           onChange={(e) => setAssignFilter(e.target.value as AssignFilter)}
-          className="h-8 px-2.5 rounded-[4px] border border-[#2B3946] bg-[#0D1117] text-xs text-[#F0F3F6] focus:outline-none focus:border-[#54D6CF]"
+          className="h-8 px-2.5 rounded-[4px] border border-[#383832] bg-[#0f0f0e] text-xs text-[#FCEEE3] focus:outline-none focus:border-[#DDBF61]"
         >
           <option value="all">All Status</option>
           <option value="assigned">Assigned</option>
@@ -221,7 +220,7 @@ export function WeaponsPage() {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as SortOption)}
-            className="h-8 px-2.5 rounded-[4px] border border-[#2B3946] bg-[#0D1117] text-xs text-[#F0F3F6] focus:outline-none focus:border-[#54D6CF]"
+            className="h-8 px-2.5 rounded-[4px] border border-[#383832] bg-[#0f0f0e] text-xs text-[#FCEEE3] focus:outline-none focus:border-[#DDBF61]"
           >
             <option value="rarity">Rarity</option>
             <option value="name">Name</option>
@@ -267,11 +266,11 @@ export function WeaponsPage() {
           })}
         </div>
       ) : (
-        <Card className="overflow-hidden border-[#2B3946] bg-[#151C25]">
+        <Card className="overflow-hidden border-[#383832] bg-[#1B1B19]">
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-[#2B3946] text-[#687887] text-left uppercase tracking-wider font-mono text-[10px]">
+                <tr className="border-b border-[#383832] text-[#929290] text-left uppercase tracking-wider font-mono text-[10px]">
                   <th className="py-2.5 px-3">Weapon</th>
                   <th className="py-2.5 px-3">Type</th>
                   <th className="py-2.5 px-3">Rarity</th>
@@ -283,13 +282,13 @@ export function WeaponsPage() {
                   <th className="py-2.5 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#2B3946]/50">
+              <tbody className="divide-y divide-[#383832]/50">
                 {filtered.map((weapon) => {
                   const catalog = weaponMap.get(weapon.weaponId);
                   const assignedName = getAssignedCharName(weapon.assignedResonatorId);
                   const rarity = catalog?.rarity || 4;
                   return (
-                    <tr key={weapon.id} className="hover:bg-[#1C2632]/50 transition-colors">
+                    <tr key={weapon.id} className="hover:bg-[#30302B]/50 transition-colors">
                       <td className="py-2.5 px-3">
                         <div className="flex items-center gap-2">
                           <div className={cn(
@@ -299,47 +298,47 @@ export function WeaponsPage() {
                             <Sword className="h-3.5 w-3.5" />
                           </div>
                           <div>
-                            <span className="font-semibold text-[#F0F3F6]">{catalog?.name || "Unknown"}</span>
-                            {weapon.locked && <Lock className="inline ml-1 h-3 w-3 text-[#D6B66D]" />}
+                            <span className="font-semibold text-[#FCEEE3]">{catalog?.name || "Unknown"}</span>
+                            {weapon.locked && <Lock className="inline ml-1 h-3 w-3 text-[#DDBF61]" />}
                           </div>
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 text-[#A1AFBC]">{catalog?.type || "—"}</td>
+                      <td className="py-2.5 px-3 text-[#C1B9AE]">{catalog?.type || "—"}</td>
                       <td className="py-2.5 px-3"><RarityStars rarity={rarity as 4 | 5} /></td>
                       <td className="py-2.5 px-3">
-                        <span className="font-semibold text-[#F0F3F6]">Lv. {weapon.level}</span>
+                        <span className="font-semibold text-[#FCEEE3]">Lv. {weapon.level}</span>
                       </td>
                       <td className="py-2.5 px-3">
                         <span className={cn(
                           "px-1.5 py-0.5 rounded text-[10px] font-bold border",
-                          weapon.refinement >= 5 ? "border-[#D6B66D]/60 bg-[#D6B66D]/10 text-[#D6B66D]" : "border-[#2B3946] bg-[#0D1117] text-[#A1AFBC]"
+                          weapon.refinement >= 5 ? "border-[#DDBF61]/60 bg-[#DDBF61]/10 text-[#DDBF61]" : "border-[#383832] bg-[#0f0f0e] text-[#C1B9AE]"
                         )}>
                           R{weapon.refinement}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-[#F0F3F6] font-medium">{catalog?.baseAtk || "—"}</td>
+                      <td className="py-2.5 px-3 text-[#FCEEE3] font-medium">{catalog?.baseAtk || "—"}</td>
                       <td className="py-2.5 px-3">
-                        <span className="text-[#A1AFBC]">{catalog?.subStatKey}</span>
-                        <span className="ml-1 text-[#54D6CF]">{catalog?.subStatValue}</span>
+                        <span className="text-[#C1B9AE]">{catalog?.subStatKey}</span>
+                        <span className="ml-1 text-[#DDBF61]">{catalog?.subStatValue}</span>
                       </td>
                       <td className="py-2.5 px-3">
                         {assignedName ? (
-                          <span className="text-[#54D6CF] font-medium">{assignedName}</span>
+                          <span className="text-[#DDBF61] font-medium">{assignedName}</span>
                         ) : (
-                          <span className="text-[#687887]">Unassigned</span>
+                          <span className="text-[#929290]">Unassigned</span>
                         )}
                       </td>
                       <td className="py-2.5 px-3 text-right">
                         <div className="flex items-center justify-end gap-1">
                           <button
                             onClick={() => handleToggleLock(weapon)}
-                            className="p-1 rounded hover:bg-[#1C2632] transition-colors"
+                            className="p-1 rounded hover:bg-[#30302B] transition-colors"
                             title={weapon.locked ? "Unlock" : "Lock"}
                           >
                             {weapon.locked ? (
-                              <Lock className="h-3.5 w-3.5 text-[#D6B66D]" />
+                              <Lock className="h-3.5 w-3.5 text-[#DDBF61]" />
                             ) : (
-                              <Unlock className="h-3.5 w-3.5 text-[#687887]" />
+                              <Unlock className="h-3.5 w-3.5 text-[#929290]" />
                             )}
                           </button>
                           <button
@@ -382,20 +381,6 @@ export function WeaponsPage() {
   );
 }
 
-function MiniStat({ label, value, icon }: { label: string; value: number; icon: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-2.5 rounded-[4px] border border-[#2B3946] bg-[#151C25] px-3 py-2">
-      <div className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#1C2632] text-[#54D6CF] border border-[#2B3946]/50">
-        {icon}
-      </div>
-      <div>
-        <div className="text-sm font-bold text-[#F0F3F6]">{value}</div>
-        <div className="text-[10px] text-[#687887] uppercase tracking-wider font-mono">{label}</div>
-      </div>
-    </div>
-  );
-}
-
 function WeaponCard({
   weapon,
   catalog,
@@ -412,13 +397,13 @@ function WeaponCard({
   const rarity = catalog?.rarity || 4;
 
   return (
-    <div className="group relative flex flex-col rounded-[6px] border border-[#2B3946] bg-[#151C25] hover:border-[#54D6CF]/50 transition-all duration-200">
+    <div className="group relative flex flex-col rounded-[6px] border border-[#383832] bg-[#1B1B19] hover:border-[#DDBF61]/60 transition-all duration-200">
       {/* Rarity Stripe */}
       <div
         className={cn(
           "h-[3px] rounded-t-[6px]",
           rarity === 5
-            ? "bg-gradient-to-r from-[#D6B66D]/80 via-[#F5E0A0] to-[#D6B66D]/80"
+            ? "bg-gradient-to-r from-[#DDBF61]/80 via-[#F5E0A0] to-[#DDBF61]/80"
             : rarity === 4
             ? "bg-gradient-to-r from-[#9B7BDB]/80 via-[#c4aff0] to-[#9B7BDB]/80"
             : "bg-gradient-to-r from-[#54A7CF]/80 via-[#7ec9e8] to-[#54A7CF]/80"
@@ -426,60 +411,62 @@ function WeaponCard({
       />
 
       {/* Weapon Icon + Name */}
-      <div className="flex items-start gap-2 p-2.5 pb-1.5">
+      <div className="relative flex min-h-[104px] items-center gap-3 overflow-hidden bg-gradient-to-br from-[#24241F] to-[#0f0f0e] p-3">
+        <div className="absolute -right-3 -top-5 text-[#DDBF61]/[0.06]"><Sword className="h-28 w-28" strokeWidth={1} /></div>
         <div className={cn(
-          "flex h-9 w-9 items-center justify-center rounded-[4px] border shrink-0",
+          "relative flex h-14 w-14 items-center justify-center rounded-[6px] border shrink-0 shadow-inner",
           RARITY_COLORS[rarity] || RARITY_COLORS[4]
         )}>
-          <Sword className="h-4 w-4" />
+          <Sword className="h-7 w-7" />
         </div>
-        <div className="min-w-0 flex-1">
-          <h4 className="text-xs font-semibold text-[#F0F3F6] truncate">{catalog?.name || "Unknown"}</h4>
-          <span className="text-[10px] text-[#687887]">{catalog?.type || "Weapon"}</span>
+        <div className="relative min-w-0 flex-1">
+          <div className="mb-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#DDBF61]">{catalog?.type || "Weapon"}</div>
+          <h4 className="text-sm font-semibold leading-snug text-[#FCEEE3]">{catalog?.name || "Unknown"}</h4>
+          <div className="mt-1"><RarityStars rarity={rarity as 4 | 5} /></div>
         </div>
       </div>
 
       {/* Stats */}
-      <div className="px-2.5 py-1.5 border-y border-[#2B3946]/40 space-y-1">
+      <div className="px-3 py-2 border-y border-[#383832]/50 space-y-1.5">
         <div className="flex items-center justify-between text-[10px]">
-          <span className="text-[#687887]">Base ATK</span>
-          <span className="text-[#F0F3F6] font-medium">{catalog?.baseAtk || "—"}</span>
+          <span className="text-[#929290]">Base ATK</span>
+          <span className="text-[#FCEEE3] font-medium">{catalog?.baseAtk || "—"}</span>
         </div>
         <div className="flex items-center justify-between text-[10px]">
-          <span className="text-[#687887]">{catalog?.subStatKey || "Sub Stat"}</span>
-          <span className="text-[#54D6CF] font-medium">{catalog?.subStatValue || "—"}</span>
+          <span className="text-[#929290]">{catalog?.subStatKey || "Sub Stat"}</span>
+          <span className="text-[#DDBF61] font-medium">{catalog?.subStatValue || "—"}</span>
         </div>
       </div>
 
       {/* Level / Refinement / Assignment */}
-      <div className="px-2.5 py-2 space-y-1.5 flex-1">
+      <div className="px-3 py-2.5 space-y-1.5 flex-1">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-[#F0F3F6]">Lv. {weapon.level}</span>
+          <span className="text-xs font-bold text-[#FCEEE3]">Lv. {weapon.level}</span>
           <span className={cn(
             "px-1.5 py-0.5 rounded text-[10px] font-bold border",
-            weapon.refinement >= 5 ? "border-[#D6B66D]/60 bg-[#D6B66D]/10 text-[#D6B66D]" : "border-[#2B3946] bg-[#0D1117] text-[#A1AFBC]"
+            weapon.refinement >= 5 ? "border-[#DDBF61]/60 bg-[#DDBF61]/10 text-[#DDBF61]" : "border-[#383832] bg-[#0f0f0e] text-[#C1B9AE]"
           )}>
             R{weapon.refinement}
           </span>
         </div>
         {assignedTo ? (
           <div className="flex items-center gap-1 text-[10px]">
-            <User className="h-3 w-3 text-[#54D6CF]" />
-            <span className="text-[#54D6CF] font-medium truncate">{assignedTo}</span>
+            <User className="h-3 w-3 text-[#DDBF61]" />
+            <span className="text-[#DDBF61] font-medium truncate">{assignedTo}</span>
           </div>
         ) : (
-          <span className="text-[10px] text-[#687887] italic">Unassigned</span>
+          <span className="text-[10px] text-[#929290] italic">Unassigned</span>
         )}
       </div>
 
       {/* Actions */}
-      <div className="flex items-center justify-end px-2.5 py-1.5 border-t border-[#2B3946]/40 gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="flex items-center justify-end px-3 py-2 border-t border-[#383832]/50 gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
         <button
           onClick={(e) => { e.stopPropagation(); onToggleLock(); }}
-          className="p-1 rounded hover:bg-[#1C2632] transition-colors"
+          className="p-1 rounded hover:bg-[#30302B] transition-colors"
           title={weapon.locked ? "Unlock" : "Lock"}
         >
-          {weapon.locked ? <Lock className="h-3 w-3 text-[#D6B66D]" /> : <Unlock className="h-3 w-3 text-[#687887]" />}
+          {weapon.locked ? <Lock className="h-3 w-3 text-[#DDBF61]" /> : <Unlock className="h-3 w-3 text-[#929290]" />}
         </button>
         <button
           onClick={(e) => { e.stopPropagation(); onDelete(); }}
@@ -492,8 +479,8 @@ function WeaponCard({
 
       {/* Lock Badge */}
       {weapon.locked && (
-        <div className="absolute top-4 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#D6B66D]/15 border border-[#D6B66D]/40">
-          <Lock className="h-2.5 w-2.5 text-[#D6B66D]" />
+        <div className="absolute top-4 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#DDBF61]/15 border border-[#DDBF61]/40">
+          <Lock className="h-2.5 w-2.5 text-[#DDBF61]" />
         </div>
       )}
     </div>

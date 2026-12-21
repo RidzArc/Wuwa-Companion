@@ -1,162 +1,456 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import {
-  Sparkles,
-  CheckCircle2,
-} from "lucide-react";
+import { Check, ChevronDown, Users, X } from "lucide-react";
+import { AnimatePresence, m } from "motion/react";
+import { CountUp } from "@/components/ui/CountUp";
+import { ITEM_MOTION, TRANSITION, fadeUp } from "@/lib/motion";
 import { PageContainer } from "@/layout/PageContainer";
 import { ElementBadge } from "@/components/domain/ElementBadge";
 import { AssetImage } from "@/components/domain/AssetImage";
 import { prydwenService } from "@/services/prydwenService";
+import { ELEMENT_REMOTE_ICONS } from "@/services/remoteAssetService";
+import type { ElementType } from "@/domain/types";
 import { accountDb } from "@/data/db/accountDb";
+import { ELEMENT_COLOR } from "@/pages/resonators/stage/stageUtils";
 import { cn } from "@/lib/cn";
+
+/* ------------------------------------------------------------------ data */
+
+const TIER_ORDER = ["T0", "T0.5", "T1", "T2"] as const;
+type TeamTier = (typeof TIER_ORDER)[number];
+
+const TIER_STYLES: Record<TeamTier, { label: string; note: string; color: string; filled: boolean }> = {
+  T0: { label: "Apex compositions", note: "Define the meta", color: "#ddbf61", filled: true },
+  "T0.5": { label: "Top competitive", note: "Exceptional performance", color: "#ddbf61", filled: false },
+  T1: { label: "Strong compositions", note: "Reliable endgame teams", color: "#c1b9ae", filled: false },
+  T2: { label: "Situational", note: "Specialized value", color: "#777770", filled: false },
+};
+
+const ELEMENTS: ElementType[] = ["Glacio", "Fusion", "Electro", "Aero", "Spectro", "Havoc"];
+
+/* ------------------------------------------------------------ primitives */
+
+function FilterLabel({ children }: { children: string }) {
+  return (
+    <span className="w-16 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929290]">
+      {children}
+    </span>
+  );
+}
+
+function SynergyMeter({ score }: { score: number }) {
+  const clamped = Math.max(0, Math.min(100, score));
+  return (
+    <div className="flex items-center gap-2.5" title={`Synergy ${score}/100`}>
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#929290]">Synergy</span>
+      <div className="h-1 w-24 bg-[#383832]">
+        {/* Fills from the left the first time the card scrolls into view. */}
+        <m.div
+          className="h-full bg-[#ddbf61]"
+          initial={{ width: 0 }}
+          whileInView={{ width: `${clamped}%` }}
+          viewport={{ once: true }}
+          transition={{ ...TRANSITION.slow, duration: 0.7, delay: 0.15 }}
+        />
+      </div>
+      <span className="font-mono text-xs font-semibold tabular-nums text-[#ddbf61]">{score}</span>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ page */
 
 export function TeamTierListPage() {
   const [teamData] = useState(() => prydwenService.getTeamTierList());
+  const [selectedElement, setSelectedElement] = useState<ElementType | "all">("all");
+  const [runnableOnly, setRunnableOnly] = useState(false);
+  const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
+
   const ownedResonators = useLiveQuery(() => accountDb.resonators.toArray(), []);
-  const ownedIdSet = new Set((ownedResonators || []).filter((r) => r.owned).map((r) => r.characterId));
+  const ownedIdSet = useMemo(
+    () => new Set((ownedResonators || []).filter((r) => r.owned).map((r) => r.characterId)),
+    [ownedResonators]
+  );
+
+  const isComplete = (slots: { characterId: string }[]) => slots.every((s) => ownedIdSet.has(s.characterId));
+
+  const filteredTeams = useMemo(
+    () =>
+      teamData.teams.filter(
+        (t) =>
+          (selectedElement === "all" || t.elementFocus === selectedElement) &&
+          (!runnableOnly || t.slots.every((s) => ownedIdSet.has(s.characterId)))
+      ),
+    [teamData.teams, selectedElement, runnableOnly, ownedIdSet]
+  );
+
+  const teamsByTier = useMemo(
+    () => TIER_ORDER.map((tier) => ({ tier, teams: filteredTeams.filter((t) => t.tier === tier) })),
+    [filteredTeams]
+  );
+
+  const completeTeams = teamData.teams.filter((t) => isComplete(t.slots)).length;
+  const averageSynergy = teamData.teams.length
+    ? Math.round(teamData.teams.reduce((sum, t) => sum + t.synergyScore, 0) / teamData.teams.length)
+    : 0;
+
+  const filtersActive = selectedElement !== "all" || runnableOnly;
+  const allOpen = filteredTeams.length > 0 && filteredTeams.every((t) => openIds.has(t.id));
+
+  function toggleOne(id: string) {
+    setOpenIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  function toggleAll() {
+    setOpenIds(allOpen ? new Set() : new Set(filteredTeams.map((t) => t.id)));
+  }
+
+  function clearFilters() {
+    setSelectedElement("all");
+    setRunnableOnly(false);
+  }
 
   return (
-    <PageContainer maxWidth="wide">
-      {/* HEADER */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2B3946] pb-4">
+    <PageContainer className="space-y-8 md:space-y-10" maxWidth="wide">
+      {/* Header */}
+      <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl md:text-2xl font-extrabold text-[#F0F3F6] tracking-tight">
-              Prydwen Team Compositions Tier List
+          <div className="mb-3 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-[#ddbf61]">
+            <span className="h-px w-8 bg-[#ddbf61]" />
+            Team index
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-4xl font-semibold leading-none tracking-tight text-[#fceee3] md:text-5xl">
+              Team tier list
             </h1>
-            <span className="text-[10px] px-2 py-0.5 rounded-full font-mono font-bold bg-[#D6B66D]/15 text-[#D6B66D] border border-[#D6B66D]/30 uppercase">
-              Meta v{teamData.version}
+            <span className="border border-[#ddbf61]/30 bg-[#ddbf61]/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ddbf61]">
+              Version {teamData.version}
             </span>
           </div>
-          <p className="text-xs text-[#A1AFBC] mt-0.5">
-            Optimal 3-Resonator meta rotations, teamwide synergies, and substitute pairings.
+          <p className="mt-3 max-w-[56ch] text-[13px] leading-relaxed text-[#929290]">
+            Three-Resonator teams ranked by synergy and endgame performance, by Prydwen. Updated{" "}
+            {teamData.lastUpdated}.
           </p>
         </div>
-      </div>
 
-      {/* TEAMS LIST */}
+        <dl className="flex gap-8 border-l border-[#383832] pl-8">
+          {[
+            { k: "Teams", v: teamData.teams.length, tone: "text-[#fceee3]" },
+            { k: "You can run", v: completeTeams, tone: "text-[#70c99b]" },
+            { k: "Avg synergy", v: averageSynergy, tone: "text-[#ddbf61]" },
+          ].map((s) => (
+            <div key={s.k}>
+              <dd className={cn("font-mono text-3xl font-semibold tabular-nums leading-none", s.tone)}>
+                <CountUp value={s.v} duration={0.7} />
+              </dd>
+              <dt className="mt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#929290]">{s.k}</dt>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      {/* Filters */}
+      <section aria-label="Team filters" className="space-y-3 border-y border-[#383832] py-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterLabel>Element</FilterLabel>
+          <button
+            type="button"
+            onClick={() => setSelectedElement("all")}
+            aria-pressed={selectedElement === "all"}
+            className={cn(
+              "cursor-pointer border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ddbf61]",
+              selectedElement === "all"
+                ? "border-[#ddbf61]/60 bg-[#ddbf61]/10 font-semibold text-[#ddbf61]"
+                : "border-[#383832] text-[#929290] hover:border-[#929290]/60 hover:text-[#fceee3]"
+            )}
+          >
+            All
+          </button>
+          {ELEMENTS.map((element) => {
+            const active = selectedElement === element;
+            const color = ELEMENT_COLOR[element];
+            return (
+              <button
+                key={element}
+                type="button"
+                onClick={() => setSelectedElement(active ? "all" : element)}
+                aria-pressed={active}
+                className={cn(
+                  "flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ddbf61]",
+                  active ? "font-semibold text-[#fceee3]" : "border-[#383832] text-[#929290] hover:border-[#929290]/60 hover:text-[#fceee3]"
+                )}
+                style={active ? { borderColor: `${color}99`, backgroundColor: `${color}1f` } : undefined}
+              >
+                <img src={ELEMENT_REMOTE_ICONS[element]} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
+                {element}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterLabel>Roster</FilterLabel>
+          <button
+            type="button"
+            onClick={() => setRunnableOnly((v) => !v)}
+            aria-pressed={runnableOnly}
+            className={cn(
+              "flex cursor-pointer items-center gap-2 border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ddbf61]",
+              runnableOnly
+                ? "border-[#70c99b]/60 bg-[#70c99b]/10 font-semibold text-[#70c99b]"
+                : "border-[#383832] text-[#929290] hover:border-[#929290]/60 hover:text-[#fceee3]"
+            )}
+          >
+            <span
+              className={cn(
+                "flex h-3.5 w-3.5 items-center justify-center border",
+                runnableOnly ? "border-[#70c99b] bg-[#70c99b] text-[#0f0f0e]" : "border-[#4f5551]"
+              )}
+            >
+              {runnableOnly && <Check className="h-2.5 w-2.5" strokeWidth={3.5} />}
+            </span>
+            Only teams I can run
+          </button>
+
+          {filtersActive && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="ml-1 flex cursor-pointer items-center gap-1 px-2 py-1.5 font-mono text-[11px] text-[#929290] transition-colors hover:text-[#ddbf61]"
+            >
+              <X className="h-3 w-3" /> Clear filters
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={toggleAll}
+            disabled={filteredTeams.length === 0}
+            className="ml-auto flex cursor-pointer items-center gap-1.5 border border-[#383832] px-3 py-1.5 font-mono text-[11px] text-[#929290] transition-colors hover:border-[#929290]/60 hover:text-[#fceee3] disabled:cursor-default disabled:opacity-40"
+          >
+            <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", allOpen && "rotate-180")} />
+            {allOpen ? "Collapse all" : "Expand all"}
+          </button>
+        </div>
+      </section>
+
+      {/* Tiers */}
       <div className="space-y-6">
-        {teamData.teams.map((team) => {
-          // Check how many of the 3 members player owns
-          const ownedMembersCount = team.slots.filter((s) => ownedIdSet.has(s.characterId)).length;
+        {teamsByTier.map(({ tier, teams }) => {
+          if (teams.length === 0) return null;
+          const style = TIER_STYLES[tier];
 
           return (
-            <div
-              key={team.id}
-              className="rounded-[10px] border border-[#2B3946] bg-[#151C25] p-5 shadow-md space-y-4 hover:border-[#54D6CF]/50 transition-colors"
+            <m.section
+              key={tier}
+              layout="position"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+              aria-labelledby={`team-tier-${tier}`}
+              className="grid gap-x-6 gap-y-4 border border-[#383832] bg-[#1b1b19]/50 p-4 sm:p-5 lg:grid-cols-[148px_minmax(0,1fr)]"
+              style={{ borderLeftColor: style.color, borderLeftWidth: 3 }}
             >
-              {/* Team Top Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2B3946]/50 pb-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-0.5 rounded font-mono font-black text-xs border border-[#D6B66D] bg-[#D6B66D]/15 text-[#D6B66D]">
-                    {team.tier}
-                  </span>
-                  <h3 className="font-extrabold text-base text-[#F0F3F6]">
-                    {team.name}
-                  </h3>
-                  <ElementBadge element={team.elementFocus} size="sm" />
+              <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
+                <div
+                  className="flex h-14 min-w-[72px] items-center justify-center px-3 font-mono text-2xl font-bold tracking-tight"
+                  style={
+                    style.filled
+                      ? { backgroundColor: style.color, color: "#0f0f0e" }
+                      : { border: `1px solid ${style.color}`, color: style.color }
+                  }
+                >
+                  {tier}
                 </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="text-xs font-mono">
-                    <span className="text-[#687887]">Synergy: </span>
-                    <span className="text-[#54D6CF] font-bold">{team.synergyScore}/100</span>
-                  </div>
-
-                  {/* Account Owned Indicator */}
-                  <div className="text-xs font-mono">
-                    {ownedMembersCount === 3 ? (
-                      <span className="px-2 py-0.5 rounded bg-[#70C99B]/15 text-[#70C99B] border border-[#70C99B]/30 font-bold flex items-center gap-1 text-[10px]">
-                        <CheckCircle2 className="h-3 w-3" /> Full Team Acquired
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded bg-[#1C2632] text-[#A1AFBC] border border-[#2B3946] text-[10px]">
-                        {ownedMembersCount}/3 Acquired
-                      </span>
-                    )}
-                  </div>
+                <div className="min-w-0">
+                  <h2 id={`team-tier-${tier}`} className="text-sm font-semibold text-[#fceee3]">
+                    {style.label}
+                  </h2>
+                  <p className="mt-0.5 text-[11px] text-[#929290]">{style.note}</p>
+                  <p className="mt-1 font-mono text-[11px] tabular-nums text-[#929290]">
+                    {teams.length} team{teams.length === 1 ? "" : "s"}
+                  </p>
                 </div>
               </div>
 
-              {/* 3-MEMBER SLOTS ROW */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                {team.slots.map((slot, idx) => {
-                  const isOwned = ownedIdSet.has(slot.characterId);
+              <div className="grid gap-4 xl:grid-cols-2">
+                {teams.map((team) => {
+                  const ownedCount = team.slots.filter((s) => ownedIdSet.has(s.characterId)).length;
+                  const complete = ownedCount === team.slots.length;
+                  const open = openIds.has(team.id);
+                  const subs = team.slots.filter((s) => s.spares && s.spares.length > 0);
 
                   return (
-                    <div
-                      key={slot.characterId}
-                      className={cn(
-                        "p-3 rounded-[8px] border bg-[#0D1117] flex items-center gap-3 relative overflow-hidden",
-                        isOwned ? "border-[#2B3946]" : "border-[#2B3946]/50 opacity-85"
-                      )}
+                    <m.article
+                      key={team.id}
+                      {...ITEM_MOTION}
+                      className="flex min-w-0 flex-col border border-[#383832] bg-[#0f0f0e]/80 transition-colors hover:border-[#929290]/50"
                     >
-                      {/* Slot Order Badge */}
-                      <span className="absolute top-1.5 right-2 text-[9px] font-mono text-[#687887]">
-                        Slot {idx + 1} · {slot.role}
-                      </span>
-
-                      {/* Character Thumbnail */}
-                      <div className="relative h-14 w-12 rounded-[4px] overflow-hidden border border-[#2B3946] bg-[#151C25] shrink-0">
-                        <AssetImage
-                          catalogId={slot.characterId}
-                          kind="resonator"
-                          slot="portrait"
-                          itemName={slot.name}
-                          element={slot.element}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-
-                      {/* Meta */}
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <h4 className="font-bold text-xs text-[#F0F3F6] truncate">
-                            {slot.name}
-                          </h4>
-                          <ElementBadge element={slot.element} size="sm" showLabel={false} />
-                        </div>
-                        <p className="text-[10px] text-[#D6B66D] font-mono mt-0.5">
-                          Rec. Sequence: {slot.sequenceRecommendation}
-                        </p>
-                        {slot.spares && slot.spares.length > 0 && (
-                          <p className="text-[9px] text-[#A1AFBC] truncate mt-0.5">
-                            Alt: {slot.spares.map((s) => s.name).join(", ")}
+                      {/* Title row */}
+                      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 px-4 pt-4">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <h3 className="text-[15px] font-semibold leading-tight text-[#fceee3]">{team.name}</h3>
+                            <ElementBadge element={team.elementFocus} size="sm" />
+                          </div>
+                          <p className="mt-1 text-[11px] text-[#929290]">
+                            Best for <span className="text-[#c1b9ae]">{team.optimalMode}</span>
                           </p>
-                        )}
+                        </div>
+                        <span
+                          className={cn(
+                            "inline-flex shrink-0 items-center gap-1 border px-2 py-1 font-mono text-[10px] font-semibold",
+                            complete
+                              ? "border-[#70c99b]/40 bg-[#70c99b]/10 text-[#70c99b]"
+                              : "border-[#383832] text-[#929290]"
+                          )}
+                        >
+                          {complete && <Check className="h-3 w-3" strokeWidth={3} />}
+                          {complete ? "You can run this" : `${ownedCount}/${team.slots.length} owned`}
+                        </span>
                       </div>
-                    </div>
+
+                      <div className="px-4 pt-3">
+                        <SynergyMeter score={team.synergyScore} />
+                      </div>
+
+                      {/* Members */}
+                      <div className="grid grid-cols-3 gap-3 px-4 pt-4">
+                        {team.slots.map((slot, i) => {
+                          const owned = ownedIdSet.has(slot.characterId);
+                          return (
+                            <div key={slot.characterId} className="min-w-0">
+                              <div className="relative aspect-square w-full overflow-hidden border border-[#383832] bg-[#1b1b19]">
+                                <AssetImage
+                                  catalogId={slot.characterId}
+                                  kind="resonator"
+                                  slot="portrait"
+                                  itemName={slot.name}
+                                  element={slot.element}
+                                  className={cn("h-full w-full object-contain", !owned && "opacity-60")}
+                                />
+                                <span className="absolute left-1.5 top-1.5 bg-[#0f0f0e]/80 px-1 font-mono text-[9px] text-[#929290]">
+                                  0{i + 1}
+                                </span>
+                                {owned && (
+                                  <span
+                                    title="In your roster"
+                                    className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center bg-[#70c99b] text-[#0f0f0e]"
+                                  >
+                                    <Check className="h-3 w-3" strokeWidth={3} />
+                                  </span>
+                                )}
+                                <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#ddbf61]/70" />
+                              </div>
+                              <div className="mt-2 flex items-center gap-1.5">
+                                <span className="truncate text-xs font-semibold text-[#fceee3]">{slot.name}</span>
+                                <ElementBadge element={slot.element} size="sm" showLabel={false} />
+                              </div>
+                              <div className="truncate font-mono text-[10px] uppercase tracking-wider text-[#929290]">
+                                {slot.role}
+                              </div>
+                              <div className="font-mono text-[10px] text-[#ddbf61]">{slot.sequenceRecommendation}</div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      {/* Details toggle */}
+                      <button
+                        type="button"
+                        onClick={() => toggleOne(team.id)}
+                        aria-expanded={open}
+                        className="mt-4 flex w-full cursor-pointer items-center justify-between border-t border-[#383832] px-4 py-2.5 font-mono text-[11px] text-[#929290] transition-colors hover:bg-[#1b1b19] hover:text-[#fceee3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ddbf61]"
+                      >
+                        <span>Rotation and details</span>
+                        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
+                      </button>
+
+                      <AnimatePresence initial={false}>
+                      {open && (
+                        <m.div
+                          key="details"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={TRANSITION.base}
+                          className="overflow-hidden"
+                        >
+                        <div className="space-y-4 border-t border-[#383832] bg-[#1b1b19]/60 px-4 py-4">
+                          <div>
+                            <h4 className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ddbf61]">
+                              Rotation
+                            </h4>
+                            <p className="text-[13px] leading-[1.7] text-[#c1b9ae]">{team.rotationSummary}</p>
+                          </div>
+
+                          {team.strengths.length > 0 && (
+                            <div>
+                              <h4 className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929290]">
+                                Strengths
+                              </h4>
+                              <div className="flex flex-wrap gap-1.5">
+                                {team.strengths.map((s) => (
+                                  <span
+                                    key={s}
+                                    className="border border-[#383832] bg-[#0f0f0e] px-2 py-1 text-[11px] text-[#c1b9ae]"
+                                  >
+                                    {s}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {subs.length > 0 && (
+                            <div>
+                              <h4 className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929290]">
+                                Substitutions
+                              </h4>
+                              <ul className="space-y-1">
+                                {subs.map((s) => (
+                                  <li key={s.characterId} className="text-[12px] leading-relaxed text-[#929290]">
+                                    <span className="text-[#c1b9ae]">{s.name}</span> can swap with{" "}
+                                    {s.spares?.map((sp) => sp.name).join(", ")}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </div>
+                        </m.div>
+                      )}
+                      </AnimatePresence>
+                    </m.article>
                   );
                 })}
               </div>
-
-              {/* Rotation & Strengths */}
-              <div className="rounded-[6px] border border-[#2B3946]/50 bg-[#111720] p-3 text-xs space-y-2">
-                <div>
-                  <span className="text-[#687887] font-bold font-mono uppercase text-[10px] block mb-0.5">
-                    Recommended Rotation Cycle:
-                  </span>
-                  <p className="text-[#D8E1E8] leading-relaxed">
-                    {team.rotationSummary}
-                  </p>
-                </div>
-
-                <div className="pt-1.5 border-t border-[#2B3946]/30 flex flex-wrap gap-2">
-                  {team.strengths.map((str, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-[#1C2632] border border-[#54D6CF]/25 text-[#A1AFBC]"
-                    >
-                      <Sparkles className="h-2.5 w-2.5 text-[#54D6CF]" />
-                      <span>{str}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            </m.section>
           );
         })}
+
+        {filteredTeams.length === 0 && (
+          <div className="border border-dashed border-[#383832] px-5 py-14 text-center">
+            <Users className="mx-auto h-5 w-5 text-[#929290]" />
+            <p className="mt-3 text-sm font-medium text-[#fceee3]">No teams match these filters</p>
+            <p className="mt-1 text-xs text-[#929290]">Try another element, or turn off "Only teams I can run".</p>
+            {filtersActive && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="mt-4 cursor-pointer border border-[#ddbf61]/50 px-3 py-1.5 font-mono text-[11px] text-[#ddbf61] transition-colors hover:bg-[#ddbf61]/10"
+              >
+                Clear filters
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </PageContainer>
   );

@@ -1,0 +1,134 @@
+import { useEffect, useRef, useState } from "react";
+import { m } from "motion/react";
+import { EASE_OUT } from "@/lib/motion";
+import { ELEMENT_COLOR } from "./stageUtils";
+import { AssetImage } from "@/components/domain/AssetImage";
+import { isImageLoaded, markImageLoaded, preloadImage } from "@/features/assets/assetCache";
+import type { CharacterCatalogItem } from "@/domain/types";
+import type { EncoreCharacterDetail } from "@/services/encoreCharacterService";
+
+interface ResonatorStageProps {
+  catalog: CharacterCatalogItem;
+  /** Encore.moe detail for this character; carries the full-body art. */
+  encoreDetail: EncoreCharacterDetail | null;
+  /** True while the Encore detail for this character is still being fetched. */
+  loading: boolean;
+}
+
+interface StageArt {
+  key: string;
+  catalog: CharacterCatalogItem;
+  src: string;
+}
+
+function pickArt(catalog: CharacterCatalogItem, encoreDetail: EncoreCharacterDetail | null): StageArt {
+  // Full-body art first. The square card/bust images (Encore "Card", "FormationRoleCard" and the catalog
+  // cardPictureUrl) come last: they are head-and-shoulders crops and look zoomed in on the stage.
+  const src =
+    catalog.illustrationPictureUrl ||
+    encoreDetail?.RolePortrait ||
+    encoreDetail?.Skins?.[0]?.PreviewRoleCard ||
+    encoreDetail?.FormationRoleCard ||
+    encoreDetail?.Card ||
+    catalog.cardPictureUrl ||
+    "";
+  return { key: `${catalog.id}:${src}`, catalog, src };
+}
+
+/**
+ * Centre of the page. Shows the character's full-body portrait, never the head-only icon.
+ *
+ * When another character is picked, the previous art stays on screen until the new picture has been
+ * downloaded, then swaps over with a short fade. So the stage never goes blank in between.
+ */
+export function ResonatorStage({ catalog, encoreDetail, loading }: ResonatorStageProps) {
+  // While the Encore detail is still coming we do not know the final art yet, so keep what we have.
+  const desired = loading && !encoreDetail ? null : pickArt(catalog, encoreDetail);
+  const [shown, setShown] = useState<StageArt | null>(desired);
+  const desiredRef = useRef(desired);
+  desiredRef.current = desired;
+  const desiredKey = desired?.key;
+
+  useEffect(() => {
+    const next = desiredRef.current;
+    if (!next) return;
+    if (!next.src || isImageLoaded(next.src)) {
+      setShown(next);
+      return;
+    }
+    let active = true;
+    void preloadImage(next.src).then(() => {
+      if (active) setShown(next);
+    });
+    return () => {
+      active = false;
+    };
+  }, [desiredKey]);
+
+  const art = shown ?? desired;
+  if (!art) return null;
+  return <FullBodyImage key={art.key} catalog={art.catalog} src={art.src} />;
+}
+
+function FullBodyImage({ catalog, src }: { catalog: CharacterCatalogItem; src: string }) {
+  const [failed, setFailed] = useState(false);
+  const color = ELEMENT_COLOR[catalog.element];
+
+  // Entrance, replayed every time the art changes (the component is keyed per character):
+  // the Resonator glides in from the right, sharpening out of a blur, while a ring of element light expands behind.
+  const enter = {
+    // No blur on purpose: filtering an image this big every frame makes the entrance stutter.
+    initial: { opacity: 0, x: 56, scale: 0.94 },
+    animate: { opacity: 1, x: 0, scale: 1 },
+    transition: { duration: 0.6, ease: EASE_OUT },
+  };
+  const pulse = (
+    <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
+      <m.div
+        className="aspect-square h-[75%] rounded-full"
+        style={{ background: `radial-gradient(closest-side, ${color}66, ${color}00 70%)` }}
+        initial={{ opacity: 0.9, scale: 0.55 }}
+        animate={{ opacity: 0, scale: 1.35 }}
+        transition={{ duration: 0.9, ease: EASE_OUT }}
+      />
+    </div>
+  );
+
+  // Sized by height, not width: in a narrow window the art keeps its size and spills
+  // sideways (behind the side panels) instead of shrinking to fit the column.
+  const imgClass = "block h-full w-auto max-w-none shrink-0 select-none object-contain object-bottom";
+
+  if (!src || failed) {
+    return (
+      <>
+        {pulse}
+        <m.div className="flex h-full w-full justify-center" {...enter}>
+          <AssetImage
+            catalogId={catalog.id}
+            kind="resonator"
+            slot="portrait"
+            itemName={catalog.name}
+            element={catalog.element}
+            className={imgClass}
+          />
+        </m.div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {pulse}
+      <m.div className="flex h-full w-full justify-center" {...enter}>
+      <img
+        src={src}
+        alt={catalog.name}
+        decoding="async"
+        onLoad={() => markImageLoaded(src)}
+        onError={() => setFailed(true)}
+        className={imgClass}
+      />
+      </m.div>
+    </>
+  );
+}

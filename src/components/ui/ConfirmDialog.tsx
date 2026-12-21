@@ -38,8 +38,8 @@ export function ConfirmDialog({
 }: ConfirmDialogProps) {
   const icon = {
     danger: <AlertTriangle className="h-5 w-5 text-[#E47777]" />,
-    accent: <HelpCircle className="h-5 w-5 text-[#D6B66D]" />,
-    primary: <CheckCircle2 className="h-5 w-5 text-[#54D6CF]" />,
+    accent: <HelpCircle className="h-5 w-5 text-[#E5B76D]" />,
+    primary: <CheckCircle2 className="h-5 w-5 text-[#DDBF61]" />,
   }[intent];
 
   const buttonVariant = {
@@ -55,21 +55,21 @@ export function ConfirmDialog({
           <div className="flex items-center gap-3">
             <div
               className={cn(
-                "flex h-9 w-9 shrink-0 items-center justify-center rounded-[4px] border",
+                "flex h-9 w-9 shrink-0 items-center justify-center border",
                 intent === "danger"
                   ? "border-[#E47777]/30 bg-[#E47777]/10"
                   : intent === "accent"
-                  ? "border-[#D6B66D]/30 bg-[#D6B66D]/10"
-                  : "border-[#54D6CF]/30 bg-[#54D6CF]/10"
+                  ? "border-[#E5B76D]/30 bg-[#E5B76D]/10"
+                  : "border-[#DDBF61]/30 bg-[#DDBF61]/10"
               )}
             >
               {icon}
             </div>
             <div>
-              <DialogTitle className="text-base font-bold text-[#F0F3F6]">
+              <DialogTitle className="text-base font-bold text-[#FCEEE3]">
                 {title}
               </DialogTitle>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#687887]">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#929290]">
                 Confirmation Required
               </span>
             </div>
@@ -77,7 +77,7 @@ export function ConfirmDialog({
         </DialogHeader>
 
         <div className="py-2 space-y-3">
-          <DialogDescription className="text-xs text-[#A1AFBC] leading-relaxed">
+          <DialogDescription className="text-xs text-[#C1B9AE] leading-relaxed">
             {description}
           </DialogDescription>
           {children}

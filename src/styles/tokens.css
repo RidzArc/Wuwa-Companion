@@ -1,15 +1,15 @@
 :root {
   /* Blueprint §2.2 Design Tokens */
-  --bg: #0d1117;
-  --surface: #151c25;
-  --surface-elevated: #1c2632;
-  --surface-hover: #263543;
-  --accent-primary: #54d6cf;
-  --accent-secondary: #d6b66d;
-  --text-primary: #f0f3f6;
-  --text-secondary: #a1afbc;
-  --text-muted: #687887;
-  --border: #2b3946;
+  --bg: #0f0f0e;
+  --surface: #1b1b19;
+  --surface-elevated: #242421;
+  --surface-hover: #30302b;
+  --accent-primary: #ddbf61;
+  --accent-secondary: #929290;
+  --text-primary: #fceee3;
+  --text-secondary: #c1b9ae;
+  --text-muted: #929290;
+  --border: #383832;
   --success: #70c99b;
   --warning: #e5b76d;
   --danger: #e47777;
@@ -27,8 +27,8 @@
   --sidebar-collapsed-width: 72px;
   --topbar-height: 64px;
   --content-padding: 24px;
-  --radius-card: 6px;
-  --radius-control: 4px;
+  --radius-card: 3px;
+  --radius-control: 2px;
   --density-card-padding: 16px;
   --density-row-height: 48px;
 }
@@ -41,10 +41,10 @@
 
 /* Accent themes */
 [data-accent="cyan"] {
-  --accent-primary: #54d6cf;
+  --accent-primary: #ddbf61;
 }
 [data-accent="gold"] {
-  --accent-primary: #d6b66d;
+  --accent-primary: #ddbf61;
 }
 [data-accent="violet"] {
   --accent-primary: #a87ffb;

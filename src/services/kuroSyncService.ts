@@ -38,6 +38,29 @@ async function readGuideJson(res: Response, fallbackMessage: string): Promise<an
 
 const PRODUCT_ID = "A1838";
 
+/**
+ * The Guide Server turned our token down: it expired, was revoked, or was never valid.
+ * The UI treats this differently from other errors: it clears the saved login and asks you to log in again.
+ */
+export class KuroAuthError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "KuroAuthError";
+  }
+}
+
+/** Builds the right error for a failed Guide Server call that was sent with our token. */
+function guideFailure(data: any, res: Response, fallback: string): Error {
+  const message: string = data?.message || fallback;
+  const rejected =
+    res.status === 401 ||
+    res.status === 403 ||
+    data?.code === 401 ||
+    data?.code === 403 ||
+    /token|unauthori[sz]ed|not logged|login (expired|required)|expired/i.test(message);
+  return rejected ? new KuroAuthError(message) : new Error(message);
+}
+
 const DEFAULT_ROSTER_CONCURRENCY = 4;
 const RETRY_DELAY_MS = 400;
 const RATE_LIMIT_BACKOFF_MS = 1200;
@@ -665,7 +688,7 @@ export const kuroSyncService = {
 
     const data = await readGuideJson(res, "Check the deployment.");
     if (data.code !== 200) {
-      throw new Error(data.message || "Failed to fetch player account list.");
+      throw guideFailure(data, res, "Failed to fetch player account list.");
     }
 
     return (data.data || []).filter((p: KuroPlayerRecord) => p.playerId !== null);
@@ -687,7 +710,7 @@ export const kuroSyncService = {
 
     const data = await readGuideJson(res, "Check the deployment.");
     if (data.code !== 200) {
-      throw new Error(data.message || "Failed to choose active player.");
+      throw guideFailure(data, res, "Failed to choose active player.");
     }
 
     return data.data?.profile;
@@ -706,7 +729,7 @@ export const kuroSyncService = {
 
     const data = await readGuideJson(res, "Check the deployment.");
     if (data.code !== 200) {
-      throw new Error(data.message || "Failed to fetch character roster.");
+      throw guideFailure(data, res, "Failed to fetch character roster.");
     }
 
     return data.data || [];
