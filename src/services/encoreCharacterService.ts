@@ -146,6 +146,12 @@ export function getEncoreCharacterName(detail: EncoreCharacterDetail | null | un
   return normalizeName(detail?.Name);
 }
 
+/** Synchronous cache lookup: the detail if this character was already fetched this session, otherwise null. */
+export function peekEncoreCharacterDetail(id: string | number | undefined): EncoreCharacterDetail | null {
+  if (id === undefined || id === null || id === "") return null;
+  return detailCache.get(String(id)) ?? null;
+}
+
 export async function getEncoreCharacterDetail(id: string | number): Promise<EncoreCharacterDetail | null> {
   const key = String(id);
   if (detailCache.has(key)) return detailCache.get(key)!;

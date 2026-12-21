@@ -17,7 +17,14 @@ export interface ResonatorEchoesTabProps {
   }[];
   totalEchoCost: number;
   kuroGuide?: KuroResonatorGuide;
+  /**
+   * Narrow layout for side panels: main echo and slot rows sit side by side
+   * and the Sonata set effect drops underneath instead of squeezing in as a column.
+   */
+  compact?: boolean;
 }
+
+const normStat = (s: string | undefined) => (s ?? "").toLowerCase().replace(/[^a-z0-9%]/g, "");
 
 export function ResonatorEchoesTab({
   resonator,
@@ -25,6 +32,7 @@ export function ResonatorEchoesTab({
   echoCatalogMap,
   activeSonataSynergies,
   kuroGuide,
+  compact = false,
 }: ResonatorEchoesTabProps) {
   const playerEcho = resonator?.kuroPlayerData?.echo;
   const hasPlayerEchoData = Boolean(playerEcho?.slots && playerEcho.slots.length > 0);
@@ -79,116 +87,141 @@ export function ResonatorEchoesTab({
   const recMainEchoIcon = kuroGuide?.echo?.mainEchoIcon;
   const recSonata = kuroGuide?.echo?.sonataSets?.[0];
 
+  // Layout classes: three columns normally, stacked sections when compact.
+  const gridCls = compact
+    ? "grid grid-cols-[112px_minmax(0,1fr)] items-start gap-x-5 gap-y-4 pt-1"
+    : "grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-1";
+  const leftCls = cn(
+    "flex flex-col items-center justify-center text-center",
+    compact ? "space-y-2" : "md:col-span-3 space-y-2.5"
+  );
+  const midCls = compact
+    ? "min-w-0 space-y-2"
+    : "md:col-span-5 space-y-2 border-y md:border-y-0 md:border-x border-[#383832] py-3 md:py-0 md:px-5";
+  const rightCls = compact
+    ? "col-span-2 space-y-3 border-t border-[#383832] pt-4"
+    : "md:col-span-4 space-y-3 md:pl-2";
+  const cardCls = cn("border border-[#383832] bg-[#1B1B19] shadow-xl space-y-4", compact ? "p-4" : "p-6");
+
   return (
     <div className="space-y-6">
       {/* SECTION 1: MY ECHOES */}
-      <div className="rounded-[10px] border border-[#3A3226] bg-[#161412] p-6 shadow-xl space-y-4">
+      <div className={cardCls}>
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-[#E8DFD1] tracking-wide">
+          <h3 className="text-base font-bold text-[#FCEEE3] tracking-wide">
             My Echoes
           </h3>
-          <span className="text-xs text-[#8C806F] font-mono">
+          <span className="text-xs text-[#929290] font-mono">
             {hasEquippedEchoes ? `COST ${myTotalCost}/12` : "Equipped: 0/5"}
           </span>
         </div>
 
         {!hasEquippedEchoes ? (
-          <div className="flex flex-col items-center justify-center py-10 px-4 text-center border border-dashed border-[#3A3226] rounded-[8px] bg-[#0F0D0B]/60 space-y-3">
-            <div className="h-14 w-14 rounded-full border border-[#4A3F31] bg-[#1C1814] flex items-center justify-center text-[#8C7A52]">
+          <div className="flex flex-col items-center justify-center py-10 px-4 text-center border border-dashed border-[#383832] bg-[#0f0f0e]/60 space-y-3">
+            <div className="h-14 w-14 border border-[#4A3F31] bg-[#1C1814] flex items-center justify-center text-[#8C7A52]">
               <Disc3 className="h-7 w-7 opacity-50" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-sm font-bold text-[#E8DFD1]">No Echoes Equipped</h4>
-              <p className="text-xs text-[#8C806F] max-w-md">
+              <h4 className="text-sm font-bold text-[#FCEEE3]">No Echoes Equipped</h4>
+              <p className="text-xs text-[#929290] max-w-md">
                 This Resonator currently has no Echoes equipped in-game. See the recommended build below for guidance.
               </p>
             </div>
           </div>
         ) : (
+          <div className={gridCls}>
+            {/* Left: Main Slot Echo Frame */}
+            <div className={leftCls}>
+              <span className="text-xs font-semibold text-[#FCEEE3]">
+                Main Slot Echo
+              </span>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-1">
-          {/* Left: Main Slot Echo Circle Frame */}
-          <div className="md:col-span-3 flex flex-col items-center justify-center text-center space-y-2.5">
-            <span className="text-xs font-semibold text-[#F0EDE8]">
-              Main Slot Echo
-            </span>
+              <div className="relative h-28 w-28 border-2 border-[#DDBF61] bg-[#0f0f0e] p-1.5 shadow-[0_0_20px_rgba(214,182,109,0.25)] flex items-center justify-center overflow-hidden">
+                <EchoImage
+                  name={myMainEchoName}
+                  iconUrl={myMainEchoIcon}
+                  cost={myMainEchoCost}
+                  className="h-full w-full object-contain filter drop-shadow-md"
+                />
+              </div>
 
-            <div className="relative h-28 w-28 rounded-full border-2 border-[#D6B66D] bg-[#0F0D0B] p-1.5 shadow-[0_0_20px_rgba(214,182,109,0.25)] flex items-center justify-center overflow-hidden">
-              <EchoImage
-                name={myMainEchoName}
-                iconUrl={myMainEchoIcon}
-                cost={myMainEchoCost}
-                className="h-full w-full object-contain filter drop-shadow-md"
-              />
-            </div>
-
-            <span className="text-xs font-bold text-[#F0EDE8] max-w-[140px] truncate">
-              {myMainEchoName}
-            </span>
-          </div>
-
-          {/* Middle: COST x/12 & 5 Slot Rows */}
-          <div className="md:col-span-5 space-y-2 border-y md:border-y-0 md:border-x border-[#2E281F] py-3 md:py-0 md:px-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="inline-block border border-[#85724B] bg-[#241F18] px-2.5 py-0.5 rounded text-[11px] font-mono font-bold text-[#D6B66D]">
-                COST {myTotalCost}/12
+              <span className={cn("text-xs font-bold text-[#FCEEE3] truncate", compact ? "max-w-[112px]" : "max-w-[140px]")}>
+                {myMainEchoName}
               </span>
             </div>
 
-            <div className="space-y-2 text-xs">
-              {mySlots.map((slot, idx) => (
-                <div key={idx} className="flex items-center justify-between text-xs font-medium text-[#E0D8CB] group">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#857866] text-[11px]">☰</span>
+            {/* Middle: COST x/12 & 5 Slot Rows */}
+            <div className={midCls}>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="inline-block border border-[#DDBF61] bg-[#241F18] px-2.5 py-0.5 text-[11px] font-mono font-bold text-[#DDBF61]">
+                  COST {myTotalCost}/12
+                </span>
+              </div>
 
-                    <span className={cn(
-                      "px-1.5 py-0.2 rounded text-[10px] font-mono font-bold",
-                      slot.level > 0 ? "bg-[#3A3225] text-[#D6B66D]" : "bg-[#25201A] text-[#8C806F]"
-                    )}>
-                      LV.{slot.level}
-                    </span>
+              <div className="space-y-2 text-xs">
+                {mySlots.map((slot, idx) => {
+                  // Ticked when this slot's main stat is the same as the recommended one for the same slot.
+                  // (Kuro's own `isFinished` flag is not used: it does not mean "matches the recommendation".)
+                  const recSlot = kuroGuide?.echo?.slots?.[idx];
+                  const matchesRecommended =
+                    Boolean(recSlot) && normStat(slot.mainStat) === normStat(recSlot?.mainStat);
+                  return (
+                  <div key={idx} className="flex items-center justify-between gap-2 text-xs font-medium text-[#E0D8CB] group">
+                    <div className="flex min-w-0 items-center gap-2">
+                      <span className="text-[#857866] text-[11px]">☰</span>
 
-                    <span className="border border-[#4A4031] bg-[#1F1B15] px-1 py-0.2 rounded text-[10px] font-mono text-[#D6B66D]">
-                      {slot.cost}
-                    </span>
+                      <span className={cn(
+                        "shrink-0 px-1.5 py-0.5 text-[10px] font-mono font-bold",
+                        slot.level > 0 ? "bg-[#3A3225] text-[#DDBF61]" : "bg-[#25201A] text-[#929290]"
+                      )}>
+                        LV.{slot.level}
+                      </span>
 
-                    <span className="text-[#F0EDE8]">
-                      | {slot.mainStat} | {slot.subStat}
-                    </span>
-                  </div>
+                      <span className="shrink-0 border border-[#383832] bg-[#1F1B15] px-1 py-0.5 text-[10px] font-mono text-[#DDBF61]">
+                        {slot.cost}
+                      </span>
 
-                  {slot.isFinished && (
-                    <div className="h-4 w-4 rounded-full border border-[#8C7A52] flex items-center justify-center text-[#D6B66D]">
-                      <Check className="h-2.5 w-2.5 stroke-[2.5]" />
+                      <span className="truncate text-[#FCEEE3]" title={`${slot.mainStat} | ${slot.subStat}`}>
+                        {slot.mainStat} | {slot.subStat}
+                      </span>
                     </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Right: Active Sonata Set Effects */}
-          <div className="md:col-span-4 space-y-3 md:pl-2">
-            <div className="flex items-center gap-2">
-              {displaySonataIcon ? (
-                <img src={displaySonataIcon} alt="" className="h-5 w-5 object-contain" />
-              ) : (
-                <div className="h-5 w-5 rounded-full border border-[#D6B66D] flex items-center justify-center text-[#D6B66D]">
-                  <Disc3 className="h-3 w-3" />
-                </div>
-              )}
-              <span className="text-sm font-bold text-[#F0EDE8]">
-                {displaySonataName}
-              </span>
+                    {matchesRecommended && (
+                      <div
+                        title="Main stat matches the recommendation"
+                        className="h-4 w-4 shrink-0 border border-[#8C7A52] flex items-center justify-center text-[#DDBF61]"
+                      >
+                        <Check className="h-2.5 w-2.5 stroke-[2.5]" />
+                      </div>
+                    )}
+                  </div>
+                  );
+                })}
+              </div>
             </div>
+
+            {/* Right / below: Active Sonata Set Effects */}
+            <div className={rightCls}>
+              <div className="flex items-center gap-2">
+                {displaySonataIcon ? (
+                  <img src={displaySonataIcon} alt="" className="h-5 w-5 object-contain" />
+                ) : (
+                  <div className="h-5 w-5 border border-[#DDBF61] flex items-center justify-center text-[#DDBF61]">
+                    <Disc3 className="h-3 w-3" />
+                  </div>
+                )}
+                <span className="text-sm font-bold text-[#FCEEE3]">
+                  {displaySonataName}
+                </span>
+              </div>
 
               {myPlayerSonata && myPlayerSonata.length > 0 ? (
                 myPlayerSonata.map((ss, idx) => (
                   <div key={idx} className="space-y-1 text-xs">
-                    <div className="font-bold text-[#F0EDE8]">
+                    <div className="font-bold text-[#FCEEE3]">
                       {ss.name}({ss.pieces}/{ss.pieces})
                     </div>
-                    <div className="text-[#A1AFBC] text-[11px] leading-relaxed">
+                    <div className="text-[#C1B9AE] text-[11px] leading-relaxed">
                       {ss.effect}
                     </div>
                   </div>
@@ -196,24 +229,24 @@ export function ResonatorEchoesTab({
               ) : primarySonata ? (
                 <>
                   <div className="space-y-1 text-xs">
-                    <div className="font-bold text-[#F0EDE8]">
+                    <div className="font-bold text-[#FCEEE3]">
                       {displaySonataName}(2/2)
                     </div>
-                    <div className="text-[#A1AFBC] text-[11px] leading-relaxed">
+                    <div className="text-[#C1B9AE] text-[11px] leading-relaxed">
                       {primarySonata.twoPieceEffect || "Set bonus (2-piece)"}
                     </div>
                   </div>
                   <div className="space-y-1 text-xs">
-                    <div className="font-bold text-[#F0EDE8]">
+                    <div className="font-bold text-[#FCEEE3]">
                       {displaySonataName}(5/5)
                     </div>
-                    <div className="text-[#A1AFBC] text-[11px] leading-relaxed">
+                    <div className="text-[#C1B9AE] text-[11px] leading-relaxed">
                       {primarySonata.fivePieceEffect || "Set bonus (5-piece)"}
                     </div>
                   </div>
                 </>
               ) : (
-                <div className="text-xs text-[#8C806F] italic">
+                <div className="text-xs text-[#929290] italic">
                   No Sonata Set bonus active
                 </div>
               )}
@@ -223,30 +256,30 @@ export function ResonatorEchoesTab({
       </div>
 
       {/* SECTION 2: RECOMMENDED ECHO */}
-      <div className="rounded-[10px] border border-[#3A3226] bg-[#161412] p-6 shadow-xl space-y-4">
-        <div className="flex items-center gap-2">
-          <span className="text-base font-bold text-[#E8DFD1]">
+      <div className={cardCls}>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-base font-bold text-[#FCEEE3]">
             Recomm. Echo
           </span>
-          <div className="h-4 w-4 rounded-full border border-[#8C7A52] flex items-center justify-center text-[#D6B66D]">
+          <div className="h-4 w-4 border border-[#8C7A52] flex items-center justify-center text-[#DDBF61]">
             <Check className="h-2.5 w-2.5 stroke-[2.5]" />
           </div>
-          <span className="text-xs text-[#8C806F] ml-1">
+          <span className="text-xs text-[#929290] ml-1">
             Consider equipping the following Echoes
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-1">
+        <div className={gridCls}>
           {/* Left: Recommended Main Slot Echo */}
-          <div className="md:col-span-3 flex flex-col items-center justify-center text-center space-y-2">
-            <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#D6B66D]/20 text-[#D6B66D] border border-[#D6B66D]/40">
+          <div className={leftCls}>
+            <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#DDBF61]/20 text-[#DDBF61] border border-[#DDBF61]/40">
               Recommended
             </span>
-            <span className="text-xs font-semibold text-[#F0EDE8]">
+            <span className="text-xs font-semibold text-[#FCEEE3]">
               Main Slot Echo
             </span>
 
-            <div className="relative h-28 w-28 rounded-full border-2 border-[#D6B66D] bg-[#0F0D0B] p-1.5 shadow-[0_0_20px_rgba(214,182,109,0.25)] flex items-center justify-center overflow-hidden">
+            <div className="relative h-28 w-28 border-2 border-[#DDBF61] bg-[#0f0f0e] p-1.5 shadow-[0_0_20px_rgba(214,182,109,0.25)] flex items-center justify-center overflow-hidden">
               <EchoImage
                 name={recMainEchoName}
                 iconUrl={recMainEchoIcon}
@@ -255,15 +288,15 @@ export function ResonatorEchoesTab({
               />
             </div>
 
-            <span className="text-xs font-bold text-[#F0EDE8] max-w-[140px] truncate">
+            <span className={cn("text-xs font-bold text-[#FCEEE3] truncate", compact ? "max-w-[112px]" : "max-w-[140px]")}>
               {recMainEchoName}
             </span>
           </div>
 
           {/* Middle: Recommended 5 Slots */}
-          <div className="md:col-span-5 space-y-2 border-y md:border-y-0 md:border-x border-[#2E281F] py-3 md:py-0 md:px-5">
+          <div className={midCls}>
             <div className="flex items-center gap-2 mb-2">
-              <span className="inline-block border border-[#85724B] bg-[#241F18] px-2.5 py-0.5 rounded text-[11px] font-mono font-bold text-[#D6B66D]">
+              <span className="inline-block border border-[#DDBF61] bg-[#241F18] px-2.5 py-0.5 text-[11px] font-mono font-bold text-[#DDBF61]">
                 COST 12/12
               </span>
             </div>
@@ -277,37 +310,37 @@ export function ResonatorEchoesTab({
                 { cost: 1, mainStat: "ATK%", secondaryStat: "HP" },
               ]).map((sl, idx) => (
                 <div key={idx} className="flex items-center gap-2 text-xs font-medium text-[#E0D8CB]">
-                  <span className="border border-[#4A4031] bg-[#1F1B15] px-1 py-0.2 rounded text-[10px] font-mono text-[#D6B66D]">
+                  <span className="shrink-0 border border-[#383832] bg-[#1F1B15] px-1 py-0.5 text-[10px] font-mono text-[#DDBF61]">
                     {sl.cost}
                   </span>
-                  <span className="text-[#F0EDE8]">
-                    | {sl.mainStat} | {sl.secondaryStat || "ATK"}
+                  <span className="min-w-0 truncate text-[#FCEEE3]" title={`${sl.mainStat} | ${sl.secondaryStat || "ATK"}`}>
+                    {sl.mainStat} | {sl.secondaryStat || "ATK"}
                   </span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right: Recommended Sonata Set */}
-          <div className="md:col-span-4 space-y-3 md:pl-2">
+          {/* Right / below: Recommended Sonata Set */}
+          <div className={rightCls}>
             <div className="flex items-center gap-2">
               {recSonata?.icon ? (
                 <img src={recSonata.icon} alt="" className="h-5 w-5 object-contain" />
               ) : (
-                <div className="h-5 w-5 rounded-full border border-[#D6B66D] flex items-center justify-center text-[#D6B66D]">
+                <div className="h-5 w-5 border border-[#DDBF61] flex items-center justify-center text-[#DDBF61]">
                   <Disc3 className="h-3 w-3" />
                 </div>
               )}
-              <span className="text-sm font-bold text-[#F0EDE8]">
+              <span className="text-sm font-bold text-[#FCEEE3]">
                 {recSonata?.name || displaySonataName}
               </span>
             </div>
 
             <div className="space-y-1 text-xs">
-              <div className="font-bold text-[#F0EDE8]">
+              <div className="font-bold text-[#FCEEE3]">
                 {recSonata?.name || displaySonataName}({recSonata?.pieces || 5}/{recSonata?.pieces || 5})
               </div>
-              <div className="text-[#A1AFBC] text-[11px] leading-relaxed">
+              <div className="text-[#C1B9AE] text-[11px] leading-relaxed">
                 {recSonata?.effect || primarySonata?.fivePieceEffect || "Set bonus"}
               </div>
             </div>

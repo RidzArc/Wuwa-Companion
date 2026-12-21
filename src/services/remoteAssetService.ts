@@ -10,12 +10,12 @@ const SECONDARY_API_BASE = "https://api.encore.moe/en";
 
 // Standard Official Round Element Badges from Encore CDN
 export const ELEMENT_REMOTE_ICONS: Record<ElementType, string> = {
-  Aero: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementRound/T_IconElementWind1_UI.webp",
-  Electro: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementRound/T_IconElementThunder1_UI.webp",
-  Havoc: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementRound/T_IconElementDark1_UI.webp",
-  Glacio: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementRound/T_IconElementIce1_UI.webp",
-  Spectro: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementRound/T_IconElementLight1_UI.webp",
-  Fusion: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElementRound/T_IconElementFire1_UI.webp",
+  Aero: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElement/T_IconElementWind2.webp",
+  Electro: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElement/T_IconElementThunder2.webp",
+  Havoc: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElement/T_IconElementDark2.webp",
+  Glacio: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElement/T_IconElementIce2.webp",
+  Spectro: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElement/T_IconElementLight2.webp",
+  Fusion: "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconElement/T_IconElementFire2.webp",
 };
 
 interface DynamicMediaCache {

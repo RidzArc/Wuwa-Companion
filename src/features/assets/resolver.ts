@@ -1,6 +1,7 @@
 import { assetsDb } from "@/data/db/assetsDb";
 import { generatePlaceholderSvg } from "./placeholder";
 import { remoteAssetService } from "@/services/remoteAssetService";
+import { assetKey, peekResolved, rememberResolved } from "./assetCache";
 import type { ElementType } from "@/domain/types";
 
 export type AssetSlot = "portrait" | "icon" | "cover" | "element";
@@ -14,7 +15,7 @@ export interface AssetResolution {
 // Memory cache for ObjectURLs created from IndexedDB blobs
 const objectUrlCache = new Map<string, string>();
 
-export async function resolveAssetUrl({
+async function resolveAssetUrlUncached({
   catalogId,
   kind,
   slot = "portrait",
@@ -98,4 +99,21 @@ export async function resolveAssetUrl({
     source: "placeholder",
     url: placeholderUrl,
   };
+}
+
+type ResolveParams = Parameters<typeof resolveAssetUrlUncached>[0];
+
+/** Synchronous lookup: returns the already-resolved URL, or null if not resolved yet. */
+export function peekAssetUrl(p: ResolveParams): AssetResolution | null {
+  return peekResolved(assetKey(p)) ?? null;
+}
+
+/** Resolves an asset URL, memoised in-memory so repeat mounts are instant. */
+export async function resolveAssetUrl(p: ResolveParams): Promise<AssetResolution> {
+  const key = assetKey(p);
+  const hit = peekResolved(key);
+  if (hit) return hit;
+  const res = await resolveAssetUrlUncached(p);
+  rememberResolved(key, res);
+  return res;
 }

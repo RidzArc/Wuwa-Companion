@@ -2,7 +2,6 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { AppLayout } from "@/layout/AppLayout";
 import { DashboardPage } from "@/pages/dashboard/DashboardPage";
 import { ResonatorsPage } from "@/pages/resonators/ResonatorsPage";
-import { ResonatorDetailPage } from "@/pages/resonators/ResonatorDetailPage";
 import { EchoesPage } from "@/pages/echoes/EchoesPage";
 import { WeaponsPage } from "@/pages/weapons/WeaponsPage";
 import { BuildsPage } from "@/pages/builds/BuildsPage";
@@ -11,7 +10,7 @@ import { BannersPage } from "@/pages/banners/BannersPage";
 import { TierListPage } from "@/pages/tier-list/TierListPage";
 import { TeamTierListPage } from "@/pages/tier-list/TeamTierListPage";
 import { ValueTierListPage } from "@/pages/tier-list/ValueTierListPage";
-import { GuidesPage } from "@/pages/guides/GuidesPage";
+import { AboutPage } from "@/pages/about/AboutPage";
 import { RootErrorBoundary } from "@/pages/common/RootErrorBoundary";
 
 export const router = createBrowserRouter([
@@ -25,12 +24,10 @@ export const router = createBrowserRouter([
         element: <DashboardPage />,
       },
       {
-        path: "resonators",
+        // Optional :id preselects a character in the stage page (links like /resonators/yangyang-xuanling).
+        // One route for both, so picking a character never remounts the page.
+        path: "resonators/:id?",
         element: <ResonatorsPage />,
-      },
-      {
-        path: "resonators/:id",
-        element: <ResonatorDetailPage />,
       },
       {
         path: "echoes",
@@ -65,10 +62,9 @@ export const router = createBrowserRouter([
         element: <ValueTierListPage />,
       },
       {
-        path: "guides",
-        element: <GuidesPage />,
+        path: "about",
+        element: <AboutPage />,
       },
-
       {
         path: "*",
         element: <Navigate to="/" replace />,

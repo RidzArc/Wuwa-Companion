@@ -4,9 +4,11 @@ import { router } from "./router";
 import { catalogRepo } from "@/data/repositories/catalogRepo";
 import { accountRepo } from "@/data/repositories/accountRepo";
 import { resonatorsRepo } from "@/data/repositories/resonatorsRepo";
+import { preloadCritical, startBackgroundPrefetch } from "@/features/assets/preloader";
 
 export function App() {
   const [ready, setReady] = useState(false);
+  const [progress, setProgress] = useState({ done: 0, total: 0 });
 
   useEffect(() => {
     // Seed initial master catalog, reconcile auto-build statuses & purge any legacy demo data
@@ -19,19 +21,38 @@ export function App() {
       .catch((err) => {
         console.error("Failed to initialize database:", err);
       })
+      .then(() => preloadCritical((p) => setProgress(p)))
+      .catch((err) => {
+        console.warn("Artwork preload skipped:", err);
+      })
       .finally(() => {
         setReady(true);
+        startBackgroundPrefetch();
       });
   }, []);
 
   if (!ready) {
     return (
-      <div className="min-h-screen bg-[#0D1117] flex items-center justify-center text-[#54D6CF]">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#54D6CF] border-t-transparent" />
-          <span className="text-xs font-mono uppercase tracking-wider text-[#A1AFBC]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--bg)]" role="status" aria-live="polite">
+        <div className="flex flex-col items-center gap-4">
+          {/* Site logo with a slow pulse while the database and artwork load. */}
+          <img src="/logo.svg" alt="" aria-hidden="true" width={72} height={72} draggable={false} className="h-[72px] w-[72px] animate-pulse" />
+          <span className="font-mono text-xs uppercase tracking-wider text-[#929290]">
             Initializing Solaris-3 Database...
           </span>
+          {progress.total > 0 && (
+            <div className="flex w-56 flex-col items-center gap-1.5">
+              <div className="h-px w-full bg-[#383832]">
+                <div
+                  className="h-px bg-[#ddbf61] transition-[width] duration-200 ease-out"
+                  style={{ width: `${Math.min(100, (progress.done / progress.total) * 100)}%` }}
+                />
+              </div>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#4f5551]">
+                Loading artwork {Math.min(progress.done, progress.total)} / {progress.total}
+              </span>
+            </div>
+          )}
         </div>
       </div>
     );

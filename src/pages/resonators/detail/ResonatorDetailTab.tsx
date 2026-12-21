@@ -10,6 +10,8 @@ interface ResonatorDetailTabProps {
   catalogItem: CharacterCatalogItem;
   encoreDetail: EncoreCharacterDetail | null;
   loading: boolean;
+  /** Hide the built-in portrait column (the Resonator stage already shows the character). */
+  hidePortrait?: boolean;
 }
 
 function stripHtml(value: unknown): string {
@@ -36,8 +38,6 @@ function stripHtml(value: unknown): string {
     .trim();
 }
 
-
-
 function toResourceUrl(path?: string): string | null {
   if (!path) return null;
   if (/^https?:\/\//i.test(path)) return path;
@@ -45,7 +45,7 @@ function toResourceUrl(path?: string): string | null {
   return `https://api-v2.encore.moe/resource${normalized.startsWith("/") ? normalized : `/${normalized}`}`;
 }
 
-export function ResonatorDetailTab({ catalogItem, encoreDetail, loading }: ResonatorDetailTabProps) {
+export function ResonatorDetailTab({ catalogItem, encoreDetail, loading, hidePortrait = false }: ResonatorDetailTabProps) {
   const name = getEncoreCharacterName(encoreDetail) || catalogItem.name;
   const skin = encoreDetail?.Skins?.[0];
 
@@ -97,60 +97,60 @@ export function ResonatorDetailTab({ catalogItem, encoreDetail, loading }: Reson
 
   if (loading) {
     return (
-      <Card className="border-[#2B3946] bg-[#151C25]">
-        <CardContent className="py-10 text-center text-sm text-[#A1AFBC]">Loading Encore.moe character details...</CardContent>
+      <Card className="border-[#383832] bg-[#1B1B19]">
+        <CardContent className="py-10 text-center text-sm text-[#C1B9AE]">Loading Encore.moe character details...</CardContent>
       </Card>
     );
   }
 
   if (!encoreDetail) {
     return (
-      <Card className="border-[#2B3946] bg-[#151C25]">
+      <Card className="border-[#383832] bg-[#1B1B19]">
         <CardContent className="py-10 text-center space-y-2">
-          <p className="text-sm text-[#F0F3F6] font-semibold">Detail data unavailable</p>
-          <p className="text-xs text-[#A1AFBC]">Could not load Encore.moe details for this resonator.</p>
-
+          <p className="text-sm text-[#FCEEE3] font-semibold">Detail data unavailable</p>
+          <p className="text-xs text-[#C1B9AE]">Could not load Encore.moe details for this resonator.</p>
         </CardContent>
       </Card>
     );
   }
 
   return (
-    <Card className="border-[#2B3946] bg-[#151C25] overflow-hidden">
+    <Card className="border-[#383832] bg-[#1B1B19] overflow-hidden">
       <CardContent className="p-0">
-        <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-0">
-          <div className="bg-[#0D1117] border-b lg:border-b-0 lg:border-r border-[#2B3946] p-0">
-            <div className="relative min-h-[420px] lg:min-h-[560px] h-full overflow-hidden flex items-center justify-center">
-              {portraitImage ? (
-                <img
-                  src={portraitImage}
-                  alt={name}
-                  className="block h-full w-full object-contain scale-[1.5] origin-center"
-                  loading="lazy"
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    const fallback = catalogItem.illustrationPictureUrl || catalogItem.cardPictureUrl || catalogItem.encoreHeadIcon || "";
-                    if (fallback && img.src !== fallback) img.src = fallback;
-                  }}
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center text-[#687887] text-sm">No portrait</div>
-              )}
+        <div className={hidePortrait ? "grid grid-cols-1 gap-0" : "grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-0"}>
+          {!hidePortrait && (
+            <div className="bg-[#0f0f0e] border-b lg:border-b-0 lg:border-r border-[#383832] p-0">
+              <div className="relative min-h-[420px] lg:min-h-[560px] h-full overflow-hidden flex items-center justify-center">
+                {portraitImage ? (
+                  <img
+                    src={portraitImage}
+                    alt={name}
+                    className="block h-full w-full object-contain"
+                    loading="lazy"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      const fallback = catalogItem.illustrationPictureUrl || catalogItem.cardPictureUrl || catalogItem.encoreHeadIcon || "";
+                      if (fallback && img.src !== fallback) img.src = fallback;
+                    }}
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-[#929290] text-sm">No portrait</div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="p-5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-2xl font-bold text-[#F0F3F6]">{name}</h2>
+                  <h2 className="text-2xl font-bold text-[#FCEEE3]">{name}</h2>
                   {encoreDetail.ElementIcon ? (
                     <img src={toResourceUrl(encoreDetail.ElementIcon) || ""} alt={encoreDetail.ElementName || "Element"} className="h-6 w-6 object-contain" loading="lazy" />
                   ) : null}
                 </div>
-                <p className="text-sm text-[#A1AFBC] leading-relaxed">{stripHtml(encoreDetail.Introduction) || "No introduction available."}</p>
+                <p className="text-sm text-[#C1B9AE] leading-relaxed">{stripHtml(encoreDetail.Introduction) || "No introduction available."}</p>
               </div>
-
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -160,12 +160,12 @@ export function ResonatorDetailTab({ catalogItem, encoreDetail, loading }: Reson
 
             {tags.length > 0 && (
               <div className="space-y-2 pt-1">
-                <p className="text-[11px] font-semibold text-[#A1AFBC] uppercase tracking-wide">Tags</p>
+                <p className="text-[11px] font-semibold text-[#C1B9AE] uppercase tracking-wide">Tags</p>
                 <div className="flex flex-wrap gap-2">
                   {tags.map((t, i) => (
-                    <div key={`${t.name}-${i}`} className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#2B3946] bg-[#0D1117] px-2 py-1">
+                    <div key={`${t.name}-${i}`} className="inline-flex items-center gap-1.5 border border-[#383832] bg-[#0f0f0e] px-2 py-1">
                       {t.icon ? <img src={t.icon} alt="" className="h-4 w-4 object-contain" loading="lazy" /> : null}
-                      <span className="text-[11px] text-[#DCE6F2]">{t.name}</span>
+                      <span className="text-[11px] text-[#FCEEE3]">{t.name}</span>
                     </div>
                   ))}
                 </div>
@@ -173,7 +173,7 @@ export function ResonatorDetailTab({ catalogItem, encoreDetail, loading }: Reson
             )}
 
             <div className="space-y-2 pt-1">
-              <p className="text-[11px] font-semibold text-[#A1AFBC] uppercase tracking-wide">Info</p>
+              <p className="text-[11px] font-semibold text-[#C1B9AE] uppercase tracking-wide">Info</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {(infoRows.length > 0 ? infoRows : [
                   { label: "Birthday", value: "-" },
@@ -182,9 +182,9 @@ export function ResonatorDetailTab({ catalogItem, encoreDetail, loading }: Reson
                   { label: "Affiliation", value: "-" },
                   { label: "Weapon Type", value: encoreDetail.WeaponTypeName || "-" },
                 ]).map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-2 rounded-[4px] border border-[#2B3946]/60 bg-[#0D1117] px-3 py-2">
-                    <span className="text-xs text-[#A1AFBC]">{row.label}</span>
-                    <span className="text-[11px] text-[#F0F3F6] text-right">{row.value}</span>
+                  <div key={row.label} className="flex items-center justify-between gap-2 border border-[#383832]/60 bg-[#0f0f0e] px-3 py-2">
+                    <span className="text-xs text-[#C1B9AE]">{row.label}</span>
+                    <span className="text-[11px] text-[#FCEEE3] text-right">{row.value}</span>
                   </div>
                 ))}
               </div>

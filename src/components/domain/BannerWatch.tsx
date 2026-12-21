@@ -1,71 +1,177 @@
-import { useState, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
-import {
-  Sparkles,
-  CheckCircle2,
-  Clock,
-  Sword,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Globe, Sword } from "lucide-react";
+import { m } from "motion/react";
 import { cn } from "@/lib/cn";
+import { TRANSITION, fadeUp, stagger } from "@/lib/motion";
 import { accountDb } from "@/data/db/accountDb";
-import { prydwenService } from "@/services/prydwenService";
-import { PhaseCountdownWidget } from "./PhaseCountdownWidget";
 import type { ResonatorRecord } from "@/data/db/accountDb";
+import { prydwenService, type CountdownResult } from "@/services/prydwenService";
+import { ELEMENT_COLOR } from "@/pages/resonators/stage/stageUtils";
+import type { ElementType } from "@/domain/types";
 import { AssetImage } from "./AssetImage";
 
-export function BannerWatch() {
-  const navigate = useNavigate();
-  const [checkRoster, setCheckRoster] = useState(false);
+function guidePath(characterId: string) {
+  return `/resonators/${characterId.replace(/^resonator:/, "")}`;
+}
 
-  // Dynamic Prydwen Banner dataset & active phase resolution
+/** Ticks once a second toward an end date. Returns null until the first tick or when there is no date. */
+function useCountdown(endIso: string | undefined): CountdownResult | null {
+  const [value, setValue] = useState<CountdownResult | null>(null);
+  useEffect(() => {
+    if (!endIso) {
+      setValue(null);
+      return;
+    }
+    const tick = () => setValue(prydwenService.calculateCountdown(endIso, false));
+    tick();
+    const timer = setInterval(tick, 1000);
+    return () => clearInterval(timer);
+  }, [endIso]);
+  return value;
+}
+
+function CountdownCells({ value }: { value: CountdownResult | null }) {
+  const cells = [
+    { label: "Days", n: value?.days },
+    { label: "Hours", n: value?.hours },
+    { label: "Min", n: value?.minutes },
+    { label: "Sec", n: value?.seconds },
+  ];
+  return (
+    <div className="grid grid-cols-4 divide-x divide-[#383832] border border-[#383832] bg-[#0f0f0e]">
+      {cells.map((c) => (
+        <div key={c.label} className="px-2 py-3 text-center">
+          {/* Keyed by the text: each change drops in from just above, like a tick. */}
+          <m.div
+            key={c.n === undefined ? "--" : String(c.n)}
+            initial={{ opacity: 0.25, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={TRANSITION.fast}
+            className="font-mono text-2xl font-semibold tabular-nums leading-none text-[#ddbf61]"
+          >
+            {c.n === undefined ? "--" : String(c.n).padStart(2, "0")}
+          </m.div>
+          <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.18em] text-[#929290]">{c.label}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** The weapon's own icon, or a plain sword mark when there is no image. */
+function WeaponIcon({ src, name }: { src?: string; name: string }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border border-[#383832] bg-[#0f0f0e] p-1">
+      {src && !failed ? (
+        <img
+          src={src}
+          alt={name}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-contain"
+        />
+      ) : (
+        <Sword className="h-4 w-4 text-[#ddbf61]" />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Where the face sits in teased splash art, as a percent of the image, plus how far to zoom in on it.
+ * Splash art is full artwork (often 16:9), so a plain crop misses the face. Names that are not listed here get a
+ * guess from the image shape: wide art has the character on the right, tall art has the face near the top.
+ */
+const FACE_FOCUS: Record<string, { x: number; y: number; z: number }> = {
+  anna: { x: 68, y: 36, z: 3.5 },
+  april: { x: 50, y: 21, z: 1.6 },
+};
+
+function FaceCrop({ src, name }: { src: string; name: string }) {
+  const [guess, setGuess] = useState<{ x: number; y: number; z: number } | null>(null);
+  const focus = FACE_FOCUS[name.toLowerCase()] ?? guess;
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      onLoad={(e) => {
+        const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+        setGuess(w > h ? { x: 68, y: 35, z: 3 } : { x: 50, y: 20, z: 1.6 });
+      }}
+      className="h-full w-full object-cover"
+      style={
+        focus
+          ? {
+              objectPosition: `${focus.x}% ${focus.y}%`,
+              transformOrigin: `${focus.x}% ${focus.y}%`,
+              transform: `scale(${focus.z})`,
+            }
+          : undefined
+      }
+    />
+  );
+}
+
+export function BannerWatch() {
   const banners = useMemo(() => prydwenService.getBanners(), []);
   const activePhaseInfo = useMemo(() => prydwenService.getActivePhaseData(), []);
   const currentPhase = activePhaseInfo.currentPhase;
   const isPhase2Active = activePhaseInfo.isPhase2Active;
+  const activeHash = isPhase2Active ? "#phase-2" : "#phase-1";
 
-  // Query actual player resonators from Dexie to check ownership
-  const ownedResonators = useLiveQuery<ResonatorRecord[]>(
-    () => accountDb.resonators.toArray(),
-    []
-  );
+  const region = useMemo(() => prydwenService.detectUserRegion(), []);
+  const countdown = useCountdown(currentPhase.regions?.[region]?.endDateIso);
 
+  const ownedResonators = useLiveQuery<ResonatorRecord[]>(() => accountDb.resonators.toArray(), []);
   const ownedMap = useMemo(() => {
     const map = new Map<string, ResonatorRecord>();
-    if (ownedResonators) {
-      for (const r of ownedResonators) {
-        if (r.owned) {
-          map.set(r.characterId, r);
-          map.set(r.characterId.toLowerCase(), r);
-        }
+    for (const r of ownedResonators ?? []) {
+      if (r.owned) {
+        map.set(r.characterId, r);
+        map.set(r.characterId.toLowerCase(), r);
       }
     }
     return map;
   }, [ownedResonators]);
 
-  // Dynamically resolve currently active 3 featured Resonators (Main + Reruns)
-  const featuredResonators = useMemo(() => {
+  // Weapon icons by weapon name. A Resonator's own data may not carry one, but the phase's weapon banner does.
+  const weaponIcons = useMemo(() => {
+    const map = new Map<string, string>();
+    const wb = currentPhase.weaponBanners;
+    if (wb) {
+      for (const w of [wb.featuredWeapon, ...wb.rerunWeapons]) {
+        if (w?.icon) map.set(w.name.toLowerCase(), w.icon);
+      }
+    }
+    return map;
+  }, [currentPhase]);
+
+  // The Resonators on the live banner: the main 5★ first, then the reruns.
+  const featured = useMemo(() => {
     const main = currentPhase.mainBanner;
     return [
       {
         id: "banner-main",
         characterId: main.characterId,
         name: main.name,
-        titleTag: `${main.isDebut ? "NEW DEBUT" : "FEATURED"} · ${main.element.toUpperCase()} ${main.weaponType.toUpperCase()}`,
-        element: main.element,
+        tag: main.isDebut ? "New debut" : "Featured",
+        element: main.element as ElementType,
         weaponType: main.weaponType,
-        rarity: main.rarity,
         fallbackImage: main.fallbackImage,
         signatureWeapon: main.signatureWeapon,
       },
-      ...currentPhase.rerunBanners.map((r, idx) => ({
-        id: `banner-rerun-${idx}`,
+      ...currentPhase.rerunBanners.map((r, i) => ({
+        id: `banner-rerun-${i}`,
         characterId: r.characterId,
         name: r.name,
-        titleTag: `RERUN · ${r.element.toUpperCase()} ${r.weaponType.toUpperCase()}`,
-        element: r.element,
+        tag: "Rerun",
+        element: r.element as ElementType,
         weaponType: r.weaponType,
-        rarity: r.rarity,
         fallbackImage: r.fallbackImage,
         signatureWeapon: r.signatureWeapon,
       })),
@@ -74,129 +180,89 @@ export function BannerWatch() {
 
   const fourStarsText = currentPhase.fourStars.map((r) => r.name).join(", ");
 
-  // Next upcoming convenes preview (Patch 4.0 if Phase 2 is active, or Phase 2 if Phase 1 is active)
+  // What comes after the live phase: the next phase, or the teased lineup.
   const nextPreview = useMemo(() => {
     if (isPhase2Active) {
       const upcoming = banners.upcomingBanners?.slice(0, 2) || [];
+      if (upcoming.length === 0) return null;
       return {
-        title: "PATCH 4.0 · TEASED",
-        names: upcoming.map((u) => u.name).join(" · ") || "Upcoming Convenes",
-        statusLabel: "Teased Lineup · View →",
-        targetHash: "#teased-banners",
+        eyebrow: "Patch 4.0 · Teased",
+        when: upcoming[0]?.expectedStart ?? "",
+        hash: "#teased-banners",
         items: upcoming.map((u) => ({
+          key: u.id,
           name: u.name,
-          image: u.image,
-          transformStyle: u.transformStyle,
+          image: u.image as string | undefined,
+          transformStyle: u.transformStyle as string | undefined,
+          characterId: undefined as string | undefined,
+          element: undefined as ElementType | undefined,
+          fallbackImage: undefined as string | undefined,
         })),
       };
     }
-
     if (banners.phase2) {
-      const p2Resonators = [
-        banners.phase2.mainBanner,
-        ...banners.phase2.rerunBanners,
-      ];
+      const p2 = [banners.phase2.mainBanner, ...banners.phase2.rerunBanners];
       return {
-        title: `v${banners.version} · PHASE 2`,
-        names: p2Resonators.map((r) => r.name).join(" · "),
-        statusLabel: `Starts ${banners.phase2.startDate} · View →`,
-        targetHash: "#phase-2",
-        items: p2Resonators.map((r) => ({
+        eyebrow: `Version ${banners.version} · Phase 2`,
+        when: `Starts ${banners.phase2.startDate}`,
+        hash: "#phase-2",
+        items: p2.map((r) => ({
+          key: r.characterId,
           name: r.name,
-          characterId: r.characterId,
-          element: r.element,
-          fallbackImage: r.fallbackImage,
+          image: undefined as string | undefined,
+          transformStyle: undefined as string | undefined,
+          characterId: r.characterId as string | undefined,
+          element: r.element as ElementType | undefined,
+          fallbackImage: r.fallbackImage as string | undefined,
         })),
       };
     }
-
     return null;
   }, [isPhase2Active, banners]);
 
-  const activeHash = isPhase2Active ? "#phase-2" : "#phase-1";
-
   return (
-    <section className="space-y-4">
-      {/* HEADER SECTION */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#54D6CF] font-mono">
-              Banner Watch
-            </span>
+    <section className="space-y-5">
+      {/* Heading */}
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-[#383832] pb-4">
+        <div>
+          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[#ddbf61]">
+            <span className="h-px w-5 bg-[#ddbf61]" />
+            Banner watch
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F0F3F6]">
-            Who is available right now.
-          </h2>
-          <p className="text-xs sm:text-sm text-[#A1AFBC] max-w-2xl">
-            Current banners and guide links, plus officially announced upcoming Resonators and dates.
+          <h2 className="text-2xl font-semibold tracking-tight text-[#fceee3] md:text-3xl">On the banners now</h2>
+          <p className="mt-1.5 text-xs text-[#929290]">
+            Version {currentPhase.version} {currentPhase.phase} · {currentPhase.startDate} to {currentPhase.endDate}
           </p>
         </div>
-
-        {/* Live Phase Countdown & Timezone Widget */}
-        <PhaseCountdownWidget
-          versionPhase={`${currentPhase.version} ${currentPhase.phase}`}
-          phaseTitle={`${currentPhase.phase.toUpperCase()} ENDS IN`}
-          endDateIso={currentPhase.regions?.asia?.endDateIso}
-          className="self-start sm:self-auto shrink-0"
-        />
+        <Link
+          to={`/banners${activeHash}`}
+          className="mb-1 inline-flex items-center gap-1.5 text-xs text-[#ddbf61] transition-colors hover:text-[#fceee3]"
+        >
+          All banners <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
       </div>
 
-      {/* MAIN TWO-PANEL GRID (Left: Available Now, Right: Looking Ahead) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* LEFT PANEL: AVAILABLE NOW (Featured Resonators) */}
-        <div className="lg:col-span-8 rounded-[10px] border border-[#2B3946] bg-gradient-to-b from-[#151C25] to-[#0D1117] p-5 shadow-lg flex flex-col justify-between space-y-5">
-          {/* Panel Header */}
-          <div className="flex items-center justify-between border-b border-[#2B3946]/50 pb-3">
-            <div
-              onClick={() => navigate(`/banners${activeHash}`)}
-              className="flex items-center gap-2 cursor-pointer hover:opacity-85 transition-opacity"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#54D6CF] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#54D6CF]" />
-              </span>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#54D6CF]">
-                Available Now
-              </span>
-              <span className="text-xs text-[#687887]">·</span>
-              <span className="text-xs font-semibold text-[#F0F3F6]">
-                Version {currentPhase.version} {currentPhase.phase}
-              </span>
-            </div>
-
-            <div
-              onClick={() => navigate(`/banners${activeHash}`)}
-              className="flex items-center gap-1.5 text-xs text-[#A1AFBC] font-mono cursor-pointer hover:text-[#54D6CF] transition-colors"
-            >
-              <Clock className="h-3.5 w-3.5 text-[#54D6CF]" />
-              <span>Ends {currentPhase.endDate}</span>
-            </div>
-          </div>
-
-          {/* 3 Character Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            {featuredResonators.map((char) => {
-              const ownedInst =
-                ownedMap.get(char.characterId) ||
-                ownedMap.get(`resonator:${char.name.toLowerCase()}`);
-              const isOwned = Boolean(ownedInst);
-
+      <m.div
+        variants={stagger(0.12)}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+        className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_340px]"
+      >
+        {/* Live banner */}
+        <m.div variants={fadeUp} className="border border-[#383832] bg-[#1b1b19]">
+          <m.div variants={stagger(0.08, 0.05)} className="grid grid-cols-1 gap-px bg-[#383832] sm:grid-cols-3">
+            {featured.map((char) => {
+              const ownedInst = ownedMap.get(char.characterId) || ownedMap.get(`resonator:${char.name.toLowerCase()}`);
+              const owned = Boolean(ownedInst);
+              const accent = ELEMENT_COLOR[char.element] ?? "#ddbf61";
               return (
-                <div
-                  key={char.id}
-                  onClick={() =>
-                    navigate(`/resonators/${char.characterId.replace(/^resonator:/, "")}`)
-                  }
-                  className={cn(
-                    "group relative flex flex-col rounded-[8px] border overflow-hidden transition-all duration-200 cursor-pointer select-none",
-                    checkRoster && isOwned
-                      ? "border-[#70C99B] bg-[#15231E]/80 shadow-[0_0_15px_rgba(112,201,155,0.2)]"
-                      : "border-[#2B3946] bg-[#151C25] hover:border-[#54D6CF]/70 hover:shadow-md"
-                  )}
+                <m.div key={char.id} variants={fadeUp} className="flex bg-[#1b1b19]">
+                <Link
+                  to={guidePath(char.characterId)}
+                  className="group flex w-full flex-col bg-[#1b1b19] transition-colors hover:bg-[#222220] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ddbf61]"
                 >
-                  {/* Portrait Media Frame */}
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0D1117]">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0f0f0e]">
                     <AssetImage
                       catalogId={char.characterId}
                       kind="resonator"
@@ -204,228 +270,132 @@ export function BannerWatch() {
                       itemName={char.name}
                       element={char.element}
                       fallbackUrl={char.fallbackImage}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                     />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f0f0e] via-[#0f0f0e]/20 to-transparent" />
 
-                    {/* Gradient Overlay for Text Readability */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0D1117] via-transparent to-transparent opacity-80" />
+                    <span
+                      className={cn(
+                        "absolute left-3 top-3 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider",
+                        char.tag === "Rerun" ? "border border-[#383832] bg-[#0f0f0e]/85 text-[#c1b9ae]" : "bg-[#ddbf61] text-[#0f0f0e]"
+                      )}
+                    >
+                      {char.tag}
+                    </span>
 
-                    {/* Roster Match Overlay Pill */}
-                    {checkRoster && (
-                      <div className="absolute top-2.5 right-2.5 z-10">
-                        {isOwned ? (
-                          <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#70C99B]/90 text-[#0D1117] text-[10px] font-extrabold shadow-sm backdrop-blur-xs">
-                            <CheckCircle2 className="h-3 w-3" />
-                            <span>In Roster{ownedInst?.level && ownedInst.level > 1 ? ` · Lv.${ownedInst.level}` : ""}</span>
-                          </div>
-                        ) : (
-                          <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0D1117]/85 border border-[#2B3946] text-[#A1AFBC] text-[10px] font-bold backdrop-blur-xs">
-                            <span>Not Owned</span>
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Character Info */}
-                  <div className="p-3 space-y-3 flex-1 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#D6B66D] font-mono block truncate">
-                        {char.titleTag}
+                    {owned ? (
+                      <span className="absolute right-3 top-3 inline-flex items-center gap-1 bg-[#70c99b] px-2 py-1 font-mono text-[10px] font-bold text-[#0f0f0e]">
+                        <Check className="h-3 w-3" strokeWidth={3} /> Owned
+                        {ownedInst?.level && ownedInst.level > 1 ? ` · Lv.${ownedInst.level}` : ""}
                       </span>
-                      <h4 className="text-base font-extrabold text-[#F0F3F6] group-hover:text-[#54D6CF] transition-colors truncate">
-                        {char.name}
-                      </h4>
-                    </div>
+                    ) : (
+                      <span className="absolute right-3 top-3 border border-[#383832] bg-[#0f0f0e]/85 px-2 py-1 font-mono text-[10px] text-[#929290]">
+                        Not owned
+                      </span>
+                    )}
 
-                    {/* Signature Weapon Pill */}
-                    <div className="rounded-[5px] border border-[#2B3946] bg-[#0D1117] p-2 flex items-center gap-2 group-hover:border-[#54D6CF]/40 transition-colors">
-                      <div className="h-7 w-7 rounded-[3px] bg-[#151C25] border border-[#2B3946] flex items-center justify-center overflow-hidden p-0.5 shrink-0">
-                        <Sword className="h-4 w-4 text-[#D6B66D]" />
+                    <div className="absolute inset-x-0 bottom-0 p-4">
+                      <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: accent }}>
+                        {char.element} · {char.weaponType}
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <span className="text-[8px] uppercase tracking-wider font-bold text-[#687887] block font-mono">
-                          Signature Weapon
-                        </span>
-                        <span className="text-[11px] font-bold text-[#F0F3F6] truncate block">
-                          {char.signatureWeapon.name}
-                        </span>
-                      </div>
+                      <h3 className="mt-0.5 truncate text-xl font-semibold leading-tight tracking-tight text-[#fceee3] transition-colors group-hover:text-[#ddbf61]">
+                        {char.name}
+                      </h3>
                     </div>
                   </div>
-                </div>
+
+                  <div className="flex items-center gap-3 border-t border-[#383832] px-4 py-3">
+                    <WeaponIcon
+                      src={char.signatureWeapon.icon ?? weaponIcons.get(char.signatureWeapon.name.toLowerCase())}
+                      name={char.signatureWeapon.name}
+                    />
+                    <div className="min-w-0">
+                      <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#929290]">Signature weapon</div>
+                      <div className="truncate text-xs font-semibold text-[#fceee3]">{char.signatureWeapon.name}</div>
+                    </div>
+                  </div>
+                </Link>
+                </m.div>
               );
             })}
+          </m.div>
+
+          <div className="space-y-1 border-t border-[#383832] px-4 py-3 text-[12px] leading-relaxed">
+            {currentPhase.announcementNotice && <p className="text-[#c1b9ae]">{currentPhase.announcementNotice}</p>}
+            {/* The notice often already lists the 4★ rate-ups; only repeat them when it does not. */}
+            {fourStarsText && !/rate-?ups?/i.test(currentPhase.announcementNotice ?? "") && (
+              <p className="text-[#929290]">
+                <span className="text-[#c1b9ae]">4★ rate-ups:</span> {fourStarsText}
+              </p>
+            )}
           </div>
+        </m.div>
 
-          {/* Bottom Action & Notice */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[#2B3946]/50">
-            <button
-              type="button"
-              onClick={() => setCheckRoster(!checkRoster)}
-              className={cn(
-                "inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-[6px] text-xs font-bold transition-all cursor-pointer shrink-0 shadow-sm",
-                checkRoster
-                  ? "bg-[#54D6CF] text-[#0D1117] hover:bg-[#48c0b9]"
-                  : "bg-[#1C2632] text-[#F0F3F6] border border-[#2B3946] hover:bg-[#253242] hover:border-[#54D6CF]/60"
-              )}
-            >
-              {checkRoster ? (
-                <>
-                  <CheckCircle2 className="h-4 w-4 text-[#0D1117]" />
-                  <span>Checking Active Roster</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="h-4 w-4 text-[#54D6CF]" />
-                  <span>Check against my roster</span>
-                </>
-              )}
-            </button>
-
-            <p className="text-[11px] text-[#A1AFBC] leading-relaxed">
-              <span className="text-[#F0F3F6] font-medium">{currentPhase.announcementNotice}</span>{" "}
-              <span className="text-[#8C7A52] font-medium">Four-star rate-ups: {fourStarsText}.</span>
-            </p>
-          </div>
-        </div>
-
-        {/* RIGHT PANEL: LOOKING AHEAD (What's Next) */}
-        <div className="lg:col-span-4 rounded-[10px] border border-[#2B3946] bg-gradient-to-b from-[#151C25] to-[#0D1117] p-5 shadow-lg flex flex-col justify-between space-y-4">
-          <div className="space-y-3">
-            {/* Panel Header */}
-            <div
-              onClick={() => navigate(`/banners${nextPreview?.targetHash || activeHash}`)}
-              className="border-b border-[#2B3946]/50 pb-3 cursor-pointer group/la flex items-center justify-between"
-            >
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#687887] font-mono block">
-                  Looking Ahead
-                </span>
-                <h3 className="text-base font-extrabold text-[#F0F3F6] group-hover/la:text-[#D6B66D] transition-colors">
-                  What's next
-                </h3>
-              </div>
-              <span className="text-[11px] text-[#D6B66D] font-mono font-bold hover:underline">
-                View Banners →
+        {/* Side: countdown + next */}
+        <m.div variants={stagger(0.1)} className="flex flex-col gap-5">
+          <m.div variants={fadeUp} className="border border-[#383832] bg-[#1b1b19] p-4">
+            <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#929290]">
+              <span>{currentPhase.phase} ends in</span>
+              <span className="inline-flex items-center gap-1 normal-case tracking-normal">
+                <Globe className="h-3 w-3" /> {region}
               </span>
             </div>
+            <CountdownCells value={countdown} />
+            <p className="mt-3 font-mono text-[11px] text-[#929290]">Ends {currentPhase.endDate}, server time</p>
+          </m.div>
 
-            {/* Description Paragraph */}
-            <p className="text-xs text-[#A1AFBC] leading-relaxed">
-              {isPhase2Active
-                ? `Version ${currentPhase.version} ${currentPhase.phase} is live through ${currentPhase.endDate} at 11:59, server time. ${
-                    banners.upcomingBanners?.length
-                      ? `Next up: Patch 4.0 teased lineup featuring ${banners.upcomingBanners
-                          .slice(0, 2)
-                          .map((u) => u.name)
-                          .join(" and ")}.`
-                      : ""
-                  }`
-                : `Version ${currentPhase.version} ${currentPhase.phase} runs through ${currentPhase.endDate} at 11:59, server time. ${banners.upcomingPreview?.description || ""}`}
-            </p>
-
-            {/* Phase Comparison Boxes */}
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              {/* Box 1: Currently Active Phase */}
-              <div
-                onClick={() => navigate(`/banners${activeHash}`)}
-                className="rounded-[6px] border border-[#54D6CF]/50 bg-[#111720] p-2.5 flex flex-col justify-between space-y-2 cursor-pointer hover:border-[#54D6CF] transition-colors group/p1"
-              >
-                <div className="flex -space-x-2 overflow-hidden py-1">
-                  {featuredResonators.map((ch, idx) => (
-                    <div
-                      key={idx}
-                      className="relative h-10 w-10 rounded-full border-2 border-[#111720] bg-[#1C2632] overflow-hidden shrink-0 shadow-sm"
-                    >
-                      <AssetImage
-                        catalogId={ch.characterId}
-                        kind="resonator"
-                        slot="portrait"
-                        itemName={ch.name}
-                        element={charToElement(ch.element)}
-                        fallbackUrl={ch.fallbackImage}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                  ))}
+          {nextPreview && (
+            <m.div variants={fadeUp} className="flex flex-1 flex-col">
+            <Link
+              to={`/banners${nextPreview.hash}`}
+              className="group flex flex-1 flex-col gap-4 border border-[#383832] bg-[#1b1b19] p-4 transition-colors hover:border-[#ddbf61]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ddbf61]"
+            >
+              <div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#929290]">Up next</div>
+                <div className="mt-1 text-base font-semibold text-[#fceee3] transition-colors group-hover:text-[#ddbf61]">
+                  {nextPreview.eyebrow}
                 </div>
-
-                <div className="space-y-0.5">
-                  <span className="text-[9px] font-bold uppercase tracking-wider text-[#54D6CF] font-mono block truncate">
-                    v{currentPhase.version} · {currentPhase.phase.toUpperCase()}
-                  </span>
-                  <span className="text-xs font-bold text-[#F0F3F6] group-hover/p1:text-[#54D6CF] transition-colors block truncate">
-                    {featuredResonators.map((r) => r.name).join(" · ")}
-                  </span>
-                  <span className="text-[10px] font-semibold text-[#54D6CF] block truncate">
-                    Active Now · View →
-                  </span>
-                </div>
+                {nextPreview.when && <div className="mt-0.5 font-mono text-[11px] text-[#e5b76d]">{nextPreview.when}</div>}
               </div>
 
-              {/* Box 2: Next Upcoming Phase / Teased Lineup */}
-              {nextPreview && (
-                <div
-                  onClick={() => navigate(`/banners${nextPreview.targetHash}`)}
-                  className="rounded-[6px] border border-[#2B3946] bg-[#111720] p-2.5 flex flex-col justify-between space-y-2 cursor-pointer hover:border-[#D6B66D]/70 transition-colors group/p2"
-                >
-                  <div className="flex -space-x-2 overflow-hidden py-1">
-                    {nextPreview.items.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="relative h-10 w-10 rounded-full border-2 border-[#111720] bg-[#1C2632] overflow-hidden shrink-0 shadow-sm"
-                      >
-                        {"image" in item && item.image ? (
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            className="h-full w-full object-cover"
-                            style={item.transformStyle ? { transform: item.transformStyle } : undefined}
-                          />
-                        ) : "characterId" in item && item.characterId ? (
-                          <AssetImage
-                            catalogId={item.characterId}
-                            kind="resonator"
-                            slot="portrait"
-                            itemName={item.name}
-                            element={item.element}
-                            fallbackUrl={item.fallbackImage}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
+              {/* The rows share the card's height, so the portraits and names grow to fill it with no empty gap. */}
+              <ul className="flex flex-1 flex-col gap-3">
+                {nextPreview.items.map((item) => (
+                  <li key={item.key} className="flex min-h-[88px] flex-1 items-stretch gap-4">
+                    <div className="relative w-28 shrink-0 overflow-hidden border border-[#383832] bg-[#242421] transition-colors group-hover:border-[#ddbf61]/40">
+                      {item.image ? (
+                        <FaceCrop src={item.image} name={item.name} />
+                      ) : item.characterId ? (
+                        <AssetImage
+                          catalogId={item.characterId}
+                          kind="resonator"
+                          slot="portrait"
+                          itemName={item.name}
+                          element={item.element}
+                          fallbackUrl={item.fallbackImage}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : null}
+                    </div>
+                    <span className="flex min-w-0 items-center text-xl font-semibold leading-tight tracking-tight text-[#fceee3]">
+                      <span className="truncate">{item.name}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
 
-                  <div className="space-y-0.5">
-                    <span className="text-[9px] font-bold uppercase tracking-wider text-[#D6B66D] font-mono block truncate">
-                      {nextPreview.title}
-                    </span>
-                    <span className="text-xs font-bold text-[#F0F3F6] group-hover/p2:text-[#D6B66D] transition-colors block truncate">
-                      {nextPreview.names}
-                    </span>
-                    <span className="text-[10px] font-semibold text-[#D6B66D] block truncate">
-                      {nextPreview.statusLabel}
-                    </span>
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#ddbf61]">
+                View <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+            </m.div>
+          )}
+        </m.div>
+      </m.div>
 
-          {/* Footer Notice */}
-          <div className="pt-2 border-t border-[#2B3946]/30">
-            <span className="text-[10px] text-[#687887] block leading-tight">
-              Source: Official Version {banners.version} Notice & Prydwen. Availability follows regional server rollout.
-            </span>
-          </div>
-        </div>
-      </div>
+      <p className="text-[11px] text-[#929290]">
+        Source: official Version {banners.version} notice and Prydwen. Availability follows each server's rollout.
+      </p>
     </section>
   );
-}
-
-function charToElement(el: string): any {
-  return el;
 }
