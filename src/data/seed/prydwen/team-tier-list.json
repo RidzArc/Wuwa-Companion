@@ -364,10 +364,10 @@
       "elementFocus": "Fusion",
       "synergyScore": 94,
       "optimalMode": "Tower of Adversity",
-      "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Aemeath on-field damage sequence.",
+      "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Aemeath on-field damage sequence.",
       "strengths": [
         "Optimized Fusion team synergy in Tower of Adversity",
-        "Effective dual-rotation burst with Lynae and Aemeath",
+        "Effective dual-rotation burst with Anna and Aemeath",
         "Reliable sustain & party damage amplification via Mornye"
       ],
       "slots": [
@@ -382,14 +382,20 @@
           "spares": []
         },
         {
-          "characterId": "resonator:lynae",
-          "name": "Lynae",
+          "characterId": "resonator:anna",
+          "name": "Anna",
           "element": "Spectro",
-          "weaponType": "Pistols",
+          "weaponType": "Sword",
           "role": "Sub DPS",
           "sequenceRecommendation": "S0",
-          "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
-          "spares": []
+          "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
+          "spares": [
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro"
+            }
+          ]
         },
         {
           "characterId": "resonator:mornye",
@@ -401,14 +407,9 @@
           "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
           "spares": [
             {
-              "characterId": "resonator:shorekeeper",
-              "name": "Shorekeeper",
-              "element": "Spectro"
-            },
-            {
-              "characterId": "resonator:verina",
-              "name": "Verina",
-              "element": "Spectro"
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion"
             }
           ]
         }
@@ -609,10 +610,10 @@
       "elementFocus": "Electro",
       "synergyScore": 94,
       "optimalMode": "Tower of Adversity",
-      "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Suoming on-field damage sequence.",
+      "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Suoming on-field damage sequence.",
       "strengths": [
         "Optimized Electro team synergy in Tower of Adversity",
-        "Effective dual-rotation burst with Lynae and Suoming",
+        "Effective dual-rotation burst with Anna and Suoming",
         "Reliable sustain & party damage amplification via Mornye"
       ],
       "slots": [
@@ -627,14 +628,19 @@
           "spares": []
         },
         {
-          "characterId": "resonator:lynae",
-          "name": "Lynae",
+          "characterId": "resonator:anna",
+          "name": "Anna",
           "element": "Spectro",
-          "weaponType": "Pistols",
+          "weaponType": "Sword",
           "role": "Sub DPS",
           "sequenceRecommendation": "S0",
-          "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+          "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
           "spares": [
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro"
+            },
             {
               "characterId": "resonator:sanhua",
               "name": "Sanhua",
@@ -1488,10 +1494,10 @@
       "elementFocus": "Havoc",
       "synergyScore": 74,
       "optimalMode": "Tower of Adversity",
-      "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Camellya on-field damage sequence.",
+      "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Camellya on-field damage sequence.",
       "strengths": [
         "Optimized Havoc team synergy in Tower of Adversity",
-        "Effective dual-rotation burst with Lynae and Camellya",
+        "Effective dual-rotation burst with Anna and Camellya",
         "Reliable sustain & party damage amplification via Mornye"
       ],
       "slots": [
@@ -1506,14 +1512,19 @@
           "spares": []
         },
         {
-          "characterId": "resonator:lynae",
-          "name": "Lynae",
+          "characterId": "resonator:anna",
+          "name": "Anna",
           "element": "Spectro",
-          "weaponType": "Pistols",
+          "weaponType": "Sword",
           "role": "Sub DPS",
           "sequenceRecommendation": "S0",
-          "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+          "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
           "spares": [
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro"
+            },
             {
               "characterId": "resonator:roccia",
               "name": "Roccia",

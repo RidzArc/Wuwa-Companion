@@ -157,18 +157,6 @@
   },
   "upcomingBanners": [
     {
-      "id": "upcoming-anna",
-      "name": "Anna",
-      "rarity": 5,
-      "isNew": true,
-      "expectedPatch": "PATCH 4.0 PHASE 1",
-      "expectedStart": "TBA",
-      "description": "Anna is the upcoming limited 5-star expected to debut in Patch 4.0 Phase 1. More information about Anna will be added as soon as it is announced.",
-      "featuredRateUp": "Anna",
-      "image": "https://cdn.prydwen.gg/images/ww/bannners/1795147244867-1f4b04ac3fbbe7b1ad3b39331035c3f9.webp",
-      "transformStyle": "translate(-65.9%, 52%) scale(4.6)"
-    },
-    {
       "id": "upcoming-april",
       "name": "April",
       "rarity": 5,
@@ -215,18 +203,6 @@
       "featuredRateUp": "Iya",
       "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981895105-035720e4de80512263b53d9c9b617028.webp",
       "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
-    },
-    {
-      "id": "upcoming-lucielle",
-      "name": "Lucille",
-      "rarity": 5,
-      "isNew": true,
-      "expectedPatch": "PATCH 4.0 PHASE 2",
-      "expectedStart": "TBA",
-      "description": "Lucille is the upcoming limited 5-star expected to debut in Patch 4.0 Phase 2. More information about Lucille will be added as soon as it is announced.",
-      "featuredRateUp": "Lucielle",
-      "image": "https://cdn.prydwen.gg/images/ww/bannners/1795147148353-b8e79a4a172b677e1440df9b06721b3a.webp",
-      "transformStyle": "translate(-73.4%, 22.8%) scale(4.6)"
     },
     {
       "id": "upcoming-simulsys",
