@@ -108,20 +108,20 @@ export function ResonatorDetailPage() {
  return {
  id: `preview:${catalogItem.id}`,
  characterId: catalogItem.id,
- level: 90,
- ascension: 6,
+ level: 0,
+ ascension: 0,
  sequence: 0,
  forteLevels: {
- normalAttack: 10,
- resonanceSkill: 10,
- resonanceLiberation: 10,
- forteCircuit: 10,
- introSkill: 10,
+ normalAttack: 0,
+ resonanceSkill: 0,
+ resonanceLiberation: 0,
+ forteCircuit: 0,
+ introSkill: 0,
  },
  owned: false,
  favorite: false,
  priority: 3,
- buildStatus: "Recommended",
+ buildStatus: "In Progress",
  source: "catalog",
  createdAt: 0,
  updatedAt: 0,
@@ -271,7 +271,7 @@ export function ResonatorDetailPage() {
  );
  }
 
- const level = effectiveResonator.level || 90;
+ const level = isOwned ? (effectiveResonator.level || 1) : 0;
  const sequence = effectiveResonator.sequence || 0;
 
  async function handleToggleFav() {
@@ -343,6 +343,8 @@ export function ResonatorDetailPage() {
  </span>
  <span>•</span>
  <span>Role: {catalogItem.roleTags.join(" / ")}</span>
+ {isOwned && (
+ <>
  <span>•</span>
  {/* Official Kuro Proficiency Rating Badge */}
  <span
@@ -356,6 +358,8 @@ export function ResonatorDetailPage() {
  <Award className="h-3.5 w-3.5" />
  <span>Proficiency: {proficiency.tier} ({proficiency.score}/100)</span>
  </span>
+ </>
+ )}
  </div>
  </div>
  </div>
@@ -368,7 +372,7 @@ export function ResonatorDetailPage() {
  Sequence
  </span>
  <div className="text-sm font-bold text-[#DDBF61] font-mono">
- S{sequence}
+ {isOwned ? `S${sequence}` : "—"}
  </div>
  </div>
 
@@ -377,8 +381,8 @@ export function ResonatorDetailPage() {
  <span className="text-[10px] font-bold text-[#929290] uppercase tracking-wider font-mono">
  Proficiency
  </span>
- <div className="text-sm font-bold font-mono" style={{ color: proficiency.color }}>
- {proficiency.grade} <span className="text-xs text-[#929290]">({proficiency.score})</span>
+ <div className="text-sm font-bold font-mono" style={{ color: isOwned ? proficiency.color : "#929290" }}>
+ {isOwned ? proficiency.grade : "—"} {isOwned && <span className="text-xs text-[#929290]">({proficiency.score})</span>}
  </div>
  </div>
 
@@ -397,7 +401,7 @@ export function ResonatorDetailPage() {
  <BuildStatusBadge status={effectiveResonator.buildStatus} />
  </button>
  ) : (
- <BuildStatusBadge status="Recommended" />
+ <span className="font-mono text-xs text-[#929290] py-1">Not owned</span>
  )}
  </div>
 

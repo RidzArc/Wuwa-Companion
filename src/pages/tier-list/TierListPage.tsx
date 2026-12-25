@@ -87,10 +87,10 @@ function CharacterTile({ character, owned }: { character: PrydwenTierCharacter; 
         <AssetImage
           catalogId={character.characterId}
           kind="resonator"
-          slot="portrait"
+          slot="icon"
           itemName={character.name}
           element={character.element}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
         {owned && (
           <div className="absolute left-1.5 top-1.5">
@@ -138,10 +138,10 @@ function CharacterRow({ character, owned }: { character: PrydwenTierCharacter; o
         <AssetImage
           catalogId={character.characterId}
           kind="resonator"
-          slot="portrait"
+          slot="icon"
           itemName={character.name}
           element={character.element}
-          className="h-full w-full object-contain"
+          className="h-full w-full object-cover"
         />
         <div className={cn("absolute inset-x-0 bottom-0 h-[2px]", character.rarity === 5 ? "bg-[#ddbf61]" : "bg-[#9b7bdb]")} />
       </div>

@@ -5,7 +5,7 @@
     "guideId": 14025,
     "guideTitle": "Sanhua All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 6017,
+    "likeCount": 6079,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -169,10 +169,16 @@
         },
         "spares": [
           {
-            "name": "Encore",
+            "name": "Brant",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/52f422d633124cf6e287e57dda5cb98f.png",
-            "roleGbId": "1203"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/12af3a43a139b880f2f538677170f066.png",
+            "roleGbId": "1206"
+          },
+          {
+            "name": "Cantarella",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c529907cec256dc427728b03f491b179.png",
+            "roleGbId": "1607"
           }
         ]
       },
@@ -247,7 +253,7 @@
     "guideId": 14029,
     "guideTitle": "Baizhi All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 1650,
+    "likeCount": 1670,
     "recommendedStats": [
       {
         "name": "Energy Regen",
@@ -409,33 +415,39 @@
     "teammates": [
       {
         "main": {
-          "name": "Carlotta",
+          "name": "Hiyuki",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
-          "roleGbId": "1107"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/cca7f28cb5e35e396e2f027394780b9a.png",
+          "roleGbId": "1108"
         },
         "spares": [
           {
-            "name": "Camellya",
+            "name": "Carlotta",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c4cb80b5c5cfe32ba1308f10dd509e1d.png",
-            "roleGbId": "1603"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
+            "roleGbId": "1107"
+          },
+          {
+            "name": "Jinhsi",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
+            "roleGbId": "1304"
           }
         ]
       },
       {
         "main": {
-          "name": "Zhezhi",
+          "name": "Lucilla",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c8f2296790674a0b95dd8b328a10f448.png",
-          "roleGbId": "1105"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/63f36b9a6b6602c22ac8055fbaa367b6/77e6b7f90219f64bba05731581f5090f.png",
+          "roleGbId": "1109"
         },
         "spares": [
           {
-            "name": "Sanhua",
-            "star": 4,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/016f91853740e75f2548041f7b86db3b.png",
-            "roleGbId": "1102"
+            "name": "Shorekeeper",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -494,7 +506,7 @@
     "guideId": 14129,
     "guideTitle": "Lingyang All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 1961,
+    "likeCount": 2037,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -747,7 +759,7 @@
     "guideId": 14024,
     "guideTitle": "Zhezhi All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 2676,
+    "likeCount": 2709,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -928,12 +940,6 @@
             "star": 5,
             "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
             "roleGbId": "1304"
-          },
-          {
-            "name": "Sanhua",
-            "star": 4,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/016f91853740e75f2548041f7b86db3b.png",
-            "roleGbId": "1102"
           }
         ]
       },
@@ -950,6 +956,12 @@
             "star": 5,
             "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/deb60fc64c2de8328301b889518f593f.png",
             "roleGbId": "1503"
+          },
+          {
+            "name": "Buling",
+            "star": 4,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/2fdb664642d57f6fe3a444c595821059.png",
+            "roleGbId": "1307"
           }
         ]
       }
@@ -1008,7 +1020,7 @@
     "guideId": 14057,
     "guideTitle": "Getting Started: Youhu Character Guide",
     "author": "Krow",
-    "likeCount": 178,
+    "likeCount": 196,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -1258,7 +1270,7 @@
     "guideId": 10010,
     "guideTitle": "Getting Started: Carlotta  Guide",
     "author": "Sidneymar",
-    "likeCount": 13551,
+    "likeCount": 13677,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -1511,7 +1523,7 @@
     "guideId": 14114,
     "guideTitle": "The Solemn Frost Blade, Hiyuki",
     "author": "Void Enigma",
-    "likeCount": 19189,
+    "likeCount": 20595,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -1764,7 +1776,7 @@
     "guideId": 14125,
     "guideTitle": "Photo Ready Lucilla",
     "author": "Void Enigma",
-    "likeCount": 4071,
+    "likeCount": 4302,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -1931,20 +1943,7 @@
           "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/cca7f28cb5e35e396e2f027394780b9a.png",
           "roleGbId": "1108"
         },
-        "spares": [
-          {
-            "name": "Sigrika",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/a3b0035d8d82501df8c7f8fd5591fb39.png",
-            "roleGbId": "1412"
-          },
-          {
-            "name": "Phrolova",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/246a6e7486ae99e97fb5f9f1e28bf5c2.png",
-            "roleGbId": "1608"
-          }
-        ]
+        "spares": []
       },
       {
         "main": {
@@ -1959,6 +1958,12 @@
             "star": 5,
             "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba81bbe33358b2f73201b58f51df43bb.png",
             "roleGbId": "1508"
+          },
+          {
+            "name": "Shorekeeper",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -2017,7 +2022,7 @@
     "guideId": 14130,
     "guideTitle": "Suisui : The Negative Status Support",
     "author": "Void Enigma",
-    "likeCount": 4088,
+    "likeCount": 4632,
     "recommendedStats": [
       {
         "name": "Energy Regen",
@@ -2254,7 +2259,7 @@
     "guideId": 14048,
     "guideTitle": "Chixia All-Round Build Guide ",
     "author": "WW Echoes",
-    "likeCount": 200,
+    "likeCount": 225,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -2429,10 +2434,10 @@
     "teammates": [
       {
         "main": {
-          "name": "Lumi",
-          "star": 4,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/16d26d0d0948c1242774840c50601c97.png",
-          "roleGbId": "1504"
+          "name": "Lupa",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/fe170cf89d5648970e857b721bb117f8.png",
+          "roleGbId": "1207"
         },
         "spares": [
           {
@@ -2520,7 +2525,7 @@
     "guideId": 14032,
     "guideTitle": "Encore All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 3121,
+    "likeCount": 3157,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -2762,7 +2767,7 @@
     "guideId": 14038,
     "guideTitle": "Mortefi All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 3410,
+    "likeCount": 3441,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -2931,10 +2936,16 @@
         },
         "spares": [
           {
-            "name": "Jinhsi",
+            "name": "Augusta",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
-            "roleGbId": "1304"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/359c1bbf33fa9be011924f70565f913c.png",
+            "roleGbId": "1306"
+          },
+          {
+            "name": "Jingran",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3b3c0d664435a2fa97373594dd68ba01/7ba64e1c268d88cf24c5e6e63f7449a3.png",
+            "roleGbId": "1212"
           }
         ]
       },
@@ -3009,7 +3020,7 @@
     "guideId": 14036,
     "guideTitle": "Changli All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 7665,
+    "likeCount": 7805,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -3178,32 +3189,32 @@
         },
         "spares": [
           {
-            "name": "Jinhsi",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
-            "roleGbId": "1304"
+            "name": "Sanhua",
+            "star": 4,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/016f91853740e75f2548041f7b86db3b.png",
+            "roleGbId": "1102"
           },
           {
-            "name": "Xiangli Yao",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/1395ae6839b12de38062b75d2fd9d25f.png",
-            "roleGbId": "1305"
+            "name": "Yangyang",
+            "star": 4,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/87d919a165e38fd43355d8bbec5a3e2e.png",
+            "roleGbId": "1402"
           }
         ]
       },
       {
         "main": {
-          "name": "Shorekeeper",
+          "name": "Lupa",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-          "roleGbId": "1505"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/fe170cf89d5648970e857b721bb117f8.png",
+          "roleGbId": "1207"
         },
         "spares": [
           {
-            "name": "Verina",
+            "name": "Shorekeeper",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/deb60fc64c2de8328301b889518f593f.png",
-            "roleGbId": "1503"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -3262,7 +3273,7 @@
     "guideId": 14020,
     "guideTitle": "Brant All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 8768,
+    "likeCount": 9049,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -3451,17 +3462,17 @@
       },
       {
         "main": {
-          "name": "Shorekeeper",
+          "name": "Lupa",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-          "roleGbId": "1505"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/fe170cf89d5648970e857b721bb117f8.png",
+          "roleGbId": "1207"
         },
         "spares": [
           {
-            "name": "Verina",
+            "name": "Shorekeeper",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/deb60fc64c2de8328301b889518f593f.png",
-            "roleGbId": "1503"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -3520,7 +3531,7 @@
     "guideId": 14073,
     "guideTitle": "Lupa All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 9696,
+    "likeCount": 9775,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -3538,9 +3549,9 @@
         "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/4d91bbee2d5d5a90f1aa1758ecaf9d18.png"
       },
       {
-        "name": "Energy Regen",
-        "target": "130.0%",
-        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/90b1c8a1d3c8d4d6065aee893213bab5.png"
+        "name": "HP",
+        "target": "16472",
+        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/961bc952d610d18cb0a655a05a24bab9.png"
       }
     ],
     "echo": {
@@ -3666,20 +3677,20 @@
       },
       "alternatives": [
         {
-          "name": "Lustrous Razor",
-          "star": 5,
-          "weaponType": "Broadblade",
-          "effectName": "Stormy Resolution",
-          "effectDescription": "Increases Energy Regen by (12.8%/16%/19.2%/22.4%/25.6%). When Resonance Skill is cast, Resonance Liberation DMG Bonus is increased by (7%/8.75%/10.5%/12.25%/14%), stacking up to (3/3/3/3/3) times. This effect lasts for (12/12/12/12/12)s.",
-          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/e817055c0c4b2f4af9c401a382ec21fe.png"
-        },
-        {
           "name": "Autumntrace",
           "star": 4,
           "weaponType": "Broadblade",
           "effectName": "Edge Direction",
           "effectDescription": "Increases ATK by (4%/6.2%/8.4%/10.6%/12.8%) upon dealing Basic Attack DMG or Heavy Attack DMG, stacking up to (5/5/5/5/5) time(s). This effect lasts for (7/7/7/7/7)s and can be triggered (1/1/1/1/1) time(s) every (1/1/1/1/1)s.",
           "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/f75e4945de73bc96530fe2ab78a5fe16.png"
+        },
+        {
+          "name": "Lustrous Razor",
+          "star": 5,
+          "weaponType": "Broadblade",
+          "effectName": "Stormy Resolution",
+          "effectDescription": "Increases Energy Regen by (12.8%/16%/19.2%/22.4%/25.6%). When Resonance Skill is cast, Resonance Liberation DMG Bonus is increased by (7%/8.75%/10.5%/12.25%/14%), stacking up to (3/3/3/3/3) times. This effect lasts for (12/12/12/12/12)s.",
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/e817055c0c4b2f4af9c401a382ec21fe.png"
         }
       ],
       "analysisHtml": "<p>Priority: Wildfire Mark &gt; Lustrous Razor &gt; Autumntrace.<br>● Wildfire Mark: Lupa's BIS 5-star weapon. Substat boosts Crit. DMG and overall ATK. Its passive increases Resonance Liberation DMG and buffs teamwide Fusion DMG, perfect synergy.<br>● Lustrous Razor: High ATK boost and enhanced Energy Regen and Resonance Liberation DMG, well-suited for Lupa's damage output style.<br>● Autumntrace: Grants both Crit. Rate and ATK bonus, making it a solid alternative.</p>"
@@ -3772,7 +3783,7 @@
     "guideId": 14103,
     "guideTitle": "Demonic Hellfire: Galbrena Guide",
     "author": "Void Enigma",
-    "likeCount": 17408,
+    "likeCount": 17561,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -3851,59 +3862,59 @@
           "type": "Forte Circuit",
           "recommendLevel": 10,
           "description": "Threshold State\nBy default, Galbrena is in \"Threshold State\", and in this state, she accumulates \"Afterflame\" and \"Sinflame\".\n\nDemon Hypostasis\nWhile in \"Demon Hypostasis\", Basic Attack, Heavy Attack - Volley of Death, Mid-air Attack - Ashfall Barrage, Dodge Counter - Blood for Blood, and Resonance Skill - Encroach are replaced with Basic Attack - Seraphic Execution, Heavy Attack - Flamewing Verdict, Mid-air Attack - Hellsent Barrage, Dodge Counter - Purgatory Scourge, and Resonance Skill - Ravage, which consume \"Purging Flame\" on hit.\nWhile in \"Demon Hypostasis\", every point of \"Afterflame\" increases the DMG of Basic Attack - Seraphic Execution, Heavy Attack - Flamewing Verdict, Mid-air Attack - Hellsent Barrage, Resonance Skill - Ravage, and Dodge Counter - Purgatory Scourge by 1.5%, up to 60%, which is removed upon exiting \"Demon Hypostasis\".\nWhen \"Purging Flame\" depletes or after staying in \"Demon Hypostasis\" for over 50s, \"Demon Hypostasis\" ends automatically.\n\nBasic Attack - Seraphic Execution\nPerform up to 5 consecutive attacks, dealing Fusion DMG. Consume \"Purging Flame\" on hit. Stage 1 to 3 DMG are considered Heavy Attack DMG, and Stage 4 & 5 DMG Echo Skill DMG.\nNormal Attack after casting Basic Attack - Seraphic Execution Stage 5 to cast Basic Attack - Seraphic Execution Stage 3.\n\nHeavy Attack - Flamewing Verdict\nConsume STA to attack the target and perform up to 3 consecutive attacks, dealing Fusion DMG. Consume \"Purging Flame\" on hit. Stage 3 DMG is considered Echo Skill DMG.\nNormal Attack after casting Heavy Attack - Flamewing Verdict Stage 1 to cast Basic Attack - Seraphic Execution Stage 2. \nNormal Attack after casting Heavy Attack - Flamewing Verdict Stage 2 & 3 to cast Basic Attack - Seraphic Execution Stage 3. \n\nMid-air Attack - Hellsent Barrage\nWhile in mid-air, Normal Attack to consume STA to perform aerial attacks, dealing Fusion DMG, considered Heavy Attack DMG. Consume \"Purging Flame\" on hit.\nWhile in mid-air, hold Normal Attack to continuously consume STA to launch a barrage of shots at targets, dealing Fusion DMG, considered Heavy Attack DMG. Consume \"Purging Flame\" on hit. If Galbrena does not land when interrupted during the barrage, she cannot immediately cast this skill again. Release Normal Attack during the barrage to cast Plunging Attack. \nNormal Attack after the Plunging Attack to cast Basic Attack - Seraphic Execution Stage 3. \n\nDodge Counter - Purgatory Scourge\nNormal Attack right after a successful Dodge to attack the target, dealing Fusion DMG, considered Heavy Attack DMG.\nNormal Attack right after casting this skill to cast Basic Attack - Seraphic Execution Stage 4.\n\nResonance Skill - Ravage\nDash forward and leap into the air. Flip backward upon hitting the target, dealing Fusion DMG, considered Heavy Attack DMG. Consume \"Purging Flame\" on hit. Resonance Skill - Ravage and Resonance Skill - Encroach share a cooldown.\n\nHellstride\nDodge on the ground while casting Galbrena's own skills to cast Hellstride to deal a fixed amount of Fusion DMG, considered Basic Attack DMG that does not bear any effect from DMG buffs. Hellstride can trigger successful Dodges. Hellstride cannot be cast consecutively.\nCasting this skill does not reset the attack cycles within a short period of time.\n\nBurning Drive\nCasting Intro Skill, Hellstride, Normal Attack - Seraphic Execution Basic Attack Stage 4, Resonance Skill - Encroach, Resonance Skill - Ascent of Malice, and Resonance Skill - Ravage increases Galbrena's resistance to interruptions and ATK by 20% for 4s.\n\nAfterflame\nGalbrena can hold up to 40 points of \"Afterflame\".\nWhile in \"Threshold State\", Galbrena recovers 8 points of \"Afterflame\" when Resonators in the nearby team cast Echo Skill. Echoes with the same name can only trigger this effect once. This effect resets when Galbrena exits \"Demon Hypostasis\".\nAll \"Afterflame\" is removed upon exiting \"Demon Hypostasis\".\n\nSinflame\nGalbrena can hold up to 100 points of \"Sinflame\".\nWhile in \"Threshold State\", hitting an enemy with Basic Attack, Heavy Attack - Volley of Death, Mid-air Attack - Ashfall Barrage, Resonance Skill - Encroach, and Intro Skill - Hellflare Overload recovers \"Sinflame\".",
-          "icon": "https://guide-res.aki-game.net/introduction/material/be96a274e9fae1a8720d39b897630ac8/ee411e4e24077f9fdd7e14751451aa27.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/ee411e4e24077f9fdd7e14751451aa27.png"
         },
         {
           "name": "Hellfire Absolution",
           "type": "Resonance Liberation",
           "recommendLevel": 10,
-          "description": "Attack the target and deal Fusion DMG, considered Echo Skill DMG. Gain 85% DMG Multiplier increase for Basic Attack - Seraphic Execution, Heavy Attack - Flamewing Verdict, Mid-air Attack - Hellsent Barrage, and Dodge Counter - Purgatory Scourge while in \"Demon Hypostasis\" for 14s.\nNormal Attack after casting Resonance Liberation to cast Basic Atttack Stage 2. While in \"Demon Hypostasis\", cast Basic Attack - Seraphic Execution Stage 2 instead.\nCan be cast in mid-air close to the ground.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/605ac3f9a80ecbc412447b96e97c35d6/44726a4edc04980679424faf402d237b.png"
+          "description": "Attack the target and deal Fusion DMG, considered Echo Skill DMG. Gain 85% DMG Multiplier increase for Basic Attack - Seraphic Execution, Heavy Attack - Flamewing Verdict, Mid-air Attack - Hellsent Barrage, and Dodge Counter - Purgatory Scourge for 14s while in \"Demon Hypostasis\".\nNormal Attack after casting Resonance Liberation to cast Basic Atttack Stage 2. While in \"Demon Hypostasis\", cast Basic Attack - Seraphic Execution Stage 2 instead.\nCan be cast in mid-air close to the ground.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/44726a4edc04980679424faf402d237b.png"
         },
         {
           "name": "Edge Transcended",
           "type": "Resonance Skill",
           "recommendLevel": 8,
-          "description": "Resonance Skill - Encroach\nDash forward and leap in to the air. Flip backward upon hitting the target, dealing Fusion DMG, considered Heavy Attack DMG.\n\n\nResonance Skill - Ascent of Malice\nUpon reaching 100 points of \"Sinflame\", Resonance Skill is replaced with Resonance Skill - Ascent of Malice.\nSlash at enemies with her wings, dealing Fusion DMG, considered Heavy Attack DMG. Upon casting this skill:\n- Galbrena enters \"Demon Hypostasis\".\n- \"Sinflame\" is converted into an equivalent amount of \"Purging Flame\".\n- Can be followed by Basic Attack - Seraphic Execution Stage 2.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/605ac3f9a80ecbc412447b96e97c35d6/09e65a5ed573b5db7611d5e7b2095585.png"
+          "description": "Resonance Skill - Encroach\nDash forward and leap into the air. Flip backward upon hitting the target, dealing Fusion DMG, considered Heavy Attack DMG.\n\nResonance Skill - Ascent of Malice\nUpon reaching 100 points of \"Sinflame\", Resonance Skill is replaced with Resonance Skill - Ascent of Malice.\nSlash at enemies with her wings, dealing Fusion DMG, considered Heavy Attack DMG. Upon casting this skill:\n- Galbrena enters \"Demon Hypostasis\".\n- \"Sinflame\" is converted into an equivalent amount of \"Purging Flame\".\n- Can be followed by Basic Attack - Seraphic Execution Stage 2.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/09e65a5ed573b5db7611d5e7b2095585.png"
         },
         {
           "name": "Slayer's Trigger",
           "type": "Normal Attack",
           "recommendLevel": 8,
-          "description": "Basic Attack\nPerform up to 4 consecutive attacks, dealing Fusion DMG. Basic Attack Stage 1 to 3 DMG are considered as Heavy Attack DMG, and Basic Attack Stage 4 DMG as Echo Skill DMG.\nNormal Attack right after performing Basic Attack Stage 4 to perform Basic Attack Stage 2.\n\nHeavy Attack - Volley of Death\nConsume STA to attack the target and perform up to 3 consecutive attacks, dealing Fusion DMG. Stage 3 DMG is considered as Echo Skill DMG.\nNormal Attack right after performing Heavy Attack - Volley of Death Stage 1 to perform Basic Attack Stage 2. Normal Attack right after casting Heavy Attack - Volley of Death Stage 2 or 3 to perform Basic Attack Stage 3.\n\nMid-air Attack - Ashfall Barrage\nWhile in mid-air, Normal Attack to consume STA to perform a Plunging Attack, dealing Fusion DMG, considered as Heavy Attack DMG.\nWhile in mid-air, hold Normal Attack to continuously consume STA to launch a barrage of shots at targets below, dealing Fusion DMG, considered as Heavy Attack DMG. If Galbrena does not land when interrupted during the barrage, she cannot immediately cast this skill again. Release Normal Attack during the barrage to cast Plunging Attack.\nNormal Attack right after casting Plunging Attack to cast Basic Attack Stage 3.\n\nDodge Counter - Blood for Blood\nNormal Attack right after a successful Dodge to attack the target, dealing Fusion DMG, considered as Heavy Attack DMG.\nNormal Attack right after casting this skill to cast Basic Attack Stage 4.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/605ac3f9a80ecbc412447b96e97c35d6/254c3ff1d77703393280ec508ca4c0b4.png"
+          "description": "Basic Attack\nPerform up to 4 consecutive attacks, dealing Fusion DMG. Basic Attack Stage 1 to 3 DMG are considered as Heavy Attack DMG, and Basic Attack Stage 4 DMG as Echo Skill DMG.\nNormal Attack right after performing Basic Attack Stage 4 to perform Basic Attack Stage 2.\n\nHeavy Attack - Volley of Death\nConsume STA to attack the target and perform up to 3 consecutive attacks, dealing Fusion DMG. Stage 3 DMG is considered as Echo Skill DMG.\nNormal Attack right after performing Heavy Attack - Volley of Death Stage 1 to perform Basic Attack Stage 2. Normal Attack right after performing Heavy Attack - Volley of Death Stage 2 or 3 to perform Basic Attack Stage 3.\n\nMid-air Attack - Ashfall Barrage\nWhile in mid-air, Normal Attack to consume STA to perform a Plunging Attack, dealing Fusion DMG, considered as Heavy Attack DMG.\nWhile in mid-air, hold Normal Attack to continuously consume STA to launch a barrage of shots at targets below, dealing Fusion DMG, considered as Heavy Attack DMG. If Galbrena does not land when interrupted during the barrage, she cannot immediately cast this skill again. Release Normal Attack during the barrage to cast Plunging Attack.\nNormal Attack right after casting Plunging Attack to cast Basic Attack Stage 3.\n\nDodge Counter - Blood for Blood\nNormal Attack right after a successful Dodge to attack the target, dealing Fusion DMG, considered as Heavy Attack DMG.\nNormal Attack right after casting this skill to cast Basic Attack Stage 4.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/254c3ff1d77703393280ec508ca4c0b4.png"
         },
         {
           "name": "Hellflare Overload",
           "type": "Intro Skill",
           "recommendLevel": 8,
-          "description": "Attack the target and deal Fusion DMG.\nHold Normal Attack after casting this skill to cast Heavy Attack - Volley of Death Stage 2. While in \"Demon Hypostasis\", cast Heavy Attack - Volley of Death Stage 2 instead.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/605ac3f9a80ecbc412447b96e97c35d6/634c6e87fb61f310d86ecf81ef4a605f.png"
+          "description": "Attack the target and deal Fusion DMG.\nHold Normal Attack after casting this skill to cast Heavy Attack - Volley of Death Stage 2. While in \"Demon Hypostasis\", cast Heavy Attack - Flamewing Verdict Stage 2 instead.\nNormal Attack right after casting this skill to perform Basic Attack Stage 2, which is replaced with Basic Attack - Seraphic Execution Stage 2 if Galbrena is in \"Demon Hypostasis\".",
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/634c6e87fb61f310d86ecf81ef4a605f.png"
         }
       ],
       "fixedSkills": [
         {
           "name": "Oathbound Hunt",
           "type": "Inherent Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/be96a274e9fae1a8720d39b897630ac8/695bc86af81e4da9def23ddef7a27bef.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/695bc86af81e4da9def23ddef7a27bef.png"
         },
         {
           "name": "Sin Feaster",
           "type": "Inherent Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/605ac3f9a80ecbc412447b96e97c35d6/4c748840afb652fd8e64771a81c3c55e.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/4c748840afb652fd8e64771a81c3c55e.png"
         }
       ],
       "keynoteSkills": [
         {
           "name": "Ashen Pursuit",
           "type": "Outro Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/605ac3f9a80ecbc412447b96e97c35d6/8dafd625a6a25884eda46f2b2d83695d.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/8dafd625a6a25884eda46f2b2d83695d.png"
         },
         {
           "name": "Tune Break: Pistols",
           "type": "Tune Break",
-          "icon": "https://guide-res.aki-game.net/introduction/material/608d53b238ae71dc1f063294bdc640b7/0627f15a8f16470b2def2fed03d4654a.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/0895a06b7ed53ddde6b4aa215825d13b/0627f15a8f16470b2def2fed03d4654a.png"
         }
       ]
     },
@@ -3950,12 +3961,6 @@
             "star": 5,
             "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/fe170cf89d5648970e857b721bb117f8.png",
             "roleGbId": "1207"
-          },
-          {
-            "name": "Cantarella",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c529907cec256dc427728b03f491b179.png",
-            "roleGbId": "1607"
           }
         ]
       },
@@ -4030,7 +4035,7 @@
     "guideId": 14110,
     "guideTitle": "The Shining Star of Dreams: Mornye",
     "author": "Void Enigma",
-    "likeCount": 11831,
+    "likeCount": 12063,
     "recommendedStats": [
       {
         "name": "Energy Regen",
@@ -4273,7 +4278,7 @@
     "guideId": 14111,
     "guideTitle": "The Mecha Idol: Aemeath",
     "author": "Void Enigma",
-    "likeCount": 25985,
+    "likeCount": 26650,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -4447,10 +4452,10 @@
         },
         "spares": [
           {
-            "name": "Denia",
+            "name": "Anna",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/7cd3a060b03a576b87151cadde4434f5.png",
-            "roleGbId": "1211"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/136c1afa9c5b61e757bb5f4b65db3106/9ef85b7c3277b13f446684a2d06ba479.png",
+            "roleGbId": "1213"
           },
           {
             "name": "Lupa",
@@ -4469,10 +4474,10 @@
         },
         "spares": [
           {
-            "name": "Chisa",
+            "name": "Shorekeeper",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba81bbe33358b2f73201b58f51df43bb.png",
-            "roleGbId": "1508"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -4531,7 +4536,7 @@
     "guideId": 14116,
     "guideTitle": "Denia All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 7917,
+    "likeCount": 8141,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -4703,20 +4708,7 @@
           "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/5a3397804e89114246e0a908c1a754b1.png",
           "roleGbId": "1210"
         },
-        "spares": [
-          {
-            "name": "Luuk Herssen",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/53996829319d425f877060d282523896.png",
-            "roleGbId": "1510"
-          },
-          {
-            "name": "Qingxiao",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/01096f1f2c9f8e865a4054b6ec9d48e8/2403117c01187d1932832b3a7069c255.png",
-            "roleGbId": "1413"
-          }
-        ]
+        "spares": []
       },
       {
         "main": {
@@ -4789,7 +4781,7 @@
     "guideId": 14132,
     "guideTitle": "Jingran's Malevolent Shrine",
     "author": "Void Enigma",
-    "likeCount": 4540,
+    "likeCount": 4945,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -5041,13 +5033,260 @@
       ]
     }
   },
+  "1213": {
+    "roleGbId": "1213",
+    "name": "Anna",
+    "guideId": 14138,
+    "guideTitle": "Blooming Anna",
+    "author": "Void Enigma",
+    "likeCount": 465,
+    "recommendedStats": [
+      {
+        "name": "Crit. Rate",
+        "target": "70.0%",
+        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/010c99bb1c2d524ba20fc04878a3ae87.png"
+      },
+      {
+        "name": "Crit. DMG",
+        "target": "260.0%",
+        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/5df14d26f9f055fbae519b370db8f18f.png"
+      },
+      {
+        "name": "Energy Regen",
+        "target": "120.0%",
+        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/90b1c8a1d3c8d4d6065aee893213bab5.png"
+      }
+    ],
+    "echo": {
+      "mainEchoName": "Polemos",
+      "mainEchoCost": 4,
+      "mainEchoIcon": "https://guide-res.aki-game.net/introduction/material/9509b461a98d819cfabcc01a1db91d3d/e72ae6b47f1da6222e136e001eea670d.png",
+      "mainEchoSkill": "Summon Polemos to attack enemies from the air, dealing 1 instance of 41.04% and 6 instances of 9.12% Fusion DMG, and then dive down to deal 177.84% Fusion DMG.\nCasting Outro Skill within 15s after summoning Polemos increases the incoming Resonator's ATK by 10.00% for 15s.\nCD: 20s",
+      "sonataSets": [
+        {
+          "name": "Thorns of Ambition",
+          "pieces": 5,
+          "effect": "The Resonator gains Truce for 10s when they heal themselves. Inflicting Tune Concord - Shifting on an enemy grants the Resonator Compulsion for 10s. When the Resonator has both Truce and Compulsion, casting Outro Skill removes both Truce and Compulsion and increases the ATK of the incoming Resonator switched in with an Intro Skill by 40% for 15s or until they are switched out.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/30babf7f229cb5df9b4657cd551b38bb/68d0e004a2309c47ef0ecd99811e99f0.png"
+        },
+        {
+          "name": "Thorns of Ambition",
+          "pieces": 2,
+          "effect": "Fusion DMG + 10%",
+          "icon": "https://guide-res.aki-game.net/introduction/material/30babf7f229cb5df9b4657cd551b38bb/68d0e004a2309c47ef0ecd99811e99f0.png"
+        }
+      ],
+      "slots": [
+        {
+          "cost": 4,
+          "mainStat": "Crit. DMG",
+          "secondaryStat": "ATK"
+        },
+        {
+          "cost": 3,
+          "mainStat": "Fusion DMG Bonus",
+          "secondaryStat": "ATK"
+        },
+        {
+          "cost": 3,
+          "mainStat": "Fusion DMG Bonus",
+          "secondaryStat": "ATK"
+        },
+        {
+          "cost": 1,
+          "mainStat": "ATK%",
+          "secondaryStat": "HP"
+        },
+        {
+          "cost": 1,
+          "mainStat": "ATK%",
+          "secondaryStat": "HP"
+        }
+      ],
+      "substatPriorityHtml": "<p>Energy Regen &gt;= 120% &gt; Crit Rate / Crit DMG &gt; ATK &gt; Basic Attack</p>",
+      "substatPriorityText": "Energy Regen >= 120% > Crit Rate / Crit DMG > ATK > Basic Attack"
+    },
+    "skills": {
+      "priorityOrder": [
+        {
+          "name": "Bloodmoon Elegy",
+          "type": "Forte Circuit",
+          "recommendLevel": 10,
+          "description": "Tune Concord Response - Bloom of Voracity\nAvailable while in Resonance Mode - Tune Concord. Anna deals Fusion DMG to targets in the Tune Concord - Interfered state. This DMG is considered Tune Concord DMG and ignores the target's DEF.\n\nTune Rupture Response - Bloom of Voracity\nAvailable while in Resonance Mode - Tune Rupture. Anna deals Fusion DMG to targets in the Tune Rupture - Interfered state within the range. This DMG is considered Tune Rupture DMG.\n\nBloodthirst\nAnna can hold up to 100 stacks of Bloodthirst.\n- Casting Basic Attack - Crescent Moon Waltz Stage 4 consumes Bloodthirst. The first Outro Skill cast grants the incoming Resonator Bloodbathed, increasing their DMG Bonus and Tune Break Boost.\n- Casting Basic Attack - Crescent Moon Waltz: Finale does not consume Bloodthirst, allowing all stacks of Bloodthirst to be used to increase the DMG Bonus of Resonance Skill - Voracity: Eclipse.\n\nAnna gains Bloodthirst in the following ways:\n- Casting Resonance Liberation - Moonlit Kiss grants 40 of Bloodthirst.\n- While in Resonance Mode - Tune Concord, after a nearby Resonator in the team responds to Tune Concord - Interfered, Anna gains 2 of Bloodthirst. Each Resonator can trigger this effect once every 1s.\n- While in Resonance Mode - Tune Rupture, after a Resonator in the team responds to Tune Rupture - Interfered, Anna gains 10 of Bloodthirst. Each Resonator can trigger this effect once every 8s.\n- Casting Basic Attack - Crescent Moon Waltz Stage 4 consumes up to 40 of Bloodthirst. For the next 8s, the first Outro Skill cast grants the incoming Resonator Bloodbathed for 16s. Each stack of Bloodthirst consumed grants them 1% DMG Bonus, up to 40%. Bloodbathed ends immediately when the Resonator is switched out.\n- While Anna is in Resonance Mode - Tune Concord, after a Resonator with Bloodbathed inflicts Tune Concord - Shifting for the first time during Bloodbathed, their Tune Break Boost is increased by 8 for every 10% of their Off-Tune Buildup Rate exceeding 100%, up to 40 points. This effect lasts for 30s.\n- While Anna is in Resonance Mode - Tune Rupture, after a Resonator with Bloodbathed inflicts Tune Rupture - Shifting for the first time during Bloodbathed, their Tune Break Boost is increased by 8 for every 10% of their Off-Tune Buildup Rate exceeding 100%, up to 40 points. This effect lasts for 30s.\nWhile Bloodbathed is active, once Anna switches Resonance Mode, that Resonator can no longer gain the Tune Break Boost increase.\n- Casting Resonance Skill - Voracity: Eclipse consumes up to 100 of Bloodthirst, and each stack of Bloodthirst consumed grants that skill 2% DMG Bonus. This effect is removed after casting the skill.\n\nRosed Silverthorn\nAnna is in the Rosed Silverthorn form by default. While in the Rosed Silverthorn form, she can obtain Gluttony through certain skills.\n\nResonance Skill - Pyre of Desire\nWhen Gluttony is at its maximum of 100 points while Anna is in the Rosed Silverthorn form, Resonance Skill - Rosette Voracity is replaced with Resonance Skill - Pyre of Desire. Resonance Skill to deal Fusion DMG.\n- Casting this skill ends Bud of Desire.\n- Casting this skill stagnates nearby targets.\n- While casting this skill, Anna is immune to DMG and interruption for a certain period.\n- Casting this skill clears all Blood Frenzy.\n- While casting this skill, Anna cannot move, dash, jump, dodge, or cast Normal Attack, Resonance Skill, or Resonance Liberation, and she cannot be switched out.\n- After casting this skill, Anna enters the Eclipse Phantom form.\n\nEclipse Phantom\nAfter casting Resonance Skill - Pyre of Desire, Anna enters the Eclipse Phantom form. While in the Eclipse Phantom form, she unlocks new moves.\n- Casting Intro Skill - Thornrose Bloodrite ends the Eclipse Phantom form.\n- Holding Resonance Liberation ends the Eclipse Phantom form, clears all Gluttony and Blood Frenzy, and casts Basic Attack - Thornrose Prelude: Efflorescent.\n\nResonance Skill - Voracity: Eclipse\nWhile in the Eclipse Phantom form with Blood Frenzy at its maximum of 100 points, if this skill is not on cooldown, Resonance Skill - Voracity: Thorncage will be replaced with Resonance Skill - Voracity: Eclipse. Resonance Skill to consume all Blood Frenzy and deal Fusion DMG, considered Basic Attack DMG.\n- While casting this skill, Anna is immune to DMG and interruption for a certain period.\n- While casting this skill, Anna cannot move, dash, jump, dodge, or cast Normal Attack, Resonance Skill, or Resonance Liberation, and she cannot be switched out.\n\nResonance Skill - Voracity: Evernight\nWhile in the Eclipse Phantom form with Blood Frenzy at its maximum of 100 points, if Resonance Skill - Voracity: Eclipse is on cooldown, Resonance Skill - Voracity: Thorncage will be replaced with Resonance Skill - Voracity: Evernight. Resonance Skill to consume all Blood Frenzy and deal Fusion DMG, considered Basic Attack DMG.\n- While casting this skill, Anna is immune to DMG and interruption for a certain period.\n- While casting this skill, Anna cannot move, dash, jump, dodge, or cast Normal Attack, Resonance Skill, or Resonance Liberation, and she cannot be switched out.\n\nResonance Mode\nAnna can switch between Resonance Mode - Tune Concord and Resonance Mode - Tune Rupture:\n- While in Resonance Mode - Tune Concord, when Intro Skill - Thornrose Bloodrite, Basic Attack - Crescent Moon Waltz Stage 3, Basic Attack - Crescent Moon Waltz Stage 4, Resonance Skill - Pyre of Desire, Resonance Skill - Voracity: Thorncage, Resonance Skill - Voracity: Eclipse, Resonance Skill - Voracity: Evernight, or Resonance Liberation - Moonlit Kiss deals DMG, Anna inflicts Tune Concord - Shifting on the target for 25s.\n- While in Resonance Mode - Tune Rupture, when Intro Skill - Thornrose Bloodrite, Basic Attack - Crescent Moon Waltz Stage 3, Basic Attack - Crescent Moon Waltz Stage 4, Resonance Skill - Pyre of Desire, Resonance Skill - Voracity: Thorncage, Resonance Skill - Voracity: Eclipse, Resonance Skill - Voracity: Evernight, or Resonance Liberation - Moonlit Kiss deals DMG, Anna inflicts Tune Rupture - Shifting on the target for 25s.\n\nGluttony\nAnna can hold up to 100 points of Gluttony.\n- Casting Intro Skill - Thornrose Bloodrite grants 70 of Gluttony.\n- Casting Resonance Skill - Rosette Voracity grants 30 of Gluttony.\n- Basic Attack - Thornrose Prelude, Dodge Counter - Rosed Silverthorn, and Basic Attack - Crescent Moon Waltz: Overture restore Gluttony on hit.\n\nBlood Frenzy\nAnna can hold up to 100 points of Blood Frenzy.\nCasting Resonance Skill - Voracity: Thorncage, or hitting a target with Basic Attack - Crescent Moon Waltz Stage 1 to 4, Basic Attack - Crescent Moon Waltz: Finale, or Dodge Counter - Eclipse Phantom, converts Gluttony into Blood Frenzy. When Gluttony is at 0 points, only a small amount of Blood Frenzy can be gained.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/660dd74b59f48a40f9aa8cb987a54fd4.png"
+        },
+        {
+          "name": "Crimson Banquet",
+          "type": "Normal Attack",
+          "recommendLevel": 10,
+          "description": "Basic Attack - Thornrose Prelude\nWhile in the Rosed Silverthorn form, repeatedly or hold Normal Attack to perform up to 3 consecutive attacks with Thornrose, dealing Fusion DMG. After casting Basic Attack - Thornrose Prelude Stage 3:\n- Anna enters Bud of Desire.\n- Anna will continue attacking the target during Basic Attack - Thornrose Prelude Stage 3.\n\nBasic Attack - Thornrose Prelude: Efflorescent\nWhile in Bud of Desire and on the ground, or hold Normal Attack to cast Basic Attack - Thornrose Prelude: Efflorescent, dealing Fusion DMG. Casting this skill ends Bud of Desire.\n\nBasic Attack - Crescent Moon Waltz\nWhile in the Eclipse Phantom form, Basic Attack - Thornrose Prelude is replaced with Basic Attack - Crescent Moon Waltz. repeatedly or hold Normal Attack to perform up to 4 consecutive attacks with the Crescent Moon, dealing Fusion DMG.\nor hold Normal Attack at the right time after casting Basic Attack - Crescent Moon Waltz Stage 2 to cast Basic Attack - Crescent Moon Waltz: Overture, then or hold Normal Attack again to cast Basic Attack - Crescent Moon Waltz Stage 3, dealing Fusion DMG.\nor hold Normal Attack at the right time after casting Basic Attack - Crescent Moon Waltz Stage 3 to cast Basic Attack - Crescent Moon Waltz: Finale, dealing Fusion DMG. While casting this skill, Anna is immune to DMG and interruption for a certain period.\n\nMid-air Attack - Rosed Silverthorn\nWhile in the Rosed Silverthorn form, consume STA to perform a Plunging Attack, dealing Fusion DMG.\n\nDodge Counter - Rosed Silverthorn\nWhile in the Rosed Silverthorn form, or hold Normal Attack shortly after a successful Dodge to attack the target, dealing Fusion DMG.\nAfter casting this skill, or hold Normal Attack within a certain time to cast Basic Attack - Thornrose Prelude Stage 3.\n\nMid-air Attack - Eclipse Phantom\nWhile in the Eclipse Phantom form, consume STA to perform a Plunging Attack, dealing Fusion DMG.\n\nDodge Counter - Eclipse Phantom\nWhile in the Eclipse Phantom form, or hold Normal Attack shortly after a successful Dodge to attack the target, dealing Fusion DMG.\nAfter casting this skill:\n- or hold Normal Attack to cast Basic Attack - Crescent Moon Waltz Stage 3.\n- or hold Normal Attack at the right time to cast Basic Attack - Crescent Moon Waltz: Overture.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/9b7f8ef01722d10fcaf740c537d66afb.png"
+        },
+        {
+          "name": "Moonlit Kiss",
+          "type": "Resonance Liberation",
+          "recommendLevel": 10,
+          "description": "and release Resonance Liberation to cast this skill, attacking targets within range and dealing Fusion DMG.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/7dcca16bd965a696452cd6c0c25084fa.png"
+        },
+        {
+          "name": "Rosette Voracity",
+          "type": "Resonance Skill",
+          "recommendLevel": 8,
+          "description": "While in the Rosed Silverthorn form, attack targets within range with Thornrose, dealing Fusion DMG and stagnating them. Casting this skill sends Anna into Bud of Desire. Then or hold Normal Attack to cast Basic Attack - Thornrose Prelude: Efflorescent.\n\nResonance Skill - Voracity: Thorncage\nWhile in the Eclipse Phantom form, Resonance Skill - Rosette Voracity is replaced with Resonance Skill - Voracity: Thorncage:\nAttack targets within range with the Crescent Moon, dealing Fusion DMG, and stagnating and pulling them in. or hold Normal Attack shortly after casting this skill to cast Basic Attack - Crescent Moon Waltz Stage 2.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/4a4c504eef6b434c9ef70076bc1c0efb.png"
+        },
+        {
+          "name": "Thornrose Bloodrite",
+          "type": "Intro Skill",
+          "recommendLevel": 6,
+          "description": "Attack targets within range, dealing Fusion DMG.\nCasting this skill ends the Eclipse Phantom form, clearing both Gluttony and Blood Frenzy.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/23fa1e83fb96a1598158f79a3a0f1cea.png"
+        }
+      ],
+      "fixedSkills": [
+        {
+          "name": "Abloom",
+          "type": "Inherent Skill",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/da2f9ee8d490cd3f1ea3e96b086720ed.png"
+        },
+        {
+          "name": "First Embrace",
+          "type": "Inherent Skill",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/a94cfd8826aebfe09c6fef8800fc9964.png"
+        }
+      ],
+      "keynoteSkills": [
+        {
+          "name": "Lingering Scent",
+          "type": "Outro Skill",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/ad22e5982f818190a8021251b7b27b3f.png"
+        },
+        {
+          "name": "Bloom of Voracity",
+          "type": "Tune Break",
+          "icon": "https://guide-res.aki-game.net/introduction/material/97ba44f312fe2a0ad9367b1e5db0f55b/a0cb1bee557efb40f81e1a1e79c02e64.png"
+        }
+      ]
+    },
+    "weapons": {
+      "bestInSlot": {
+        "name": "Nightmare's Desire",
+        "star": 5,
+        "weaponType": "Rectifier",
+        "effectName": "Blooming Desires",
+        "effectDescription": "ATK is increased by (12%/15%/18%/21%/24%). Casting Resonance Skill grants the wielder (12%/15%/18%/21%/24%) Basic Attack DMG Bonus for (8/8/8/8/8)s. After the wielder inflicts Tune Concord - Shifting or Tune Rupture - Shifting on a target, they gain (24%/30%/36%/42%/48%) Fusion DMG Bonus, and Resonators in the team deal (24%/30%/36%/42%/48%) more DMG. Both effects last for (30/30/30/30/30)s. Effects of the same name do not stack.",
+        "pictureUrl": "https://guide-res.aki-game.net/introduction/material/35644e1e2a8c872d0d24de597914af13/9a7e4228b0f3a2b7c72265e832ca2843.png"
+      },
+      "alternatives": [
+        {
+          "name": "Stringmaster",
+          "star": 5,
+          "weaponType": "Rectifier",
+          "effectName": "Electric Amplification",
+          "effectDescription": "Grants (12%/15%/18%/21%/24%) Attribute DMG Bonus. When dealing Resonance Skill DMG, increases ATK by (12%/15%/18%/21%/24%), stacking up to (2/2/2/2/2) times. This effect lasts for (5/5/5/5/5)s. When the wielder is not on the field, increases their ATK by an additional (12%/15%/18%/21%/24%).",
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/f393e95a01ba94d084822996d25c5fa4.png"
+        },
+        {
+          "name": "Augment",
+          "star": 4,
+          "weaponType": "Rectifier",
+          "effectName": "Forgiving Resilience",
+          "effectDescription": "Casting Resonance Liberation increases the wielder's ATK by (15%/23.25%/31.5%/39.75%/48%), lasting for (15/15/15/15/15)s.",
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/c41fd0e1390e1ae46b64a913946ee7a7.png"
+        }
+      ],
+      "analysisHtml": "<p>Nightmare's Desire is Anna's signature weapon as well as her best option. It enhances both her personal damage and supportive capabilities.<br><br>Stringmaster is an excellent alternative for personal damage.<br><br>Augment is a great budget option for her personal damage.</p>"
+    },
+    "teammates": [
+      {
+        "main": {
+          "name": "Suoming",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/47b38add35af39ee8218fe1733ab4d54/54fd2e32125570d522a2215931905740.png",
+          "roleGbId": "1312"
+        },
+        "spares": [
+          {
+            "name": "Luuk Herssen",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/53996829319d425f877060d282523896.png",
+            "roleGbId": "1510"
+          }
+        ]
+      },
+      {
+        "main": {
+          "name": "Shorekeeper",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+          "roleGbId": "1505"
+        },
+        "spares": [
+          {
+            "name": "Verina",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/deb60fc64c2de8328301b889518f593f.png",
+            "roleGbId": "1503"
+          }
+        ]
+      }
+    ],
+    "resonanceChain": {
+      "recommendDescriptionHtml": "<p>S1: Increases her enhanced Basic Attack DMG Multipliers by 100%, while providing interruption immunity and enemy grouping for smoother rotations.<br><br>S2: Increases her supportive buffs to a maximum of 100 points of Tune Break Boost in Tune Concord or 80% DMG Bonus in Tune Rupture. Recommended for support.<br><br>S3: Increases her enhanced Resonance Skill DMG Multipliers by 80% and generates 20 additional stacks of Bloodthirst through her timed Basic Attack. Recommended for personal damage.</p>",
+      "chains": [
+        {
+          "sequence": 1,
+          "name": "Scarlet Verdict",
+          "description": "The DMG Multiplier of Basic Attack - Crescent Moon Waltz is increased by 100%.\nBasic Attack - Crescent Moon Waltz Stage 3 and Basic Attack - Crescent Moon Waltz Stage 4 are immune to interruption.\nBasic Attack - Crescent Moon Waltz Stage 3 can pull in targets within range.",
+          "isRecommended": true,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/87ef8c52e0d90ed56597d5a225fdbf56/9494bf73e29fbceb7ab507264456465b.png"
+        },
+        {
+          "sequence": 2,
+          "name": "New Moon Eclipsed",
+          "description": "Resonators in the Bloodbathed state additionally gain the following effects based on Anna's Resonance Mode:\n- While Anna is in Resonance Mode - Tune Concord, after they inflict Tune Concord - Shifting for the first time during Bloodbathed, their Tune Break Boost is increased by an additional 12 for every 10% of their Off-Tune Buildup Rate exceeding 100%, up to 60 points. This effect lasts for 30s. While Bloodbathed is active, if Anna switches Resonance Mode, the Resonator cannot gain the Tune Break Boost bonus.\n- While Anna is in Resonance Mode - Tune Rupture, for every 1 of Bloodthirst consumed by casting Basic Attack - Crescent Moon Waltz Stage 4, they gain an additional 1% DMG Bonus, up to 40%. This effect lasts for 16s, or until Anna switches Resonance Mode.",
+          "isRecommended": true,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/87ef8c52e0d90ed56597d5a225fdbf56/3b9b2a8dd93dd3f3955b0f8add86f894.png"
+        },
+        {
+          "sequence": 3,
+          "name": "Full Moon Crowned",
+          "description": "The DMG Multipliers of Resonance Skill - Voracity: Eclipse and Resonance Skill - Voracity: Evernight are increased by 80%.\nCasting Basic Attack - Crescent Moon Waltz: Finale grants 20 of Bloodthirst.",
+          "isRecommended": true,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/87ef8c52e0d90ed56597d5a225fdbf56/3cf9b35336cc615db8c78d3e99366d7f.png"
+        },
+        {
+          "sequence": 4,
+          "name": "Beyond the Sun, Within the Shade",
+          "description": "Anna's ATK is increased by 20%.",
+          "isRecommended": false,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/87ef8c52e0d90ed56597d5a225fdbf56/2570588fd7a903a7dfca45f290567e01.png"
+        },
+        {
+          "sequence": 5,
+          "name": "Flawed Justice",
+          "description": "The DMG Multiplier of Resonance Liberation - Moonlit Kiss is increased by 50%.",
+          "isRecommended": false,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/87ef8c52e0d90ed56597d5a225fdbf56/91fb4fe81a5bad26e970d40283325aa3.png"
+        },
+        {
+          "sequence": 6,
+          "name": "Evernight Revelry",
+          "description": "When Anna casts Outro Skill and grants Bloodbathed to the incoming Resonator, that Resonator gains 25% All DMG Amplification for 16s. This effect ends immediately if the Resonator is switched out.\n\nFor every 1 of Bloodthirst consumed when casting Resonance Skill - Voracity: Eclipse, the skill gains an additional 2% DMG Bonus. This effect is removed after casting the skill.\n\nWhen Anna casts Resonance Skill - Pyre of Desire, she gains the following enhancement, triggered once every 25s:\nFor 8s, the Crit. DMG of Basic Attack - Crescent Moon Waltz and Resonance Skill - Voracity: Eclipse is increased by 300%.",
+          "isRecommended": false,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/87ef8c52e0d90ed56597d5a225fdbf56/670a0682424a988dcfaed0435c303e4a.png"
+        }
+      ]
+    }
+  },
   "1301": {
     "roleGbId": "1301",
     "name": "Calcharo",
     "guideId": 14040,
     "guideTitle": "Calcharo All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 4544,
+    "likeCount": 4638,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -5229,10 +5468,10 @@
         },
         "spares": [
           {
-            "name": "Xiangli Yao",
+            "name": "Jianxin",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/1395ae6839b12de38062b75d2fd9d25f.png",
-            "roleGbId": "1305"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/3d636a5e0efcac1ba60a70c3a238ba6d.png",
+            "roleGbId": "1405"
           }
         ]
       },
@@ -5313,7 +5552,7 @@
     "guideId": 14043,
     "guideTitle": "Yinlin All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 3469,
+    "likeCount": 3528,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -5573,7 +5812,7 @@
     "guideId": 14045,
     "guideTitle": "Yuanwu All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 887,
+    "likeCount": 905,
     "recommendedStats": [
       {
         "name": "Energy Regen",
@@ -5813,7 +6052,7 @@
     "guideId": 14055,
     "guideTitle": "Jinhsi All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 8693,
+    "likeCount": 8789,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -5887,59 +6126,59 @@
           "type": "Forte Circuit",
           "recommendLevel": 10,
           "description": "Incarnation\n\nWhile in Incarnation:\n\n- Alternative Basic Attack \"Incarnation - Basic Attack\" becomes available. Perform up to 4 consecutive strikes, dealing Spectro DMG considered as Resonance Skill DMG. The basic attack cycle of this will not be reset. Can be cast in mid-air.\n\n- Alternative Resonance Skill \"Crescent Divinity\" becomes available. Deal Spectro DMG. Can be cast in mid-air.\n\n- Alternative Heavy Attack \"Incarnation - Heavy Attack\" becomes available. Attack the target in mid-air at the cost of Stamina, dealing Spectro DMG.\n\n- Alternative Dodge \"Incarnation - Dodge\" is available while in mid-air. Can be cast multiple times at the cost of Stamina.\n\n- Alternative Dodge Counter \"Incarnation - Dodge Counter\" becomes available. Deal Spectro DMG.\n\nCan be cast in mid-air.\n\n\n\nResonance Skill - Illuminous Epiphany\n\nAfter Stage 4 of Incarnation - Basic Attack, Incarnation terminates and Jinhsi gains Ordination Glow. \n\nCan be cast in mid-air.\n\nWhile Ordination Glow lasts:\n\n- Basic Attack is replaced with Heavy Attack \"Incarnation - Heavy Attack\". Attack the target in mid-air at the cost of Stamina, dealing Spectro DMG.\n\n- Resonance Skill is replaced with Resonance Skill \"Illuminous Epiphany\". Send out Solar Flare that detonates as Stella Glamor, dealing Spectro DMG after a short delay. Consume up to 50 Incandescence, with each point of Incandescence granting bonus DMG Multiplier percentage to Stella Glamor.\n\nCan be cast in mid-air.\n\n- After casting Resonance Skill Illuminous Epiphany, Jinhsi gains Unison. This can be triggered once every 25s.\n\n\n\nUnison\n\nWhile Jinhsi has Unison, switching to other Resonators will remove Jinhsi's Unison to trigger Jinhsi's Outro Skill and the incoming Resonator's Intro Skill. Unison will be consumed in priority in place of Concerto Energy when Concerto Energy is full.\n\n\n\nIncandescence\n\nJinhsi can hold up to 50 Incandescence.\n\nWhen Jinhsi is in the party, all nearby Resonators in the party gain Eras in Unity.\n\nEras in Unity provides 2 independent effects:\n\nJinhsi gains 1 Incandescence anytime Resonators in the party inflict Attribute DMG. This effect may be triggered by damage of the same Attribute for up to 1 time(s) every 3s. Additionally, Jinhsi gains 2 Incandescence when Resonators in the party damage the enemy with Coordinated Attacks. This effect may be triggered by Coordinated Attacks of the same Attribute for up to 1 time(s) every 3s.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/fa0bfe9832e2df48824de4d70da54666.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/fa0bfe9832e2df48824de4d70da54666.png"
         },
         {
           "name": "Purge of Light",
           "type": "Resonance Liberation",
           "recommendLevel": 10,
           "description": "Unleash the power of invocation to deal Spectro DMG.\n\nCan be cast in mid-air.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/5ea7566e883aeafab6227cc48284f0b6.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/5ea7566e883aeafab6227cc48284f0b6.png"
         },
         {
           "name": "Trailing Lights of Eons",
           "type": "Resonance Skill",
           "recommendLevel": 10,
           "description": "Dash forward and perform consecutive strikes that inflict Spectro DMG.\n\n\n\nOverflowing Radiance\n\nAfter Jinhsi uses Basic Attack 4 or, while not in Incarnation, Intro Skill Loong's Halo, an alternative Resonance Skill Overflowing Radiance is available within 5s.\n\nResonance Skill Overflowing Radiance inflicts Spectro DMG and sends Jinhsi into Incarnation.\n\nCan be cast in mid-air.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/b08dcb43643944b8964b44b2921f0414.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/b08dcb43643944b8964b44b2921f0414.png"
         },
         {
           "name": "Slash of Breaking Dawn",
           "type": "Normal Attack",
           "recommendLevel": 10,
           "description": "Basic Attack\n\nPerform up to 4 consecutive strikes, dealing Spectro DMG.\n\n\n\nHeavy Attack\n\nPerform a charged attack at the cost of STA, dealing Spectro DMG.\n\n\n\nMid-air Attack\n\nPerform a Plunging Attack while in mid-air at the cost of STA, dealing Spectro DMG.\n\n\n\nDodge Counter\n\nUse Basic Attack after a successful Dodge to counterattack, dealing Spectro DMG.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/50860d82beb0a3d7ff753694a237967b.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/50860d82beb0a3d7ff753694a237967b.png"
         },
         {
           "name": "Loong's Halo",
           "type": "Intro Skill",
           "recommendLevel": 6,
           "description": "Attack the target, dealing Spectro DMG.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/1558bdd1b87125edc8b31a6a98e4d52d.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/1558bdd1b87125edc8b31a6a98e4d52d.png"
         }
       ],
       "fixedSkills": [
         {
           "name": "Radiant Surge",
           "type": "Inherent Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/ae3ea2d6bdf726e2679596e1f84b8047.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/ae3ea2d6bdf726e2679596e1f84b8047.png"
         },
         {
           "name": "Converged Flash",
           "type": "Inherent Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/618246f9d5a78418d88cd13e3cdb0578.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/618246f9d5a78418d88cd13e3cdb0578.png"
         }
       ],
       "keynoteSkills": [
         {
           "name": "Temporal Bender",
           "type": "Outro Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/740d7a92784816301a1953ea87319437/eb2dc60f0ad5e85966eeb7f152aa3209.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/eb2dc60f0ad5e85966eeb7f152aa3209.png"
         },
         {
           "name": "Tune Break: Broadblade",
           "type": "Tune Break",
-          "icon": "https://guide-res.aki-game.net/introduction/material/608d53b238ae71dc1f063294bdc640b7/7bfb0645b6b1663427c53fe0c7e43ca1.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/23788962bcd03f38a3edc87b34d34dce/7bfb0645b6b1663427c53fe0c7e43ca1.png"
         }
       ]
     },
@@ -6066,7 +6305,7 @@
     "guideId": 14033,
     "guideTitle": "Xiangli Yao All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 4422,
+    "likeCount": 4484,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -6235,10 +6474,10 @@
         },
         "spares": [
           {
-            "name": "Sanhua",
-            "star": 4,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/016f91853740e75f2548041f7b86db3b.png",
-            "roleGbId": "1102"
+            "name": "Jianxin",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/3d636a5e0efcac1ba60a70c3a238ba6d.png",
+            "roleGbId": "1405"
           }
         ]
       },
@@ -6313,7 +6552,7 @@
     "guideId": 14089,
     "guideTitle": "Master the Sun: Augusta Guide",
     "author": "Void Enigma",
-    "likeCount": 24411,
+    "likeCount": 24579,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -6465,28 +6704,22 @@
           "pictureUrl": "https://guide-res.aki-game.net/introduction/material/893504c031fc38e3d33c0aac7862239e/90a2913afeb546f344c6025882e17795.png"
         }
       ],
-      "analysisHtml": "<p>Augusta's signature weapon, Thunderflare Dominion, grants Augusta a significant DMG increase, as well as defense ignore. Additionally, the Crit Rate Substat of 12% will help her reach her Crit Rate Goals.</p>\n<p>Her secondary option, Verdant Summit, is another great option, and is almost as strong has her signature weapon. Definitely a top pick if you have it.</p>\n<p>The battle pass weapon, Aureate Zenith, is an exceptional 4 star option for her. It grants 40% Crit DMG, as well as ATK &nbsp;and Heavy Attack Bonus</p>"
+      "analysisHtml": "<p>Augusta's signature weapon, Thunderflare Dominion, grants Augusta a significant DMG increase, as well as defense ignore. Additionally, the Crit Rate Substat of 12% will help her reach her Crit Rate Goals.</p>\n<p>Her secondary option, Verdant Summit, is another great option, and is almost as strong has her signature weapon. Definitely a top pick if you have it.</p>\n<p>The battle pass weapon, Aureate Zenith, is an exceptional 4 star option for her. It grants 40% Crit DMG, as well as ATK &nbsp;and Heavy Attack Bonus.</p>"
     },
     "teammates": [
       {
         "main": {
-          "name": "Mortefi",
-          "star": 4,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/50a37085725e57ca1904015e848d5d07.png",
-          "roleGbId": "1204"
+          "name": "Iuno",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/0b8b32ec96d68a517072c0d83846be60.png",
+          "roleGbId": "1410"
         },
         "spares": [
           {
-            "name": "Phrolova",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/246a6e7486ae99e97fb5f9f1e28bf5c2.png",
-            "roleGbId": "1608"
-          },
-          {
-            "name": "Yinlin",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/628f4043213e83a3ba475bad8907f5b8.png",
-            "roleGbId": "1302"
+            "name": "Mortefi",
+            "star": 4,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/50a37085725e57ca1904015e848d5d07.png",
+            "roleGbId": "1204"
           }
         ]
       },
@@ -6561,7 +6794,7 @@
     "guideId": 14108,
     "guideTitle": "Buling, the Feng Shui Master of Qi and B",
     "author": "Void Enigma",
-    "likeCount": 4565,
+    "likeCount": 4629,
     "recommendedStats": [
       {
         "name": "Energy Regen",
@@ -6718,12 +6951,18 @@
     "teammates": [
       {
         "main": {
-          "name": "Carlotta",
+          "name": "Hsin",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
-          "roleGbId": "1107"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/2bd0b218329cc047e2b294056dcc5181/0e707e81e4a7c7b133dbf5c962baeed0.png",
+          "roleGbId": "1311"
         },
         "spares": [
+          {
+            "name": "Carlotta",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
+            "roleGbId": "1107"
+          },
           {
             "name": "Jinhsi",
             "star": 5,
@@ -6734,10 +6973,10 @@
       },
       {
         "main": {
-          "name": "Chisa",
+          "name": "Rover: Electro",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba81bbe33358b2f73201b58f51df43bb.png",
-          "roleGbId": "1508"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/7bb61d835380e06fad688a778964e88a.png",
+          "roleGbId": "1309"
         },
         "spares": [
           {
@@ -6803,7 +7042,7 @@
     "guideId": 14124,
     "guideTitle": "Rebecca All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 5021,
+    "likeCount": 5025,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -7061,7 +7300,7 @@
     "guideId": 14127,
     "guideTitle": "Omni Element Rover",
     "author": "Void Enigma",
-    "likeCount": 2039,
+    "likeCount": 2172,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -7319,7 +7558,7 @@
     "guideId": 14133,
     "guideTitle": "Hsin: Moonlit Mechanism",
     "author": "Void Enigma",
-    "likeCount": 6206,
+    "likeCount": 7309,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -7359,7 +7598,7 @@
       "slots": [
         {
           "cost": 4,
-          "mainStat": "Crit. Rate",
+          "mainStat": "Crit. DMG",
           "secondaryStat": "ATK"
         },
         {
@@ -7488,32 +7727,26 @@
         },
         "spares": [
           {
-            "name": "Rover: Electro",
+            "name": "Jinhsi",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/7bb61d835380e06fad688a778964e88a.png",
-            "roleGbId": "1309"
-          },
-          {
-            "name": "Chisa",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba81bbe33358b2f73201b58f51df43bb.png",
-            "roleGbId": "1508"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
+            "roleGbId": "1304"
           }
         ]
       },
       {
         "main": {
-          "name": "Shorekeeper",
+          "name": "Lily",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-          "roleGbId": "1505"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3e3c82c93e14f46cfe5d8084026d2dfb/6cc2275c788f35471d114c4b72dfdf4f.png",
+          "roleGbId": "1512"
         },
         "spares": [
           {
-            "name": "Suisui",
+            "name": "Shorekeeper",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/5776bc9b9fe180db76ecf76add47bf44/6941a971665e80a206db56b0ad3c59b7.png",
-            "roleGbId": "1110"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -7572,7 +7805,7 @@
     "guideId": 14134,
     "guideTitle": "Suoming Guide",
     "author": "Void Enigma",
-    "likeCount": 1118,
+    "likeCount": 1482,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -7750,17 +7983,17 @@
       },
       {
         "main": {
-          "name": "Shorekeeper",
+          "name": "Lily",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-          "roleGbId": "1505"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3e3c82c93e14f46cfe5d8084026d2dfb/6cc2275c788f35471d114c4b72dfdf4f.png",
+          "roleGbId": "1512"
         },
         "spares": [
           {
-            "name": "Buling",
-            "star": 4,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/2fdb664642d57f6fe3a444c595821059.png",
-            "roleGbId": "1307"
+            "name": "Shorekeeper",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           },
           {
             "name": "Verina",
@@ -7825,7 +8058,7 @@
     "guideId": 14044,
     "guideTitle": "Yangyang All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 1602,
+    "likeCount": 1630,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -7884,7 +8117,7 @@
           "secondaryStat": "HP"
         },
         {
-          "cost": 1,
+          "cost": 2,
           "mainStat": "ATK%",
           "secondaryStat": "HP"
         }
@@ -8072,7 +8305,7 @@
     "guideId": 14052,
     "guideTitle": "Aalto All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 1235,
+    "likeCount": 1255,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -8319,7 +8552,7 @@
     "guideId": 14035,
     "guideTitle": "Jiyan All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 5214,
+    "likeCount": 5310,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -8571,7 +8804,7 @@
     "guideId": 14046,
     "guideTitle": "Jianxin All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 2204,
+    "likeCount": 2236,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -8746,17 +8979,23 @@
     "teammates": [
       {
         "main": {
-          "name": "Xiangli Yao",
+          "name": "Hiyuki",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/1395ae6839b12de38062b75d2fd9d25f.png",
-          "roleGbId": "1305"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/cca7f28cb5e35e396e2f027394780b9a.png",
+          "roleGbId": "1108"
         },
         "spares": [
           {
-            "name": "Rover: Havoc",
+            "name": "Xiangli Yao",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/2c61221d59040bad9e51035e9ac4f913.png",
-            "roleGbId": "1605"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/1395ae6839b12de38062b75d2fd9d25f.png",
+            "roleGbId": "1305"
+          },
+          {
+            "name": "Calcharo",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/26174bff9a90260842db44a840da1525.png",
+            "roleGbId": "1301"
           }
         ]
       },
@@ -8773,12 +9012,6 @@
             "star": 5,
             "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/deb60fc64c2de8328301b889518f593f.png",
             "roleGbId": "1503"
-          },
-          {
-            "name": "Baizhi",
-            "star": 4,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/a47bcae3046ffd93badb14bfa62ca24c.png",
-            "roleGbId": "1103"
           }
         ]
       }
@@ -8837,7 +9070,7 @@
     "guideId": 14589,
     "guideTitle": "[Beginner Guide] Ciaccona All-Round Buil",
     "author": "WW Echoes",
-    "likeCount": 7185,
+    "likeCount": 7259,
     "recommendedStats": [
       {
         "name": "HP",
@@ -9027,35 +9260,21 @@
     "teammates": [
       {
         "main": {
-          "name": "Phoebe",
+          "name": "Cartethyia",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/b18600fa14f98402ba75b5661494b3ee.png",
-          "roleGbId": "1506"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba71005399dfcad6ff518511069c6047.png",
+          "roleGbId": "1409"
         },
-        "spares": [
-          {
-            "name": "Zani",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e0d01f1b2ae2b6adfd257c349484d292.png",
-            "roleGbId": "1507"
-          }
-        ]
+        "spares": []
       },
       {
         "main": {
-          "name": "Shorekeeper",
+          "name": "Rover: Aero",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-          "roleGbId": "1505"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e2d9a74d8323aed853d6a1e999a9a56b.png",
+          "roleGbId": "1408"
         },
-        "spares": [
-          {
-            "name": "Rover: Aero",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/8884c2d805f1bbc9c7ef60716625d479.png",
-            "roleGbId": "1406"
-          }
-        ]
+        "spares": []
       }
     ],
     "resonanceChain": {
@@ -9112,7 +9331,7 @@
     "guideId": 14104,
     "guideTitle": "[Beginner Guide] Aero Rover All-Round Bu",
     "author": "WW Echoes",
-    "likeCount": 4928,
+    "likeCount": 4997,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -9279,28 +9498,35 @@
     "teammates": [
       {
         "main": {
-          "name": "Jiyan",
+          "name": "Cartethyia",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/dfed76d9925a4a98924242b231e236cc.png",
-          "roleGbId": "1404"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba71005399dfcad6ff518511069c6047.png",
+          "roleGbId": "1409"
         },
         "spares": [
           {
-            "name": "Cartethyia",
+            "name": "Jiyan",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ba71005399dfcad6ff518511069c6047.png",
-            "roleGbId": "1409"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/dfed76d9925a4a98924242b231e236cc.png",
+            "roleGbId": "1404"
           }
         ]
       },
       {
         "main": {
-          "name": "Mortefi",
-          "star": 4,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/50a37085725e57ca1904015e848d5d07.png",
-          "roleGbId": "1204"
+          "name": "Ciaccona",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/716270ae8422a47578106b2b9cd0f74d.png",
+          "roleGbId": "1407"
         },
-        "spares": []
+        "spares": [
+          {
+            "name": "Mortefi",
+            "star": 4,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/50a37085725e57ca1904015e848d5d07.png",
+            "roleGbId": "1204"
+          }
+        ]
       }
     ],
     "resonanceChain": {
@@ -9357,7 +9583,7 @@
     "guideId": 14059,
     "guideTitle": "Cartethyia All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 43810,
+    "likeCount": 44191,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -9623,7 +9849,7 @@
     "guideId": 14099,
     "guideTitle": "Control The Moon: Iuno Guide",
     "author": "Void Enigma",
-    "likeCount": 23133,
+    "likeCount": 23416,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -9876,7 +10102,7 @@
     "guideId": 14106,
     "guideTitle": "The Blind Swordsman: Qiuyuan Guide",
     "author": "Void Enigma",
-    "likeCount": 15786,
+    "likeCount": 16221,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -10043,39 +10269,33 @@
     "teammates": [
       {
         "main": {
-          "name": "Galbrena",
+          "name": "Sigrika",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f23be01a357c1bde4424317b9b07e876.png",
-          "roleGbId": "1208"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/a3b0035d8d82501df8c7f8fd5591fb39.png",
+          "roleGbId": "1412"
         },
         "spares": [
           {
-            "name": "Phrolova",
+            "name": "Galbrena",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/246a6e7486ae99e97fb5f9f1e28bf5c2.png",
-            "roleGbId": "1608"
-          },
-          {
-            "name": "Ciaccona",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/716270ae8422a47578106b2b9cd0f74d.png",
-            "roleGbId": "1407"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f23be01a357c1bde4424317b9b07e876.png",
+            "roleGbId": "1208"
           }
         ]
       },
       {
         "main": {
-          "name": "Shorekeeper",
+          "name": "Lily",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-          "roleGbId": "1505"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3e3c82c93e14f46cfe5d8084026d2dfb/6cc2275c788f35471d114c4b72dfdf4f.png",
+          "roleGbId": "1512"
         },
         "spares": [
           {
-            "name": "Rover: Aero",
+            "name": "Shorekeeper",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e2d9a74d8323aed853d6a1e999a9a56b.png",
-            "roleGbId": "1408"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -10134,7 +10354,7 @@
     "guideId": 14113,
     "guideTitle": "Rune Meister Sigrika: Cipher Dissolved!",
     "author": "Void Enigma",
-    "likeCount": 3143,
+    "likeCount": 3355,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -10312,10 +10532,10 @@
       },
       {
         "main": {
-          "name": "Shorekeeper",
+          "name": "Lily",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-          "roleGbId": "1505"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3e3c82c93e14f46cfe5d8084026d2dfb/6cc2275c788f35471d114c4b72dfdf4f.png",
+          "roleGbId": "1512"
         },
         "spares": [
           {
@@ -10323,6 +10543,12 @@
             "star": 5,
             "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/34bf12f0ca96c0ad5bbfd06f57f8e564.png",
             "roleGbId": "1209"
+          },
+          {
+            "name": "Shorekeeper",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+            "roleGbId": "1505"
           }
         ]
       }
@@ -10381,7 +10607,7 @@
     "guideId": 14131,
     "guideTitle": "Qingxiao of One Thousand Blades",
     "author": "Void Enigma",
-    "likeCount": 5056,
+    "likeCount": 5411,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -10580,7 +10806,7 @@
         {
           "sequence": 1,
           "name": "Like Clouds That Meet and Drift Apart",
-          "description": "Crit. Rate is increased by 16%.\n\nThe max stack limit of Swordlight Ward is increased to 2. Casting Heavy Attack - Stringblade additionally grants 1 of Swordlight Ward.\n\nUpon entering combat, gain 25 of Exorcising Seal.\nAfter Basic Attack - Stringblade, Mid-air Attack - Stringblade, or Basic Attack - Ephemeral Transcendence deals damage, if Qingxiao has Exorcising Seal, remove Exorcising Seal and trigger Juque Perdition, dealing Aero DMG equal to 400% of Qingxiao's ATK, considered Basic Attack DMG. This effect can be triggered up to once per second. For each stack of Exorcising Seal removed, the target takes 4% more DMG from Juque Perdition for 1s.\nExorcising Seal stacks up to 25 times.",
+          "description": "Crit. Rate is increased by 16%.\n\nThe max stack limit of Swordlight Ward is increased to 2. Casting Heavy Attack - Stringblade additionally grants 1 of Swordlight Ward.\n\nUpon entering combat, gain 25 of Exorcising Seal.\nAfter Basic Attack - Stringblade, Mid-air Attack - Stringblade, or Basic Attack - Ephemeral Transcendence deals damage, if Qingxiao has Exorcising Seal, remove Exorcising Seal and trigger Juque Perdition, dealing Aero DMG equal to 400% of Qingxiao's ATK, considered Basic Attack DMG. This effect can be triggered up to once per second. For each stack of Exorcising Seal removed, the target takes 4% more DMG from Juque Perdition for 2s.\nExorcising Seal stacks up to 25 times.",
           "isRecommended": true,
           "pictureUrl": "https://guide-res.aki-game.net/introduction/material/0bed016cd3401e264d14474c7f797eb8/6df46284bde50e8aff3c679472bf98a0.png"
         },
@@ -10628,7 +10854,7 @@
     "guideId": 14021,
     "guideTitle": "Verina All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 8016,
+    "likeCount": 8143,
     "recommendedStats": [
       {
         "name": "Energy Regen",
@@ -10871,7 +11097,7 @@
     "guideId": 14001,
     "guideTitle": "Lumi All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 918,
+    "likeCount": 937,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -11038,10 +11264,10 @@
     "teammates": [
       {
         "main": {
-          "name": "Sanhua",
-          "star": 4,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/016f91853740e75f2548041f7b86db3b.png",
-          "roleGbId": "1102"
+          "name": "Carlotta",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
+          "roleGbId": "1107"
         },
         "spares": [
           {
@@ -11129,7 +11355,7 @@
     "guideId": 10006,
     "guideTitle": "Getting Started: The Shorekeeper Guide",
     "author": "Krow",
-    "likeCount": 16681,
+    "likeCount": 17013,
     "recommendedStats": [
       {
         "name": "Energy Regen",
@@ -11291,39 +11517,33 @@
     "teammates": [
       {
         "main": {
-          "name": "Carlotta",
+          "name": "Jingran",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
-          "roleGbId": "1107"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3b3c0d664435a2fa97373594dd68ba01/7ba64e1c268d88cf24c5e6e63f7449a3.png",
+          "roleGbId": "1212"
         },
         "spares": [
           {
-            "name": "Changli",
+            "name": "Zani",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/6b08d1da05d2ce8bf65033419bd3ab90.png",
-            "roleGbId": "1205"
-          },
-          {
-            "name": "Jinhsi",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
-            "roleGbId": "1304"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e0d01f1b2ae2b6adfd257c349484d292.png",
+            "roleGbId": "1507"
           }
         ]
       },
       {
         "main": {
-          "name": "Zhezhi",
+          "name": "Iuno",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c8f2296790674a0b95dd8b328a10f448.png",
-          "roleGbId": "1105"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/0b8b32ec96d68a517072c0d83846be60.png",
+          "roleGbId": "1410"
         },
         "spares": [
           {
-            "name": "Camellya",
+            "name": "Phoebe",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c4cb80b5c5cfe32ba1308f10dd509e1d.png",
-            "roleGbId": "1603"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/b18600fa14f98402ba75b5661494b3ee.png",
+            "roleGbId": "1506"
           }
         ]
       }
@@ -11382,7 +11602,7 @@
     "guideId": 14018,
     "guideTitle": "Phoebe All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 7363,
+    "likeCount": 7492,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -11539,17 +11759,17 @@
     "teammates": [
       {
         "main": {
-          "name": "Rover: Spectro",
+          "name": "Zani",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/3952a43dc10d6b5babe8e84c88517126.png",
-          "roleGbId": "1501"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e0d01f1b2ae2b6adfd257c349484d292.png",
+          "roleGbId": "1507"
         },
         "spares": [
           {
-            "name": "Sanhua",
-            "star": 4,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/016f91853740e75f2548041f7b86db3b.png",
-            "roleGbId": "1102"
+            "name": "Rover: Spectro",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/ebc1ec3a5f3ce13058390564e0513cd3.png",
+            "roleGbId": "1502"
           }
         ]
       },
@@ -11624,7 +11844,7 @@
     "guideId": 14067,
     "guideTitle": "Zani All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 11341,
+    "likeCount": 11492,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -11884,7 +12104,7 @@
     "guideId": 14107,
     "guideTitle": "Severed Bane: Chisa Guide",
     "author": "Void Enigma",
-    "likeCount": 23751,
+    "likeCount": 24123,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -12136,7 +12356,7 @@
     "guideId": 14109,
     "guideTitle": "True Color Biker: Lynae Guide",
     "author": "Void Enigma",
-    "likeCount": 18561,
+    "likeCount": 18846,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -12210,59 +12430,59 @@
           "type": "Forte Circuit",
           "recommendLevel": 10,
           "description": "Optical Sampling Stage\nLynae is in \"Optical Sampling Stage\" by default. While in this state, \"Overflow\" recovers during certain skills.\n\nKaleidoscopic Parade\nCasting Basic Attack - Spark Collision sends Lynae into \"Kaleidoscopic Parade\". In this state, Lynae continuously recovers \"Lumiflow\" while moving on the ground or during certain periods of certain skills. Lynae will not Walk during this state, and her Running and Sprinting will be replaced by the faster Free Skating and Speed Skating.\n\nBasic Attack - Polychrome Leap\nWhile in \"Kaleidoscopic Parade\", with at least 1/3 of the max \"Lumiflow\", Jump is replaced by Basic Attack - Polychrome Leap.\nConsume 1/3 of the max \"Lumiflow\" to deal Spectro DMG. Inflict \"Photochromic Flux\" on targets hit. Successful Dodges can be triggered within a certain time during this skill. While airborne, Basic Attack - Polychrome Leap chains up to 3 stages. Switching to another Resonator resets the combo.\nWhile in combat, each stage of Basic Attack - Polychrome Leap cast recovers 1 point of \"True Color\".\nWithin a certain time after Basic Attack - Polychrome Leap Stage 1 Normal Attack on the ground to cast Kaleidoscopic Parade - Basic Attack Stage 2.\nCasting Basic Attack - Polychrome Leap Stage 2 also pulls in nearby targets.\n\nBasic Attack - Iridescent Splash\nDuring \"Kaleidoscopic Parade\", when Lynae is in mid-air with 3 points of \"True Color\", and Basic Attack - Visual Impact is on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict \"Photochromic Flux\" on targets hit.\nThis skill consumes 3 points of \"True Color\".\nNormal Attack within a certain time during this skill to cast Kaleidoscopic Parade - Basic Attack Stage 2.\n\nBasic Attack - Visual Impact\nDuring \"Kaleidoscopic Parade\", when Lynae is in mid-air with 3 points of \"True Color\", and this skill is not on cooldown, Normal Attack or Resonance Skill to deal Spectro DMG and inflict \"Photochromic Flux\" on targets hit.\nThis skill consumes 3 points of \"True Color\" and grants all nearby Resonators in the team 40 points of Tune Break Boost for 30s.\nNormal Attack within a certain time during this skill to cast Kaleidoscopic Parade - Basic Attack Stage 2. \n\nResonance Mode\nInflict \"Photochromic Flux\" when hitting a target with Basic Attack - Polychrome Leap, Basic Attack - Iridescent Splash, Basic Attack - Visual Impact and Intro Skill - Time to Show Some Colors!.\nLynae can switch between Resonance Mode - Tune Rupture and Resonance Mode - Tune Strain:\n- When in Resonance Mode - Tune Rupture, \"Photochromic Flux\" inflicts \"Tune Rupture - Shifting\" on targets for 25s.\n- When in Resonance Mode - Tune Strain, \"Photochromic Flux\" inflicts \"Tune Strain - Shifting\" on targets for 25s.\n\nTune Rupture Response - Spectral Analysis\nDeal an instance of Spectro DMG, considered Tune Rupture DMG, to targets within range affected by \"Tune Rupture - Interfered\".\n\nOverflow\nLynae can hold up to 120 points of Overflow.\nWhile in \"Optical Sampling Stage\", \"Overflow\" recovers during Basic Attack, Lynae-Style Palettes, Mid-air Attack, and Dodge Counter, or when Intro Skill is cast.\nWhen \"Overflow\" is full, Basic Attack - Spark Collision becomes available.\nCasting Basic Attack - Spark Collision removes all \"Overflow\".\n\nLumiflow\nLynae can hold up to 120 points of Lumiflow.\nDuring \"Kaleidoscopic Parade\":\n- Restore 20% of Lumiflow per second when Lynae is moving on the ground/climbing, or performs a successful Dodge on the ground, or within a certain time during Kaleidoscopic Parade - Basic Attack, Kaleidoscopic Parade - Ground Heavy Attack, Kaleidoscopic Parade - Mid-air Heavy Attack, Kaleidoscopic Parade - Dodge Counter, Additive Color, ground Dodge, Intro Skill, or Basic Attack - To a Vivid Tomorrow!.\n- Lumiflow starts to deplete by 20% per second while Lynae is staying still on the ground/climbing/swimming or off the field, or after a certain time following the use of the skills listed above.\n- \"Lumiflow\" does not change while Lynae is not in any of the states described above.\nExiting \"Kaleidoscopic Parade\" removes all \"Lumiflow\".\nWith 120 points of \"Lumiflow\", Lynae's roller skating speed further increases. Speed Skating consumes STA over time.\n\nTrue Color\nLynae can hold up to 3 points of True Color.\nDuring combat, each time Basic Attack - Polychrome Leap is cast, gain 1 point of \"True Color\". With 3 points of \"True Color\", Basic Attack - Iridescent Splash and Basic Attack - Visual Impact become available.\nExiting \"Kaleidoscopic Parade\" removes all \"True Color\".",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/37465b547f0d0c89b8efe96b39bd6416.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/37465b547f0d0c89b8efe96b39bd6416.png"
         },
         {
           "name": "Prismatic Overblast",
           "type": "Resonance Liberation",
           "recommendLevel": 10,
           "description": "Deal Spectro DMG. Casting this skill increases the DMG dealt by all nearby Resonators in the team by 24% for 30s.\n\nBasic Attack - To a Vivid Tomorrow!\nNormal Attack within a certain time after casting Resonance Liberation - Prismatic Overblast to cast Basic Attack - To a Vivid Tomorrow!, dealing Spectro DMG.\nWhile in \"Kaleidoscopic Parade\", Normal Attack within a certain time during the skill to cast Kaleidoscopic Parade - Basic Attack Stage 2.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/623d26d1a5937a5428b37d29dd340c2b.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/623d26d1a5937a5428b37d29dd340c2b.png"
         },
         {
           "name": "Chroma Drift",
           "type": "Normal Attack",
           "recommendLevel": 10,
           "description": "Basic Attack\nor hold Normal Attack to perform up to 3 consecutive attacks, dealing Spectro DMG.\n\nMid-air Attack\nConsume STA to perform Plunging Attack, dealing Spectro DMG.\n\nDodge Counter\nNormal Attack right after a successful Dodge to attack the target, dealing Spectro DMG.\n\nBasic Attack - Spark Collision\nWith full \"Overflow\" in the \"Optical Sampling Stage\", hold Normal Attack to enter a charging state.\nDuring this state, 15 points of \"Overflow\" will be converted to 12.5% of \"Lumiflow\" every 0.2s. Lynae is immune to interruption and takes 0.5 less DMG.\nUpon releasing Normal Attack or when \"Lumiflow\" is full, Lynae casts Spark Collision of varying strengths based on the ratio of \"Lumiflow\", dealing Spectro DMG:\n- Spark Collision Lv. 1: \"Lumiflow\" <50%\n- Spark Collision Lv. 2: 50% ≤ \"Lumiflow\" < 100%\n- Spark Collision Lv. 3: \"Lumiflow\"=100%\n\nKaleidoscopic Parade - Basic Attack\nWhile in \"Kaleidoscopic Parade\", Basic Attack is replaced with Kaleidoscopic Parade - Basic Attack.\nPerform up to 5 consecutive attacks, dealing Spectro DMG.\nWith 120 points of \"Lumiflow\", Kaleidoscopic Parade - Basic Attack Stage 1 & 4 track enemies in a greater distance.\n\nKaleidoscopic Parade - Ground Heavy Attack\nWhile in \"Kaleidoscopic Parade\", hold Normal Attack on the ground to cast this skill. Consume STA to continuously attack the target, dealing Spectro DMG, considered Basic Attack DMG. Release to cast Kaleidoscopic Parade - Graffiti Blast, dealing Spectro DMG, considered Basic Attack DMG.\n\nKaleidoscopic Parade - Mid-air Heavy Attack\nWhile in \"Kaleidoscopic Parade\", hold Normal Attack in mid-air to cast this skill. Consume STA to attack the target, dealing Spectro DMG, considered Basic Attack DMG.\nCannot gain new charges while in the air. The available charges reset when Lynae is the active Resonator and is on the ground.\n\nKaleidoscopic Parade - Mid-air Attack\nWhile in \"Kaleidoscopic Parade\", Mid-air Attack is replaced with Kaleidoscopic Parade - Mid-air Attack.\nConsume STA to perform Plunging Attack, dealing Spectro DMG.\n\nKaleidoscopic Parade - Dodge Counter\nWhile in \"Kaleidoscopic Parade\", Dodge Counter is replaced with Kaleidoscopic Parade - Dodge Counter.\nNormal Attack right after a successful Dodge to attack the target, dealing Spectro DMG.\nWhile in \"Kaleidoscopic Parade\", Normal Attack shortly after casting this skill to cast Kaleidoscopic Parade - Basic Attack Stage 2.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/d108feef6eaa282c29b0f563dc8a5809.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/d108feef6eaa282c29b0f563dc8a5809.png"
         },
         {
           "name": "Lynae-Style Palettes",
           "type": "Resonance Skill",
           "recommendLevel": 10,
           "description": "Lynae-Style Palettes\nResonance Skill to deal Spectro DMG. \nWhile in \"Kaleidoscopic Parade\", hold Resonance Skill to attack the target, dealing Spectro DMG and exiting the \"Kaleidoscopic Parade\". \nNormal Attack within a certain time after this skill to cast Basic Attack Stage 2.\nLynae-Style Palettes and Additive Color share a cooldown.\n\nAdditive Color\nDuring \"Kaleidoscopic Parade\", Resonance Skill on the ground to attack the target, dealing Spectro DMG.\nWithin a certain time during the skill, Normal Attack to cast Kaleidoscopic Parade - Basic Attack Stage 2.\nLynae-Style Palettes and Additive Color share a cooldown.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/e8c02866bf878359b0f9683c2ca12c1a.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/e8c02866bf878359b0f9683c2ca12c1a.png"
         },
         {
           "name": "Time to Show Some Colors!",
           "type": "Intro Skill",
           "recommendLevel": 8,
           "description": "Deal Spectro DMG, inflicting \"Photochromic Flux\" on targets hit.\nWhile in \"Optical Sampling Stage\", casting this skill recovers 100 points of \"Overflow\".",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/adb6836ed5c92e40b6b9da6f44daa557.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/adb6836ed5c92e40b6b9da6f44daa557.png"
         }
       ],
       "fixedSkills": [
         {
           "name": "Colors Never Fade!",
           "type": "Inherent Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/12b1a687003f7e239bce6109b4896ae5.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/12b1a687003f7e239bce6109b4896ae5.png"
         },
         {
           "name": "\"Adaptive Optics: Everyday Applications\"",
           "type": "Inherent Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/e0d8b98be29e687f6178e6371a5ece9c.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/e0d8b98be29e687f6178e6371a5ece9c.png"
         }
       ],
       "keynoteSkills": [
         {
           "name": "Let's Hit the Road!",
           "type": "Outro Skill",
-          "icon": "https://guide-res.aki-game.net/introduction/material/b0570d7b7ffcdcc93401de25ca755c3f/0bbb8832d076652e21698f87d7fc66b2.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/0bbb8832d076652e21698f87d7fc66b2.png"
         },
         {
           "name": "Spectral Analysis",
           "type": "Tune Break",
-          "icon": "https://guide-res.aki-game.net/introduction/material/608d53b238ae71dc1f063294bdc640b7/c3b330f81aa9a3d65961ade1cde5d1bc.png"
+          "icon": "https://guide-res.aki-game.net/introduction/material/e8237bece84b48500c6ef7cf4d9b78ab/c3b330f81aa9a3d65961ade1cde5d1bc.png"
         }
       ]
     },
@@ -12309,12 +12529,6 @@
             "star": 5,
             "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/cca7f28cb5e35e396e2f027394780b9a.png",
             "roleGbId": "1108"
-          },
-          {
-            "name": "Luuk Herssen",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/53996829319d425f877060d282523896.png",
-            "roleGbId": "1510"
           }
         ]
       },
@@ -12389,7 +12603,7 @@
     "guideId": 14112,
     "guideTitle": "The Nurse of Death: Luuk Herssen",
     "author": "Void Enigma",
-    "likeCount": 8655,
+    "likeCount": 8878,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -12642,7 +12856,7 @@
     "guideId": 14120,
     "guideTitle": "Lucy All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 6536,
+    "likeCount": 6774,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -12889,13 +13103,256 @@
       ]
     }
   },
+  "1512": {
+    "roleGbId": "1512",
+    "name": "Lily",
+    "guideId": 14135,
+    "guideTitle": "Lily the Sleepy",
+    "author": "Void Enigma",
+    "likeCount": 2054,
+    "recommendedStats": [
+      {
+        "name": "Energy Regen",
+        "target": "260.0%",
+        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/90b1c8a1d3c8d4d6065aee893213bab5.png"
+      }
+    ],
+    "echo": {
+      "mainEchoName": "Formrender",
+      "mainEchoCost": 3,
+      "mainEchoIcon": "https://guide-res.aki-game.net/introduction/material/1c27ce1fe7e633679092f5e5500e55c5/af4f22aaa167ad4c863ce7c41948c7d5.png",
+      "mainEchoSkill": "Use Echo Skill to summon a Formrender, dealing 273.60% Fusion DMG.\nThe Resonator with this Echo equipped in the main slot gains 10.00% Energy Regen.\nCD: 20s",
+      "sonataSets": [
+        {
+          "name": "Flower of Tinged Yearning",
+          "pieces": 5,
+          "effect": "Healing a Resonator in the team increases the ATK of all Resonators in the team by 10% for 30s. Effects of the same name cannot be stacked. While the effect is active, if the Resonator gains Unison or triggers Unison Response, their ATK is further increased by 15%.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/54923d0a0299b1b1cc566702fe83d5ba/8706fd84bdeda9d836fe70ea347366f3.png"
+        },
+        {
+          "name": "Flower of Tinged Yearning",
+          "pieces": 2,
+          "effect": "Healing + 10%",
+          "icon": "https://guide-res.aki-game.net/introduction/material/54923d0a0299b1b1cc566702fe83d5ba/8706fd84bdeda9d836fe70ea347366f3.png"
+        }
+      ],
+      "slots": [
+        {
+          "cost": 3,
+          "mainStat": "Energy Regen",
+          "secondaryStat": "ATK"
+        },
+        {
+          "cost": 4,
+          "mainStat": "Healing Bonus",
+          "secondaryStat": "ATK"
+        },
+        {
+          "cost": 3,
+          "mainStat": "Energy Regen",
+          "secondaryStat": "ATK"
+        },
+        {
+          "cost": 1,
+          "mainStat": "HP%",
+          "secondaryStat": "HP"
+        },
+        {
+          "cost": 1,
+          "mainStat": "HP%",
+          "secondaryStat": "HP"
+        }
+      ],
+      "substatPriorityHtml": "<p>Energy Regen &gt; HP</p>",
+      "substatPriorityText": "Energy Regen > HP"
+    },
+    "skills": {
+      "priorityOrder": [
+        {
+          "name": "Dreamland of Flowers",
+          "type": "Forte Circuit",
+          "recommendLevel": 10,
+          "description": "Dream Perfume\nCan hold up to 300 points.\nBasic Attack, Mid-air Attack, and Dodge Counter restore Dream Perfume when dealing damage.\nCasting Resonance Skill - Reverie Blend or Resonance Skill - Nightmare Blend restores 130 points of Dream Perfume.\nCasting Intro Skill - Eternal Bloom restores 130 points of Dream Perfume.\n\nDreambell Chime\nCan hold up to 300 points.\nCan be gained continuously during Heavy Attack - Woven Fairytale and Heavy Attack - Woven Phantasm. Any unconsumed Dreambell Chime will be converted into an equal amount of Dream Perfume.\n\nHeavy Attack - Woven Fairytale\nWhen Dream Perfume is full, hold Normal Attack to cast Heavy Attack - Woven Fairytale, consuming all Dream Perfume to grant 1 stack of Dream Shelter. During the skill, Lily pulls in nearby targets and continuously deals Spectro DMG to them. She also heals all Resonators in the team every second for 2s.\nCasting Heavy Attack - Woven Fairytale grants Lily Wish of Praying Dream.\nSwitching to another Resonator during Heavy Attack - Woven Fairytale ends the skill immediately.\nLily continuously gains Dreambell Chime and Concerto Energy (up to 30 points) during the skill.\nWhen Dreambell Chime reaches 300 points, or hold Normal Attack to end the skill immediately and cast Heavy Attack - Fairytale's Finale. Heavy Attack - Fairytale's Finale is automatically cast at the end of Heavy Attack - Woven Fairytale. Casting Heavy Attack - Fairytale's Finale consumes all Dreambell Chime.\n\nHeavy Attack - Fairytale's Finale\nAttack targets within range, dealing Spectro DMG.\nFor every 1% of Lily's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and 1% Crit. DMG, up to 160%.\nLily gains Sillage for 6s while casting this skill. Casting Outro Skill consumes Sillage and grants Silvered Dream to Resonators in the team. This effect can be triggered once every 20s.\nLily cannot be switched out while casting this skill.\n\nHeavy Attack - Woven Phantasm\nWhen Dream Perfume is full, hold Normal Attack to cast Heavy Attack - Woven Phantasm, consuming all Dream Perfume to grant 1 stack of Dream Shelter. During the skill, Lily pulls in nearby targets and continuously deals Spectro DMG to them. She also heals all Resonators in the team every second for 2s.\nCasting Heavy Attack - Woven Phantasm grants Lily Wish of Praying Dream.\nSwitching to another Resonator during Heavy Attack - Woven Phantasm ends the skill immediately.\nLily continuously gains Dreambell Chime and Concerto Energy (up to 30 points) during the skill.\nWhen Dreambell Chime reaches 300 points, or hold Normal Attack to end the skill immediately and cast Heavy Attack - Phantasm's End. Heavy Attack - Phantasm's End is automatically cast at the end of Heavy Attack - Woven Phantasm. Casting Heavy Attack - Phantasm's End consumes all Dreambell Chime.\n\nHeavy Attack - Phantasm's End\nAttack targets within range, dealing Spectro DMG.\nFor every 1% of Lily's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and 1% Crit. DMG, up to 160%.\nLily gains Sillage for 6s while casting this skill. Casting Outro Skill consumes Sillage and grants Silvered Dream to Resonators in the team. This effect can be triggered once every 20s.\nLily cannot be switched out while casting this skill.\n\nSilvered Dream\nLasts for 30s.\nWhen the Resonator with this effect is the active Resonator and can trigger Unison Response, each stack of Unison Boon on the team increases their ATK by 0.1% for every 1% of Lily's Energy Regen exceeding 190%, up to 7%, counting up to 4 stacks of Unison Boon.\nThe active Resonator's Echo Skill DMG gains more Crit. Rate and Crit. DMG. For every 0.7% of Lily's Energy Regen exceeding 190%, the Crit. Rate of Echo Skill DMG is increased by 0.1%, up to 10%, and the Crit. DMG of Echo Skill DMG is increased by 0.2%, up to 20%.\nAll Resonators in the team gain increased resistance to interruption.\n\nDream Shelter\nCasting Heavy Attack - Woven Fairytale or Heavy Attack - Woven Phantasm grants 1 stack of Dream Shelter, stacking up to 1 time. Dream Shelter is removed when Heavy Attack - Fairytale's Finale or Heavy Attack - Phantasm's End ends, or when Heavy Attack - Woven Fairytale or Heavy Attack - Woven Phantasm is interrupted. Receiving damage from an enemy target consumes 1 stack of Dream Shelter to grant Lily immunity to interruption and reduce the DMG taken by 60% for 1s. This effect can be triggered once per second.\n\nWish of Praying Dream\nCan be gained once every 25s.\nWhen Lily has Wish of Praying Dream, the current Heavy Attack - Woven Fairytale or Heavy Attack - Woven Phantasm consumes Wish of Praying Dream to increase the skill's healing by 400%.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/91f00b0ee71be0b117629da1e6166123.png"
+        },
+        {
+          "name": "Into the Dream Cradle",
+          "type": "Resonance Liberation",
+          "recommendLevel": 10,
+          "description": "Casting this skill sends Lily into Slumberland and grants her Cradle Lullaby.\nCasting this skill also grants Lily a Shield equal to 100% of her Max HP for 4s. This Shield will not be passed on to the incoming Resonator.\nCan be cast in mid-air close to the ground.\n\nSlumberland\nLasts for 50s. When Lily is in Slumberland, she heals the nearby active Resonator every 3s. During Slumberland, use directional input to command Dreambind to attack, dealing Spectro DMG to nearby targets. Dreambind pulls in targets within a certain range every 5s while attacking, and stops attacking 10s after movement stops. Resonance Liberation again during Slumberland to end it early.\nWhen Lily is in Slumberland and a Resonator in the team other than Lily casts Intro Skill, targets within a certain range are pulled in. This effect can be triggered once every 10s. Lily is immune to interruption during Slumberland and takes 50% less DMG.\nSwitching to another Resonator during Slumberland keeps Lily on the field but stops the attacks of Dreambind. Lily leaves the field when Slumberland ends, or earlier if she gets too far from the active Resonator. Casting Intro Skill - Eternal Bloom also ends Slumberland immediately.\n\nCradle Lullaby\nLasts for 25s. While this effect is active, each Intro Skill cast by a Resonator in the team other than Lily grants 1 stack of Dream Aroma. Cradle Lullaby is removed when Lily is the incoming Resonator.\n\nDream Aroma\nStacks up to 4 times. Each stack increases the ATK of all Resonators in the team by 0.1% for every 1% of Lily's Energy Regen exceeding 190%, up to 7%. This effect is removed when Lily is the incoming Resonator or when Cradle Lullaby ends.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/49ee4588edfad69ed4797c8074b292d7.png"
+        },
+        {
+          "name": "Blooming Dream",
+          "type": "Intro Skill",
+          "recommendLevel": 8,
+          "description": "First Bloom\nAttack the target, dealing Spectro DMG. Normal Attack shortly after casting this skill to cast Basic Attack Stage 3.\n\nEternal Bloom\nAfter casting Resonance Liberation - Into the Dream Cradle, Lily's next Intro Skill First Bloom is replaced with Eternal Bloom. When cast, it attacks the target, dealing Spectro DMG.\nFor every 1% of Lily's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and 1% Crit. DMG, up to 160%.\nCasting this skill grants Deep Dream Fragrance for 8s. Casting Heavy Attack - Woven Fairytale or Heavy Attack - Woven Phantasm consumes Deep Dream Fragrance to additionally grant 100 points of Dreambell Chime.\nNormal Attack shortly after casting this skill to cast Basic Attack Stage 3.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/2fdef55d786d477c408200d23d9fe01b.png"
+        },
+        {
+          "name": "Mend and Cleanse",
+          "type": "Normal Attack",
+          "recommendLevel": 6,
+          "description": "Basic Attack\nrepeatedly or hold Normal Attack to perform up to 4 consecutive attacks, dealing Spectro DMG.\n\nMid-air Attack\nConsume STA to perform a Plunging Attack, dealing Spectro DMG.\n\nDodge Counter\nNormal Attack shortly after a successful Dodge to attack the target, dealing Spectro DMG. Normal Attack shortly after casting this skill to cast Basic Attack Stage 4.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/e272ff84578af0b3204fc95b6411ddcd.png"
+        },
+        {
+          "name": "Blooming Dream",
+          "type": "Intro Skill",
+          "recommendLevel": 8,
+          "description": "First Bloom\nAttack the target, dealing Spectro DMG. Normal Attack shortly after casting this skill to cast Basic Attack Stage 3.\n\nEternal Bloom\nAfter casting Resonance Liberation - Into the Dream Cradle, Lily's next Intro Skill First Bloom is replaced with Eternal Bloom. When cast, it attacks the target, dealing Spectro DMG.\nFor every 1% of Lily's Energy Regen exceeding 100%, this skill gains 0.5% Crit. Rate, up to 80%, and 1% Crit. DMG, up to 160%.\nCasting this skill grants Deep Dream Fragrance for 8s. Casting Heavy Attack - Woven Fairytale or Heavy Attack - Woven Phantasm consumes Deep Dream Fragrance to additionally grant 100 points of Dreambell Chime.\nNormal Attack shortly after casting this skill to cast Basic Attack Stage 3.",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/2fdef55d786d477c408200d23d9fe01b.png"
+        }
+      ],
+      "fixedSkills": [
+        {
+          "name": "Woven Scent",
+          "type": "Inherent Skill",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/8b80dffaacc359e4d174b118083f306f.png"
+        },
+        {
+          "name": "Flowers for You",
+          "type": "Inherent Skill",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/dafe4b400b8d8348bb26d1c446eb58fd.png"
+        }
+      ],
+      "keynoteSkills": [
+        {
+          "name": "Blooming Fragrance",
+          "type": "Outro Skill",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/ad6dc90dd424526028a30d455c5798ac.png"
+        },
+        {
+          "name": "Tune Break: Pistols",
+          "type": "Tune Break",
+          "icon": "https://guide-res.aki-game.net/introduction/material/84a2894163bbdaf91f3cc0ea509ab014/bac0be7c6ee338c5deadb87e51a263a9.png"
+        }
+      ]
+    },
+    "weapons": {
+      "bestInSlot": {
+        "name": "Lullaby",
+        "star": 5,
+        "weaponType": "Pistols",
+        "effectName": "Dreamland Solace",
+        "effectDescription": "Increases Max HP by (12%/15%/18%/21%/24%). Casting Resonance Liberation restores (8/10/12/14/16) points of Concerto Energy, triggered once every (20/20/20/20/20)s. All Resonators in the team gain Soothed Soul for (30/30/30/30/30)s when the wielder provides healing with Heavy Attack. When Soothed Soul is active, if a Resonator in the team gains Unison or triggers Unison Response, that Resonator gains (16%/20%/24%/28%/32%) ATK increase for (30/30/30/30/30)s. This effect is removed when Soothed Soul ends. When the wielder provides healing with Heavy Attack, the active Resonator also gains (24%/30%/36%/42%/48%) Echo Skill DMG Bonus for (30/30/30/30/30)s. Effects of the same name do not stack.",
+        "pictureUrl": "https://guide-res.aki-game.net/introduction/material/1ba3b7f117abeb4ab2b7d826569f8ef0/57b8eb96142cdc66c276a6d9ba12ef8f.png"
+      },
+      "alternatives": [
+        {
+          "name": "Cadenza",
+          "star": 4,
+          "weaponType": "Pistols",
+          "effectName": "Ceaseless Aria",
+          "effectDescription": "When Resonance Skill is cast, restores (8/10/12/14/16) Concerto Energy. This effect can be triggered (1/1/1/1/1) times every (20/20/20/20/20)s.",
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/1d091c3b53c06011fe0ca9f8aa3dbf9c.png"
+        },
+        {
+          "name": "Static Mist",
+          "star": 5,
+          "weaponType": "Pistols",
+          "effectName": "Stormy Resolution",
+          "effectDescription": "Increases Energy Regen by (12.8%/16%/19.2%/22.4%/25.6%). Incoming Resonator's ATK is increased by (10%/12.5%/15%/17.5%/20%) for (14/14/14/14/14)s, stackable for up to (1/1/1/1/1) times after the wielder casts Outro Skill.",
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/a1bccdbd9290f4edcb5e00d86df13430.png"
+        }
+      ],
+      "analysisHtml": "<p>Lullaby is Lily's signature weapon and best option. It grants an increase to ATK and Echo Skill DMG whenever Lily uses her Heavy Attack or heals with Heavy Attack. It also allows Lily to meet her Energy Regen requirements easily.<br><br>Cadenza is an excellent secondary option, granting amazing concerto generation, and a large amount of Energy Regen to help reach her Energy Regen Requirements.<br><br>Static Mist is a decent option for Lily. It grants minor Energy Regen and grants the incoming Resonator increased Attack when triggering an Outro Skill.</p>"
+    },
+    "teammates": [
+      {
+        "main": {
+          "name": "Hsin",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/2bd0b218329cc047e2b294056dcc5181/0e707e81e4a7c7b133dbf5c962baeed0.png",
+          "roleGbId": "1311"
+        },
+        "spares": [
+          {
+            "name": "Phrolova",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/246a6e7486ae99e97fb5f9f1e28bf5c2.png",
+            "roleGbId": "1608"
+          },
+          {
+            "name": "Sigrika",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/a3b0035d8d82501df8c7f8fd5591fb39.png",
+            "roleGbId": "1412"
+          }
+        ]
+      },
+      {
+        "main": {
+          "name": "Suoming",
+          "star": 5,
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/47b38add35af39ee8218fe1733ab4d54/54fd2e32125570d522a2215931905740.png",
+          "roleGbId": "1312"
+        },
+        "spares": [
+          {
+            "name": "Qiuyuan",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/d5e2a4a3f93538f69107a2ee95222de4.png",
+            "roleGbId": "1411"
+          }
+        ]
+      }
+    ],
+    "resonanceChain": {
+      "recommendDescriptionHtml": "<p>S1: This upgrade allows Lily to reach her max ATK % buff after two Intro Skills instead of 3, increasing the overall teams damage in Unison teams, and making her much more flexible in other team compositions.<br><br>S2: Provides additional buffs when you reach full stacks of Dream Aroma. Including 8% Crit Rate, 24 % Crit DMG, and 28% attack. An excellent stopping point to buff your overall teams damage.<br><br>S3: Provides additional buffs such as Concerto generation, and Dream Purfumes, greatly decreasing her overall rotation time.</p>",
+      "chains": [
+        {
+          "sequence": 1,
+          "name": "Look, White Flowers from the Ruins of Dreams",
+          "description": "Lily is immune to interruption while casting Heavy Attack - Woven Fairytale, Heavy Attack - Woven Phantasm, Heavy Attack - Fairytale's Finale, or Heavy Attack - Phantasm's End.\nWhile Cradle Lullaby is active, each Intro Skill cast by a Resonator in the team other than Lily now grants 2 stacks of Dream Aroma.",
+          "isRecommended": true,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/eaaef537b5db01b28e9f037ffc82bb26/49f3b6be1ff7a89a3acc69883cd387cf.png"
+        },
+        {
+          "sequence": 2,
+          "name": "Listen, a Requiem from the Dream Cradle",
+          "description": "While Cradle Lullaby is active, when a Resonator in the team other than Lily casts an Intro Skill, each stack of Dream Aroma additionally increases Crit. Rate by 2% and Crit. DMG by 6%.",
+          "isRecommended": true,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/eaaef537b5db01b28e9f037ffc82bb26/40da3c2df8dcd37b570606d09635a1ac.png"
+        },
+        {
+          "sequence": 3,
+          "name": "May Your Soul Wander No More",
+          "description": "Lily additionally gains 170 of Dream Perfume upon entering combat, triggered once every 12s. After Lily casts Intro Skill - Eternal Bloom, she additionally gains 170 of Dream Perfume.\nCasting Resonance Liberation - Into the Dream Cradle additionally restores 10 points of Concerto Energy.\nDealing DMG with Heavy Attack - Fairytale's Finale or Heavy Attack - Phantasm's End additionally restores 10 points of Resonance Energy.\nDuring Heavy Attack - Woven Fairytale or Heavy Attack - Woven Phantasm, Lily gains Dreambell Chime faster.",
+          "isRecommended": true,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/eaaef537b5db01b28e9f037ffc82bb26/cba085dd9a27eb977b8514d07dd403b0.png"
+        },
+        {
+          "sequence": 4,
+          "name": "May Your Past Sink into Silence",
+          "description": "Slumberland's healing is increased by 30%.",
+          "isRecommended": false,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/eaaef537b5db01b28e9f037ffc82bb26/148bbc172d22cea5c05363d6ce845daf.png"
+        },
+        {
+          "sequence": 5,
+          "name": "May You Find Peace in Endless Light",
+          "description": "While Lily is in Slumberland, the pull-in effect range is increased by 50% when a Resonator in the team other than Lily casts Intro Skill.",
+          "isRecommended": false,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/eaaef537b5db01b28e9f037ffc82bb26/ebecca47cc0b8022e2b6938077033456.png"
+        },
+        {
+          "sequence": 6,
+          "name": "May My Reverie Never End",
+          "description": "The Spectro DMG dealt by Heavy Attack - Fairytale's Finale and Heavy Attack - Phantasm's End is increased by 100%.\nThe Spectro DMG dealt by Intro Skill - Eternal Bloom is increased by 700%.",
+          "isRecommended": false,
+          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/eaaef537b5db01b28e9f037ffc82bb26/1bf85244f1c718993ea6721b4b0eddff.png"
+        }
+      ]
+    }
+  },
   "1601": {
     "roleGbId": "1601",
     "name": "Taoqi",
     "guideId": 14053,
     "guideTitle": "Taoqi All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 1207,
+    "likeCount": 1218,
     "recommendedStats": [
       {
         "name": "DEF",
@@ -13137,7 +13594,7 @@
     "guideId": 14034,
     "guideTitle": "Danjin All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 2968,
+    "likeCount": 2988,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -13389,7 +13846,7 @@
     "guideId": 14050,
     "guideTitle": "Camellya All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 8603,
+    "likeCount": 8830,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -13655,7 +14112,7 @@
     "guideId": 14061,
     "guideTitle": "Havoc Rover All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 6375,
+    "likeCount": 6466,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -13916,7 +14373,7 @@
     "guideId": 14002,
     "guideTitle": "Roccia All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 2258,
+    "likeCount": 2324,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -14163,7 +14620,7 @@
     "guideId": 14007,
     "guideTitle": "Cantarella All-Round Build Guide",
     "author": "WW Echoes",
-    "likeCount": 10335,
+    "likeCount": 10481,
     "recommendedStats": [
       {
         "name": "Crit. DMG",
@@ -14325,34 +14782,34 @@
     "teammates": [
       {
         "main": {
-          "name": "Jinhsi",
+          "name": "Phrolova",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
-          "roleGbId": "1304"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/246a6e7486ae99e97fb5f9f1e28bf5c2.png",
+          "roleGbId": "1608"
         },
         "spares": [
           {
-            "name": "Roccia",
+            "name": "Jinhsi",
             "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/8c0be7d51ff69ecaf9f6dd6a8825f804.png",
-            "roleGbId": "1606"
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f0f853fc28b06aab285db5ab274bec52.png",
+            "roleGbId": "1304"
+          },
+          {
+            "name": "Carlotta",
+            "star": 5,
+            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/625ace038419ed5f732b60e0fa60d00a.png",
+            "roleGbId": "1107"
           }
         ]
       },
       {
         "main": {
-          "name": "Zhezhi",
+          "name": "Shorekeeper",
           "star": 5,
-          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/c8f2296790674a0b95dd8b328a10f448.png",
-          "roleGbId": "1105"
+          "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
+          "roleGbId": "1505"
         },
         "spares": [
-          {
-            "name": "Shorekeeper",
-            "star": 5,
-            "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/890adae97f3ec5f380008a743cbbc563.png",
-            "roleGbId": "1505"
-          },
           {
             "name": "Verina",
             "star": 5,
@@ -14416,7 +14873,7 @@
     "guideId": 14083,
     "guideTitle": " Phrolova All-Round Build Guide ",
     "author": "WW Echoes",
-    "likeCount": 22540,
+    "likeCount": 22805,
     "recommendedStats": [
       {
         "name": "ATK",
@@ -14663,7 +15120,7 @@
     "guideId": 14126,
     "guideTitle": "Azure Havoc Bird, Yangyang: Xuanling",
     "author": "Void Enigma",
-    "likeCount": 4690,
+    "likeCount": 5098,
     "recommendedStats": [
       {
         "name": "Crit. Rate",
@@ -14912,169 +15369,6 @@
           "isRecommended": true,
           "pictureUrl": "https://guide-res.aki-game.net/introduction/material/c32fd1b249500d9adabca66ace6c03b5/c97c92534b42c7a2d1635e429488c68d.png"
         }
-      ]
-    }
-  },
-  "1512": {
-    "roleGbId": "1512",
-    "name": "Lily",
-    "guideId": 15120,
-    "guideTitle": "Bloom of Yesterday's Dreamsoil: Lily Guide",
-    "author": "WW Echoes",
-    "likeCount": 14200,
-    "recommendedStats": [
-      {
-        "name": "Crit. Rate",
-        "target": "70.0%",
-        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/010c99bb1c2d524ba20fc04878a3ae87.png"
-      },
-      {
-        "name": "Crit. DMG",
-        "target": "260.0%",
-        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/5df14d26f9f055fbae519b370db8f18f.png"
-      },
-      {
-        "name": "Energy Regen",
-        "target": "120.0%",
-        "icon": "https://guide-res.aki-game.net/introduction/material/e53083b543f0bc7daf7a1ab06e50486f/90b1c8a1d3c8d4d6065aee893213bab5.png"
-      }
-    ],
-    "echo": {
-      "mainEchoName": "Jué",
-      "mainEchoCost": 4,
-      "mainEchoIcon": "https://guide-res.aki-game.net/introduction/material/c16702e5b76e5d836365a6f2ad28a474/e03f1910efcb6c6d2c88f7b539ef447d.png",
-      "mainEchoSkill": "Summon Jué to soar into the air and launch Spectro attacks at enemies, boosting the current character's Resonance Skill DMG Bonus by 16% for 15s.",
-      "sonataSets": [
-        {
-          "name": "Celestial Light",
-          "pieces": 5,
-          "effect": "Spectro DMG + 10%. Upon using Intro Skill, increases Spectro DMG by an additional 30% for 15s.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/c4d88a047905cdb485c0e9abcca20348/96d0ea4658cf1ff2d7b8849b28a2a0ae.png"
-        },
-        {
-          "name": "Celestial Light",
-          "pieces": 2,
-          "effect": "Spectro DMG + 10%.",
-          "icon": "https://guide-res.aki-game.net/introduction/material/c4d88a047905cdb485c0e9abcca20348/96d0ea4658cf1ff2d7b8849b28a2a0ae.png"
-        }
-      ],
-      "slots": [
-        { "cost": 4, "mainStat": "Crit. Rate", "secondaryStat": "ATK" },
-        { "cost": 3, "mainStat": "Spectro DMG Bonus", "secondaryStat": "ATK" },
-        { "cost": 3, "mainStat": "Spectro DMG Bonus", "secondaryStat": "ATK" },
-        { "cost": 1, "mainStat": "ATK%", "secondaryStat": "HP" },
-        { "cost": 1, "mainStat": "ATK%", "secondaryStat": "HP" }
-      ],
-      "substatPriorityHtml": "<p>Crit. Rate/Crit. DMG &gt; ATK% &gt; Resonance Liberation DMG Bonus &gt; Energy Regen</p>",
-      "substatPriorityText": "Crit. Rate/Crit. DMG > ATK% > Resonance Liberation DMG Bonus > Energy Regen"
-    },
-    "skills": {
-      "priorityOrder": [
-        {
-          "name": "Dreamland of Flowers",
-          "type": "Forte Circuit",
-          "recommendLevel": 10,
-          "description": "Enter the Dreamland state to perform continuous barrage attacks with Spectro DMG. Coordinated attacks deal additional Spectro DMG and shred enemy Spectro Resistance.",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliY.webp"
-        },
-        {
-          "name": "Into the Dream Cradle",
-          "type": "Resonance Liberation",
-          "recommendLevel": 10,
-          "description": "Summon a massive dream blossom that bursts in a wide area, dealing heavy Spectro DMG and granting teamwide energy regeneration.",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliC1.webp"
-        },
-        {
-          "name": "Dream Blend",
-          "type": "Resonance Skill",
-          "recommendLevel": 10,
-          "description": "Fire a volley of Spectro-infused floral bullets forward, dealing Spectro DMG and generating Forte energy.",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliB1.webp"
-        },
-        {
-          "name": "Mend and Cleanse",
-          "type": "Normal Attack",
-          "recommendLevel": 8,
-          "description": "Perform up to 4 consecutive dual-pistol strikes dealing Spectro DMG. Hold to perform a high-velocity piercing charged shot.",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconNorGun.webp"
-        },
-        {
-          "name": "Blooming Dream",
-          "type": "Intro Skill",
-          "recommendLevel": 6,
-          "description": "Leap into the field from above, firing dual-pistol Spectro rays dealing Spectro DMG.",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliQTE.webp"
-        }
-      ],
-      "fixedSkills": [
-        {
-          "name": "Woven Scent",
-          "type": "Inherent Skill",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliD1.webp"
-        },
-        {
-          "name": "Flowers for You",
-          "type": "Inherent Skill",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliD2.webp"
-        }
-      ],
-      "keynoteSkills": [
-        {
-          "name": "Blooming Fragrance",
-          "type": "Outro Skill",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconLili/SP_IconLiliT.webp"
-        },
-        {
-          "name": "Tune Break: Pistols",
-          "type": "Tune Break",
-          "icon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Atlas/SkillIcon/SkillIconNor/SP_IconWeakPointBreakGun.webp"
-        }
-      ]
-    },
-    "weapons": {
-      "bestInSlot": {
-        "name": "Lullaby",
-        "star": 5,
-        "weaponType": "Pistols",
-        "effectName": "Floral Symphony",
-        "effectDescription": "Increase ATK by (12%/15%/18%/21%/24%). When dealing Basic Attack or Resonance Skill DMG, increases Spectro DMG Bonus by (10%/12.5%/15%/17.5%/20%) for 14s. When Concerto Energy is consumed, grants all team members (15%/18.75%/22.5%/26.25%/30%) Spectro DMG Amplification for 15s.",
-        "pictureUrl": "https://guide-res.aki-game.net/introduction/material/6b94b82c68eb83e1d3ad74847a44af79/04490ea39fc3c85aea74fc9dcf1ca20e.png"
-      },
-      "alternatives": [
-        {
-          "name": "Static Mist",
-          "star": 5,
-          "weaponType": "Pistols",
-          "effectName": "Stormy Symphony",
-          "effectDescription": "Increases Energy Regen by (12.8%/16%/19.2%/22.4%/25.6%). When Outro Skill is released, increases the incoming Resonator's ATK by (10%/12.5%/15%/17.5%/20%) for 14s.",
-          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/8d3976f029e2765ae3634ec04a2406d7.png"
-        },
-        {
-          "name": "Novaburst",
-          "star": 4,
-          "weaponType": "Pistols",
-          "effectName": "Cosmic Flare",
-          "effectDescription": "Increases ATK by (6%/7.5%/9%/10.5%/12%) for 10s upon casting Resonance Skill, stacking up to 2 times.",
-          "pictureUrl": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/c57dd8a05bb1b1ebafa80d13d2584ec6.png"
-        }
-      ],
-      "analysisHtml": "<p>● Lullaby: Tailor-made for Lily with heavy Spectro DMG bonuses and teamwide Spectro amplification.<br>● Static Mist: Exceptional standard 5★ choice with high Energy Regen and Outro ATK buff.<br>● Novaburst: High synergy 4★ pistol with consistent ATK% scaling.</p>"
-    },
-    "teammates": [
-      {
-        "main": { "name": "The Shorekeeper", "star": 5, "roleGbId": "1505" },
-        "spares": [{ "name": "Verina", "star": 5, "roleGbId": "1503" }]
-      },
-      {
-        "main": { "name": "Sanhua", "star": 4, "roleGbId": "1102" },
-        "spares": [{ "name": "Jinhsi", "star": 5, "roleGbId": "1304" }]
-      }
-    ],
-    "resonanceChain": {
-      "recommendDescriptionHtml": "<p>S1 and S2 offer tremendous quality-of-life and damage amplification for Spectro coordination.</p>",
-      "chains": [
-        { "sequence": 1, "name": "Dreamcatcher's Whisper", "description": "Increases Spectro DMG Bonus by 20% while in Dreamland state.", "isRecommended": true },
-        { "sequence": 2, "name": "Fragrant Resonance", "description": "Coordinated attacks trigger 1 additional instance of Spectro DMG.", "isRecommended": true }
       ]
     }
   }

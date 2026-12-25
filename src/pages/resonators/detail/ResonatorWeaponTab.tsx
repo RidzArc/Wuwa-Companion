@@ -4,6 +4,7 @@ import { Sword, Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { ResonatorInstance, CharacterCatalogItem, WeaponCatalogItem, WeaponInstance } from "@/domain/types";
 import type { KuroResonatorGuide, KuroWeaponRec } from "@/services/kuroGuideService";
+import { useKuroLoggedIn } from "@/services/kuroSession";
 
 export interface ResonatorWeaponTabProps {
   resonator?: ResonatorInstance;
@@ -36,24 +37,27 @@ export function ResonatorWeaponTab({
   compact = false,
 }: ResonatorWeaponTabProps) {
   const [collapsed, setCollapsed] = useState(false);
+  const isOwned = Boolean(resonator && resonator.owned);
+  const kuroLoggedIn = useKuroLoggedIn();
 
   // My Weapon from player's Kuro data (or local fallback)
-  const playerWeapon = resonator?.kuroPlayerData?.weapon;
-  const defaultWeaponFallback = catalogItem ? `Basic ${catalogItem.weaponType}` : "Training Sword";
+  const playerWeapon = isOwned ? resonator?.kuroPlayerData?.weapon : undefined;
+  const hasEquipped = Boolean(playerWeapon || (isOwned && assignedWeapon));
 
   const myWeaponName =
     playerWeapon?.name ||
-    weaponCatalog?.name ||
-    (assignedWeapon ? defaultWeaponFallback : "Training Sword");
+    (isOwned ? weaponCatalog?.name : undefined) ||
+    (isOwned && assignedWeapon && catalogItem ? `Basic ${catalogItem.weaponType}` : undefined);
 
   const myWeaponStar =
     playerWeapon?.star ||
-    weaponCatalog?.rarity ||
+    (isOwned ? weaponCatalog?.rarity : undefined) ||
     1;
 
-  const myWeaponPic =
-    playerWeapon?.pictureUrl ||
-    kuroGuide?.weapons?.bestInSlot?.pictureUrl;
+  const myWeaponPic = playerWeapon?.pictureUrl;
+
+  // Only show "My Weapons" if user is logged in to Kuro AND the resonator is owned with an equipped weapon.
+  const showMyWeapon = isOwned && kuroLoggedIn && hasEquipped && Boolean(myWeaponName);
 
   // Recomm Weapons List (up to 4)
   const bis = kuroGuide?.weapons?.bestInSlot;
@@ -88,29 +92,31 @@ export function ResonatorWeaponTab({
         </div>
       </div>
 
-      {/* SECTION 1: MY WEAPONS */}
-      <div className="space-y-2.5">
-        <span className="text-xs font-bold text-[#FCEEE3] block tracking-wide">
-          My Weapons
-        </span>
+      {/* SECTION 1: MY WEAPONS (hidden when not logged in or not owned) */}
+      {showMyWeapon && (
+        <div className="space-y-2.5">
+          <span className="text-xs font-bold text-[#FCEEE3] block tracking-wide">
+            My Weapons
+          </span>
 
-        <div className="border border-[#524431] bg-[#1B1B19] p-3.5 flex items-center gap-3.5 max-w-sm shadow-md">
-          <div className="relative h-14 w-12 border border-[#4A3D2C] bg-[#110E0C] p-1 flex items-center justify-center shrink-0 overflow-hidden">
-            {myWeaponPic ? (
-              <img src={myWeaponPic} alt="" className="h-full w-full object-contain" />
-            ) : (
-              <Sword className="h-7 w-7 text-[#857866]" />
-            )}
-          </div>
-
-          <div className="min-w-0 space-y-1">
-            <div className="text-sm font-bold text-[#FCEEE3]">
-              {myWeaponName}
+          <div className="border border-[#524431] bg-[#1B1B19] p-3.5 flex items-center gap-3.5 max-w-sm shadow-md">
+            <div className="relative h-14 w-12 border border-[#4A3D2C] bg-[#110E0C] p-1 flex items-center justify-center shrink-0 overflow-hidden">
+              {myWeaponPic ? (
+                <img src={myWeaponPic} alt="" className="h-full w-full object-contain" />
+              ) : (
+                <Sword className="h-7 w-7 text-[#857866]" />
+              )}
             </div>
-            {renderDiamonds(myWeaponStar, myWeaponStar >= 5 ? "#DDBF61" : myWeaponStar === 4 ? "#9B7BDB" : "#C1B9AE")}
+
+            <div className="min-w-0 space-y-1">
+              <div className="text-sm font-bold text-[#FCEEE3]">
+                {myWeaponName}
+              </div>
+              {renderDiamonds(myWeaponStar, myWeaponStar >= 5 ? "#DDBF61" : myWeaponStar === 4 ? "#9B7BDB" : "#C1B9AE")}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* SECTION 2: RECOMM. WEAPONS */}
       <div className="space-y-3">
@@ -125,7 +131,7 @@ export function ResonatorWeaponTab({
           )}
         >
           {allRecomm.map(({ weapon, isBis }, idx) => {
-            const isOwned = myWeaponName === weapon.name;
+            const isEquipped = hasEquipped && myWeaponName === weapon.name;
 
             return (
               <div
@@ -166,9 +172,9 @@ export function ResonatorWeaponTab({
                     >
                       {isBis ? "Recommended" : "Alternative"}
                     </span>
-                    {isOwned && (
-                      <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap bg-[#DDBF61]/20 text-[#DDBF61] border border-[#DDBF61]/40">
-                        Owned
+                    {isEquipped && (
+                      <span className="inline-block px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap bg-[#70C99B]/20 text-[#70C99B] border border-[#70C99B]/40">
+                        Equipped
                       </span>
                     )}
                   </div>

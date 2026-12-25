@@ -1,5 +1,5 @@
 {
-  "version": "3.8",
+  "version": "4.0",
   "lastUpdated": "December 2026",
   "modes": {
     "toa": {
@@ -225,7 +225,7 @@
           "characterId": "resonator:anna",
           "name": "Anna",
           "element": "Fusion",
-          "weaponType": "Sword",
+          "weaponType": "Rectifier",
           "rarity": 5,
           "tier": "T0.5",
           "recommendedSequence": "S0",

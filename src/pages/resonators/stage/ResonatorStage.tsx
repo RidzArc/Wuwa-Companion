@@ -5,6 +5,7 @@ import { ELEMENT_COLOR } from "./stageUtils";
 import { AssetImage } from "@/components/domain/AssetImage";
 import { isImageLoaded, markImageLoaded, preloadImage } from "@/features/assets/assetCache";
 import type { CharacterCatalogItem } from "@/domain/types";
+import { tagCatalogService } from "@/services/tagCatalogService";
 import type { EncoreCharacterDetail } from "@/services/encoreCharacterService";
 
 interface ResonatorStageProps {
@@ -22,8 +23,9 @@ interface StageArt {
 }
 
 function pickArt(catalog: CharacterCatalogItem, encoreDetail: EncoreCharacterDetail | null): StageArt {
-  // Full-body art first. The square card/bust images (Encore "Card", "FormationRoleCard" and the catalog
-  // cardPictureUrl) come last: they are head-and-shoulders crops and look zoomed in on the stage.
+  // Official half-body transparent splash illustration first (Kuro guide & Encore.moe),
+  // exactly as shown in Image 2.
+  // Full-body / TAG art only as fallback when official Kuro / Encore art is not available.
   const src =
     catalog.illustrationPictureUrl ||
     encoreDetail?.RolePortrait ||
@@ -31,6 +33,8 @@ function pickArt(catalog: CharacterCatalogItem, encoreDetail: EncoreCharacterDet
     encoreDetail?.FormationRoleCard ||
     encoreDetail?.Card ||
     catalog.cardPictureUrl ||
+    tagCatalogService.getAsset(catalog.name || catalog.id, "FullBody") ||
+    tagCatalogService.getAsset(catalog.name || catalog.id, "AltBanner") ||
     "";
   return { key: `${catalog.id}:${src}`, catalog, src };
 }

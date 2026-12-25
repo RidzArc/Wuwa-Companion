@@ -95,10 +95,10 @@ function ValueCard({ item, owned }: { item: PrydwenValueTierItem; owned: boolean
           <AssetImage
             catalogId={item.characterId}
             kind="resonator"
-            slot="portrait"
+            slot="icon"
             itemName={item.name}
             element={item.element}
-            className="h-full w-full object-contain"
+            className="h-full w-full object-cover"
           />
           <div className={cn("absolute inset-x-0 bottom-0 h-[3px]", item.rarity === 5 ? "bg-[#ddbf61]" : "bg-[#9b7bdb]")} />
         </div>

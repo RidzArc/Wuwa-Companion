@@ -6,6 +6,7 @@ import { ArrowUpRight, Check, Globe } from "lucide-react";
 import { PageContainer } from "@/layout/PageContainer";
 import { ElementBadge } from "@/components/domain/ElementBadge";
 import { AssetImage } from "@/components/domain/AssetImage";
+import { tagCatalogService } from "@/services/tagCatalogService";
 import { prydwenService, type CountdownResult } from "@/services/prydwenService";
 import type { RegionKey, PrydwenPhaseData, PhaseStatus } from "@/domain/prydwen";
 import type { ElementType } from "@/domain/types";
@@ -96,19 +97,20 @@ function ResonatorRow({
   owned: boolean;
   ended: boolean;
 }) {
+  const headFallback = tagCatalogService.getAsset(name, "HeadIcon") || fallbackUrl;
   return (
     <Link
       to={guidePath(characterId)}
       className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[#242421] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ddbf61]"
     >
-      <div className="h-14 w-11 shrink-0 overflow-hidden border border-[#383832] bg-[#242421]">
+      <div className="h-11 w-11 shrink-0 overflow-hidden border border-[#383832] bg-[#242421]">
         <AssetImage
           catalogId={characterId}
           kind="resonator"
-          slot="portrait"
+          slot="icon"
           itemName={name}
           element={element as ElementType}
-          fallbackUrl={fallbackUrl}
+          fallbackUrl={headFallback}
           className={cn("h-full w-full object-cover", ended && ENDED_TINT)}
         />
       </div>
@@ -478,24 +480,6 @@ function PhaseView({ phaseData, status, selectedRegion, ownedIdSet }: PhaseViewP
                 />
               ))}
             </div>
-
-            {phaseData.weaponBanners.fourStars.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 border-t border-[#383832]/70 pt-4">
-                <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929290]">
-                  4★ weapon rate-ups
-                </span>
-                {phaseData.weaponBanners.fourStars.map((w4) => (
-                  <span
-                    key={w4.weaponId}
-                    className="inline-flex items-center gap-1.5 border border-[#383832] bg-[#0f0f0e] px-2.5 py-1"
-                  >
-                    {w4.icon && <img src={w4.icon} alt="" className="h-4 w-4 object-contain" />}
-                    <span className="text-[11px] font-semibold text-[#fceee3]">{w4.name}</span>
-                    <span className="font-mono text-[9px] text-[#929290]">{w4.type}</span>
-                  </span>
-                ))}
-              </div>
-            )}
           </div>
         </m.div>
       )}

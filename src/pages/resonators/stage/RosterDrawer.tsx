@@ -15,7 +15,7 @@ import {
 const ELEMENTS: ElementType[] = ["Glacio", "Fusion", "Electro", "Aero", "Spectro", "Havoc"];
 const WEAPONS: WeaponType[] = ["Broadblade", "Sword", "Pistols", "Gauntlets", "Rectifier"];
 
-type OwnershipFilter = "all" | "owned" | "unowned";
+type OwnershipFilter = "all" | "owned" | "unowned" | "upcoming";
 type SortOption = "rarity" | "sequence" | "name" | "status";
 
 const SORT_OPTIONS: { value: SortOption; label: string }[] = [
@@ -148,13 +148,16 @@ export function RosterDrawer({ open, onClose, entries, selectedId, onSelect, log
   }, [open, onClose]);
 
   const ownedCount = entries.filter((e) => e.isOwned).length;
+  const upcomingCount = entries.filter((e) => e.catalog.isUpcoming).length;
+  const unownedCount = entries.filter((e) => !e.isOwned && !e.catalog.isUpcoming).length;
 
   const visible = useMemo(() => {
     const q = search.trim().toLowerCase();
     return entries
       .filter(({ catalog, instance, isOwned }) => {
         if (ownership === "owned" && !isOwned) return false;
-        if (ownership === "unowned" && isOwned) return false;
+        if (ownership === "unowned" && (isOwned || catalog.isUpcoming)) return false;
+        if (ownership === "upcoming" && !catalog.isUpcoming) return false;
         if (element !== "all" && catalog.element !== element) return false;
         if (rarity !== "all" && catalog.rarity !== rarity) return false;
         if (weapon !== "all" && catalog.weaponType !== weapon) return false;
@@ -247,12 +250,13 @@ export function RosterDrawer({ open, onClose, entries, selectedId, onSelect, log
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-[3px] border border-[#383832] bg-[#0f0f0e] p-[3px]">
+          <div className="grid grid-cols-4 gap-[3px] border border-[#383832] bg-[#0f0f0e] p-[3px]">
             {(
               [
                 { id: "all", label: "All Roster", count: entries.length },
                 { id: "owned", label: "Owned", count: ownedCount },
-                { id: "unowned", label: "Unowned", count: entries.length - ownedCount },
+                { id: "unowned", label: "Unowned", count: unownedCount },
+                { id: "upcoming", label: "Upcoming", count: upcomingCount },
               ] as const
             ).map((tab) => (
               <button
@@ -389,12 +393,13 @@ export function RosterDrawer({ open, onClose, entries, selectedId, onSelect, log
                       <AssetImage
                         catalogId={catalog.id}
                         kind="resonator"
-                        slot="portrait"
+                        slot="icon"
                         itemName={catalog.name}
                         element={catalog.element}
                         className={cn(
-                          "h-full w-full object-contain object-center transition-all",
-                          !isOwned && "grayscale group-hover:grayscale-0"
+                          "h-full w-full object-cover object-center transition-all",
+                          !isOwned && !catalog.isUpcoming && "grayscale group-hover:grayscale-0",
+                          catalog.isUpcoming && "opacity-95"
                         )}
                       />
                       {/* rarity glow rising from the bottom edge */}
@@ -425,7 +430,13 @@ export function RosterDrawer({ open, onClose, entries, selectedId, onSelect, log
                       style={status ? { background: `linear-gradient(to bottom, ${status.color}1f, transparent)` } : undefined}
                     >
                       <div className="truncate text-[13px] font-semibold">{catalog.name}</div>
-                      {status && instance ? (
+                      {catalog.isUpcoming ? (
+                        <div className="flex items-center gap-1.5">
+                          <span className="inline-block truncate font-mono text-[9px] font-bold uppercase tracking-[0.06em] text-[#DDBF61] bg-[#DDBF61]/15 border border-[#DDBF61]/30 px-1.5 py-0.5">
+                            Upcoming · {catalog.releasePatch || "Future"}
+                          </span>
+                        </div>
+                      ) : status && instance ? (
                         <div className="flex items-center gap-1.5" title={instance.buildStatus}>
                           <span className="flex gap-[3px]">
                             {[0, 1, 2].map((i) => (

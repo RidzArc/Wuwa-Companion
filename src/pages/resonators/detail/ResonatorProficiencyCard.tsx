@@ -54,7 +54,7 @@ export function ResonatorProficiencyCard({
  backgroundColor: `${color}15`,
  }}
  >
- Grade {grade} · {score}/100
+ {tier === "Not Owned" ? "Not Owned" : `Grade ${grade} · ${score}/100`}
  </span>
  </div>
  <p className="text-xs text-[#C1B9AE] mt-0.5">

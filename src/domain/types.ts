@@ -55,6 +55,7 @@ export interface CharacterCatalogItem {
   illustrationPictureUrl?: string;
   encoreHeadIcon?: string;
   skillDisplay?: string;
+  isUpcoming?: boolean;
 }
 
 export interface WeaponCatalogItem {

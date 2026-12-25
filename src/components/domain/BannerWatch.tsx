@@ -11,6 +11,7 @@ import { prydwenService, type CountdownResult } from "@/services/prydwenService"
 import { ELEMENT_COLOR } from "@/pages/resonators/stage/stageUtils";
 import type { ElementType } from "@/domain/types";
 import { AssetImage } from "./AssetImage";
+import { tagCatalogService } from "@/services/tagCatalogService";
 
 function guidePath(characterId: string) {
   return `/resonators/${characterId.replace(/^resonator:/, "")}`;
@@ -142,14 +143,26 @@ export function BannerWatch() {
   // Weapon icons by weapon name. A Resonator's own data may not carry one, but the phase's weapon banner does.
   const weaponIcons = useMemo(() => {
     const map = new Map<string, string>();
-    const wb = currentPhase.weaponBanners;
-    if (wb) {
-      for (const w of [wb.featuredWeapon, ...wb.rerunWeapons]) {
-        if (w?.icon) map.set(w.name.toLowerCase(), w.icon);
+    const norm = (s?: string) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const allWb = [
+      currentPhase.weaponBanners?.featuredWeapon,
+      ...(currentPhase.weaponBanners?.rerunWeapons || []),
+      banners.phase2?.weaponBanners?.featuredWeapon,
+      ...(banners.phase2?.weaponBanners?.rerunWeapons || []),
+    ].filter(Boolean);
+    for (const w of allWb) {
+      if (w?.name && w.icon) {
+        map.set(w.name.toLowerCase(), w.icon);
+        map.set(norm(w.name), w.icon);
       }
     }
+    const st = map.get("spectraltrigger");
+    if (st) {
+      map.set("spectro trigger", st);
+      map.set("spectrotrigger", st);
+    }
     return map;
-  }, [currentPhase]);
+  }, [currentPhase, banners]);
 
   // The Resonators on the live banner: the main 5★ first, then the reruns.
   const featured = useMemo(() => {
@@ -163,7 +176,9 @@ export function BannerWatch() {
         element: main.element as ElementType,
         weaponType: main.weaponType,
         fallbackImage: main.fallbackImage,
+        bannerImage: main.bannerImage || main.image,
         signatureWeapon: main.signatureWeapon,
+        isDebut: Boolean(main.isDebut),
       },
       ...currentPhase.rerunBanners.map((r, i) => ({
         id: `banner-rerun-${i}`,
@@ -173,7 +188,9 @@ export function BannerWatch() {
         element: r.element as ElementType,
         weaponType: r.weaponType,
         fallbackImage: r.fallbackImage,
+        bannerImage: r.bannerImage || r.image,
         signatureWeapon: r.signatureWeapon,
+        isDebut: false,
       })),
     ];
   }, [currentPhase]);
@@ -186,7 +203,7 @@ export function BannerWatch() {
       const upcoming = banners.upcomingBanners?.slice(0, 2) || [];
       if (upcoming.length === 0) return null;
       return {
-        eyebrow: "Patch 4.0 · Teased",
+        eyebrow: `Version ${banners.version} · Teased`,
         when: upcoming[0]?.expectedStart ?? "",
         hash: "#teased-banners",
         items: upcoming.map((u) => ({
@@ -213,7 +230,7 @@ export function BannerWatch() {
           transformStyle: undefined as string | undefined,
           characterId: r.characterId as string | undefined,
           element: r.element as ElementType | undefined,
-          fallbackImage: r.fallbackImage as string | undefined,
+          fallbackImage: tagCatalogService.getAsset(r.name, "CardPortrait") || (r.fallbackImage as string | undefined),
         })),
       };
     }
@@ -256,21 +273,40 @@ export function BannerWatch() {
               const ownedInst = ownedMap.get(char.characterId) || ownedMap.get(`resonator:${char.name.toLowerCase()}`);
               const owned = Boolean(ownedInst);
               const accent = ELEMENT_COLOR[char.element] ?? "#ddbf61";
+              const isWideDebut = char.isDebut && (featured.length === 5 || featured.length % 3 === 2);
+              const debutBanner = isWideDebut
+                ? tagCatalogService.getAsset(char.name, "AltBanner") ||
+                  tagCatalogService.getAsset(char.name, "Banner") ||
+                  char.bannerImage ||
+                  char.fallbackImage
+                : undefined;
+              const cardPortrait = !isWideDebut
+                ? tagCatalogService.getAsset(char.name, "CardPortrait") || char.fallbackImage
+                : undefined;
+
               return (
-                <m.div key={char.id} variants={fadeUp} className="flex bg-[#1b1b19]">
+                <m.div key={char.id} variants={fadeUp} className={cn("flex bg-[#1b1b19]", isWideDebut && "sm:col-span-2")}>
                 <Link
                   to={guidePath(char.characterId)}
                   className="group flex w-full flex-col bg-[#1b1b19] transition-colors hover:bg-[#222220] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ddbf61]"
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0f0f0e]">
+                  <div
+                    className={cn(
+                      "relative w-full overflow-hidden bg-[#0f0f0e]",
+                      isWideDebut ? "aspect-[16/9] sm:aspect-[8/5]" : "aspect-[4/5]"
+                    )}
+                  >
                     <AssetImage
                       catalogId={char.characterId}
                       kind="resonator"
-                      slot="portrait"
+                      slot={isWideDebut ? "cover" : "portrait"}
                       itemName={char.name}
                       element={char.element}
-                      fallbackUrl={char.fallbackImage}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      fallbackUrl={isWideDebut ? debutBanner : cardPortrait}
+                      className={cn(
+                        "h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                        isWideDebut ? "object-center" : "object-top"
+                      )}
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f0f0e] via-[#0f0f0e]/20 to-transparent" />
 
@@ -304,16 +340,27 @@ export function BannerWatch() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 border-t border-[#383832] px-4 py-3">
-                    <WeaponIcon
-                      src={char.signatureWeapon.icon ?? weaponIcons.get(char.signatureWeapon.name.toLowerCase())}
-                      name={char.signatureWeapon.name}
-                    />
-                    <div className="min-w-0">
-                      <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#929290]">Signature weapon</div>
-                      <div className="truncate text-xs font-semibold text-[#fceee3]">{char.signatureWeapon.name}</div>
-                    </div>
-                  </div>
+                  {(() => {
+                    const rawName = char.signatureWeapon.name;
+                    const sigName = rawName.toLowerCase() === "spectro trigger" ? "Spectral Trigger" : rawName;
+                    const iconSrc =
+                      char.signatureWeapon.icon ??
+                      weaponIcons.get(sigName.toLowerCase()) ??
+                      weaponIcons.get(rawName.toLowerCase()) ??
+                      weaponIcons.get(sigName.toLowerCase().replace(/[^a-z0-9]/g, ""));
+                    return (
+                      <div className="flex items-center gap-3 border-t border-[#383832] px-4 py-3">
+                        <WeaponIcon
+                          src={iconSrc}
+                          name={sigName}
+                        />
+                        <div className="min-w-0">
+                          <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#929290]">Signature weapon</div>
+                          <div className="truncate text-xs font-semibold text-[#fceee3]">{sigName}</div>
+                        </div>
+                      </div>
+                    );
+                  })()}
                 </Link>
                 </m.div>
               );

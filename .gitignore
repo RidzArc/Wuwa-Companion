@@ -37,6 +37,7 @@ Thumbs.db
 
 # Local/temp
 *.local
+*.patch
 
 # Sensitive/internal local docs (do not publish)
 INVESTIGATION-SUMMARY.md
@@ -56,5 +57,7 @@ src/data/assets-manifest.json
 # Internal/one-off scripts (keep only auto-action dependency)
 scripts/*
 !scripts/sync-prydwen.mjs
+!scripts/sync-kuro-catalog.mjs
+!scripts/sync-tag-catalog.mjs
 !scripts/import-kb-bundle.mjs
 

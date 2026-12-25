@@ -33,7 +33,8 @@ import {
   type ChatMessage,
 } from "@/services/aiService";
 import { retrieveKnowledgeContext } from "@/services/rag/ragRetriever";
-import { CURRENT_BANNER_WATCH } from "@/data/seed/banner-watch-data";
+import { prydwenService } from "@/services/prydwenService";
+import kuroGuides from "@/data/seed/kuro-resonator-guides.json";
 import { m } from "motion/react";
 import { cn } from "@/lib/cn";
 import { TRANSITION, fadeUp, stagger } from "@/lib/motion";
@@ -1271,11 +1272,11 @@ export function AssistantPage() {
             <div className="space-y-2 text-xs">
               <div className="flex justify-between py-0.5 border-b border-[#383832]/30">
                 <span className="text-[#c1b9ae]">Official Kuro Guides</span>
-                <span className="font-mono text-[#fceee3]">59 Resonators Indexed</span>
+                <span className="font-mono text-[#fceee3]">{Object.keys(kuroGuides).length} Resonators Indexed</span>
               </div>
               <div className="flex justify-between py-0.5 border-b border-[#383832]/30">
                 <span className="text-[#c1b9ae]">Live Banner Schedule</span>
-                <span className="font-mono text-[#fceee3]">Version {CURRENT_BANNER_WATCH.version} (Phase 1 & 2)</span>
+                <span className="font-mono text-[#fceee3]">Version {prydwenService.getBanners().version} (Phase 1 & 2)</span>
               </div>
               <div className="flex justify-between py-0.5">
                 <span className="text-[#c1b9ae]">Context Optimization</span>

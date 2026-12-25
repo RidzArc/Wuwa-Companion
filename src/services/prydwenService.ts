@@ -18,10 +18,10 @@ import type {
 } from "@/domain/prydwen";
 
 const STORAGE_KEYS = {
-  BANNERS: "wuwa_prydwen_banners_v38_p5",
-  TIER_LIST: "wuwa_prydwen_tier_list_v38_p3",
-  TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v38_p3",
-  VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v38_p3",
+  BANNERS: "wuwa_prydwen_banners_v40_p2",
+  TIER_LIST: "wuwa_prydwen_tier_list_v40_p1",
+  TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v40_p1",
+  VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v40_p1",
   LAST_CHECK: "wuwa_prydwen_last_check_ts",
 };
 
@@ -33,6 +33,15 @@ if (typeof window !== "undefined") {
       "wuwa_prydwen_value_tier_list_v38_p2",
       "wuwa_prydwen_tier_list_v38",
       "wuwa_prydwen_team_tier_list_v38",
+      "wuwa_prydwen_banners_v38",
+      "wuwa_prydwen_banners_v38_p2",
+      "wuwa_prydwen_banners_v38_p3",
+      "wuwa_prydwen_banners_v38_p4",
+      "wuwa_prydwen_banners_v38_p5",
+      "wuwa_prydwen_banners_v40_p1",
+      "wuwa_prydwen_tier_list_v38_p3",
+      "wuwa_prydwen_team_tier_list_v38_p3",
+      "wuwa_prydwen_value_tier_list_v38_p3",
     ]) {
       localStorage.removeItem(k);
     }
@@ -68,7 +77,7 @@ export const prydwenService = {
   },
 
   /**
-   * Get Phase 1 Banner details (Version 3.8 Phase 1)
+   * Get Phase 1 Banner details
    */
   getPhase1Data(): PrydwenPhaseData {
     const banners = this.getBanners();
@@ -87,7 +96,7 @@ export const prydwenService = {
   },
 
   /**
-   * Get Phase 2 Banner details (Version 3.8 Phase 2)
+   * Get Phase 2 Banner details
    */
   getPhase2Data(): PrydwenPhaseData | undefined {
     const banners = this.getBanners();
@@ -381,7 +390,7 @@ export const prydwenService = {
     const banners = this.getBanners();
     localStorage.setItem(STORAGE_KEYS.LAST_CHECK, Date.now().toString());
 
-    // In local dev/offline mode, we confirm current Version 3.8 seed is fresh
+    // In local dev/offline mode, we confirm the current seed is fresh
     return {
       updated: false,
       message: `Prydwen Version ${banners.version} data is currently up-to-date. (Last checked: Just now)`,

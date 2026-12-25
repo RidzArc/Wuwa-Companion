@@ -1,5 +1,5 @@
 {
-  "version": "3.8",
+  "version": "4.0",
   "lastUpdated": "December 2026",
   "items": [
     {
@@ -229,8 +229,8 @@
     {
       "characterId": "resonator:anna",
       "name": "Anna",
-      "element": "Spectro",
-      "weaponType": "Sword",
+      "element": "Fusion",
+      "weaponType": "Rectifier",
       "rarity": 5,
       "tier": "T1",
       "investmentTier": "Medium",

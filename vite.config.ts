@@ -192,10 +192,10 @@ export default defineConfig({
   server: {
     proxy: proxyConfig,
     // Allow temporary Cloudflare quick-tunnel hostnames during local testing.
-    allowedHosts: ["localhost", "127.0.0.1", "sora-2.tail573cc7.ts.net"],
+    allowedHosts: [".trycloudflare.com", "localhost", "127.0.0.1", "sora-2.tail573cc7.ts.net"],
   },
   preview: {
     proxy: proxyConfig,
-    allowedHosts: ["localhost", "127.0.0.1", "sora-2.tail573cc7.ts.net"],
+    allowedHosts: [".trycloudflare.com", "localhost", "127.0.0.1", "sora-2.tail573cc7.ts.net"],
   },
 });

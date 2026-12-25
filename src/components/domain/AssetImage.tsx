@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useAsset } from "@/features/assets/useAsset";
 import { generatePlaceholderSvg } from "@/features/assets/placeholder";
 import { isImageLoaded, markImageLoaded } from "@/features/assets/assetCache";
+import { isTagCdnUrl, toTagMirror } from "@/services/tagCatalogService";
 import type { AssetKind, AssetSlot } from "@/features/assets/resolver";
 import type { ElementType } from "@/domain/types";
 import { cn } from "@/lib/cn";
@@ -41,6 +42,7 @@ export function AssetImage({
   });
 
   const [hasError, setHasError] = useState(false);
+  const [mirrorTried, setMirrorTried] = useState(false);
 
   // Resolved URL first, then the caller's fallback while we are still working it out.
   const src =
@@ -79,6 +81,13 @@ export function AssetImage({
       alt={alt || itemName}
       onLoad={handleLoad}
       onError={(e) => {
+        const current = e.currentTarget.currentSrc || e.currentTarget.src;
+        // TAG jsDelivr can rate-limit; retry once via the raw GitHub mirror.
+        if (!mirrorTried && isTagCdnUrl(current)) {
+          setMirrorTried(true);
+          e.currentTarget.src = toTagMirror(current);
+          return;
+        }
         setHasError(true);
         onError?.(e);
       }}

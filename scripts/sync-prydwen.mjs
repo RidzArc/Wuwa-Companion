@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Prydwen Sync Script
- * Dynamically fetches, parses, and updates Prydwen Version 3.8+ banner schedules and upcoming banners directly from Prydwen.
+ * Dynamically fetches, parses, and updates Prydwen live banner schedules and upcoming banners directly from Prydwen.
  */
 import fs from "fs/promises";
 import path from "path";
@@ -168,6 +168,7 @@ function sanitizeText(value, max = 120) {
   return trimmed.slice(0, max);
 }
 
+
 function parseUpcomingBanners(html) {
   const cardRegex =
     /<article class="banner-card[^"]*"[^>]*data-section="teased"[\s\S]*?<div class="banner-art ([^"]+)">[\s\S]*?<img src="([^"]+)"[\s\S]*?style="([^"]*)"[\s\S]*?<p class="banner-name">([^<]+)<\/p>[\s\S]*?<div class="banner-phase-meta"><span>([^<]+)<\/span><strong[^>]*>([^<]+)<\/strong>[\s\S]*?<div class="banner-copy"><p>([^<]+)<\/p>[\s\S]*?<a class="featured-rate-up"[^>]*>([^<]+)<\/a>/g;
@@ -207,6 +208,7 @@ function parseUpcomingBanners(html) {
 }
 
 function parseCurrentBannerImages(html) {
+  // Legacy helper kept for compatibility; main rollover uses parseBannerPhaseBlocks.
   const cardRegex =
     /<article class="banner-card[^"]*"[^>]*data-section="current"[\s\S]*?<img src="([^"]+)"[\s\S]*?<p class="banner-name">([^<]+)<\/p>/g;
   const map = new Map();
@@ -219,6 +221,363 @@ function parseCurrentBannerImages(html) {
     }
   }
   return map;
+}
+
+function decodeHtmlEntities(str) {
+  if (!str) return str;
+  return str
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+}
+
+function slugifyName(name) {
+  return String(name || "")
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+function normalizeWeaponId(name) {
+  return `weapon:${slugifyName(name)}`;
+}
+
+function parsePhaseSummary(html, blockName) {
+  // blockName: current-character | current-weapon | upcoming-character | upcoming-weapon (aka next)
+  const re = new RegExp(
+    `data-banner-block="${blockName}"[\\s\\S]*?<div class="phase-summary">[\\s\\S]*?<h3>([^<]+)<\\/h3>[\\s\\S]*?<strong[^>]*data-range-na="([^"]+)"[^>]*data-range-eu="([^"]+)"[^>]*data-range-asia="([^"]+)"[^>]*>([^<]+)<\\/strong>`,
+    "i"
+  );
+  const m = html.match(re);
+  if (!m) return null;
+  const label = sanitizeText(decodeHtmlEntities(m[1]), 60); // e.g. "Patch 4.0 Phase 1"
+  const rangeNa = sanitizeText(decodeHtmlEntities(m[2]), 60);
+  const rangeEu = sanitizeText(decodeHtmlEntities(m[3]), 60);
+  const rangeAsia = sanitizeText(decodeHtmlEntities(m[4]), 60);
+  const rangeDisplay = sanitizeText(decodeHtmlEntities(m[5]), 60);
+  const pm = (label || "").match(/Patch\s+([0-9.]+)\s+Phase\s+([0-9]+)/i);
+  return {
+    label,
+    version: pm ? pm[1] : null,
+    phaseNum: pm ? pm[2] : null,
+    phase: pm ? `Phase ${pm[2]}` : null,
+    ranges: { america: rangeNa, europe: rangeEu, asia: rangeAsia },
+    rangeDisplay,
+  };
+}
+
+function parseBannerCards(html, section, category) {
+  const cardRe = new RegExp(
+    `<article class="banner-card[^"]*"[^>]*data-category="${category}"[^>]*data-section="${section}"[^>]*>[\\s\\S]*?<\\/article>`,
+    "g"
+  );
+  const cards = [];
+  let m;
+  while ((m = cardRe.exec(html)) !== null) {
+    const c = m[0];
+    const get = (re, grp = 1) => {
+      const mm = c.match(re);
+      return mm ? decodeHtmlEntities(mm[grp].trim()) : null;
+    };
+    const name = get(/<p class="banner-name">([^<]+)<\/p>/);
+    if (!name) continue;
+    const patch = get(/<div class="banner-phase-meta"><span>([^<]+)<\/span>/);
+    const dates = c.match(/data-range-na="([^"]+)"[^>]*data-range-eu="([^"]+)"[^>]*data-range-asia="([^"]+)"/);
+    const timer = c.match(/data-start-na="([^"]*)"[^>]*data-start-eu="([^"]*)"[^>]*data-start-asia="([^"]*)"[^>]*data-end-na="([^"]*)"[^>]*data-end-eu="([^"]*)"[^>]*data-end-asia="([^"]*)"/);
+    const weaponType = get(/weapon [a-z-]+" title="Weapon: ([^"]+)"/);
+    const element = get(/element [a-z-]+" title="Element: ([^"]+)"/);
+    const bannerType = get(/<span class="banner-type">([^<]+)<\/span>/) || "rerun";
+    const image = get(/<img src="([^"]+)" alt="[^"]*banner art"/);
+    const style = get(/style="transform:([^"]+)"/);
+    const secondaryBlock = c.match(/Secondary Rate Up<\/span>[\s\S]*?<\/div>/);
+    const secondary = secondaryBlock ? [...secondaryBlock[0].matchAll(/<a class="featured-rate-up"[^>]*>([^<]+)<\/a>/g)].map(x => decodeHtmlEntities(x[1].trim())) : [];
+    const featured = [...c.matchAll(/Featured Rate Up<\/span>[\s\S]*?<span class="featured-rate-ups-links">([\s\S]*?)<\/span>\s*<\/div>/g)].flatMap(x => [...x[1].matchAll(/<a class="featured-rate-up"[^>]*>([^<]+)<\/a>/g)].map(y => decodeHtmlEntities(y[1].trim())));
+    const copyMatch = c.match(/<div class="banner-copy"><p>([\s\S]*?)<\/p><\/div>/);
+    const copy = copyMatch ? decodeHtmlEntities(copyMatch[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()) : "";
+    const weaponIcon = get(/lightcone-card-image" src="([^"]+)"/);
+    cards.push({
+      section,
+      category,
+      name: sanitizeText(name, 80),
+      patch: sanitizeText(patch, 60),
+      dates: dates ? { america: decodeHtmlEntities(dates[1]), europe: decodeHtmlEntities(dates[2]), asia: decodeHtmlEntities(dates[3]) } : null,
+      timer: timer ? {
+        start: { america: timer[1], europe: timer[2], asia: timer[3] },
+        end: { america: timer[4], europe: timer[5], asia: timer[6] },
+      } : null,
+      weaponType: weaponType ? sanitizeText(weaponType, 30) : null,
+      element: element ? sanitizeText(element, 30) : null,
+      bannerType: sanitizeText(bannerType, 20),
+      image: image && isAllowedImageUrl(image) ? image : null,
+      transformStyle: sanitizeTransformStyle(style ? style.replace(/;$/, "") : null),
+      featured,
+      secondary,
+      copy: sanitizeText(copy, 400) || "",
+      weaponIcon: weaponIcon && isAllowedImageUrl(weaponIcon) ? weaponIcon : null,
+    });
+  }
+  return cards;
+}
+
+function findCatalogCharacter(catMap, catByName, name) {
+  const direct = catByName.get(String(name || "").toLowerCase());
+  if (direct) return direct;
+  const slug = normalizeId(slugifyName(name));
+  return catMap.get(slug) || null;
+}
+
+function sanitizeSignatureWeaponName(name) {
+  if (!name) return null;
+  const clean = sanitizeText(String(name).replace(/[\s]+$/, ""), 80);
+  const lower = clean.toLowerCase();
+  if (lower === "spectro trigger") return "Spectral Trigger";
+  return clean;
+}
+
+function extractSignatureWeaponName(copy) {
+  if (!copy) return null;
+  const m = copy.match(/Signature Weapon\s+([^\.]+?)(?:\.|$)/i);
+  if (m) return sanitizeSignatureWeaponName(m[1]);
+  return null;
+}
+
+function generateAnnouncementNotice({ version, phase, mainBanner, rerunBanners }) {
+  const v = version || "Current";
+  const p = phase || "Phase 1";
+  const names = [mainBanner?.name, ...(rerunBanners || []).map((r) => r.name)].filter(Boolean);
+  const featured = names.length ? names.join(", ") : "featured Resonators";
+  return `Prydwen Version ${v} ${p}: ${featured} rate-up convenes. Schedules and rates follow Prydwen's live banner tracker.`;
+}
+
+function buildCharacterBannerRecord(card, catMap, catByName, existingByName) {
+  const cat = findCatalogCharacter(catMap, catByName, card.name);
+  const existing = existingByName.get(String(card.name || "").toLowerCase()) || null;
+  const characterId = cat?.id || existing?.characterId || normalizeId(slugifyName(card.name));
+  const image = card.image || existing?.image || existing?.bannerImage || "";
+  const fallbackImage = existing?.fallbackImage || existing?.image || image;
+  const bannerImage = card.image || existing?.bannerImage || image;
+  const signatureWeaponName = extractSignatureWeaponName(card.copy) || existing?.signatureWeapon?.name || null;
+  const signatureWeaponType = existing?.signatureWeapon?.type || card.weaponType || cat?.weaponType || "Sword";
+  const signatureWeapon = signatureWeaponName ? {
+    name: signatureWeaponName,
+    type: signatureWeaponType,
+    rarity: 5,
+    ...(existing?.signatureWeapon?.icon ? { icon: existing.signatureWeapon.icon } : {}),
+  } : existing?.signatureWeapon || undefined;
+
+  const record = {
+    characterId,
+    name: card.name,
+    title: existing?.title || (card.bannerType === "new" ? "New Resonator" : "Featured Resonator"),
+    element: card.element || cat?.element || existing?.element || "Spectro",
+    weaponType: card.weaponType || cat?.weaponType || existing?.weaponType || "Sword",
+    rarity: 5,
+    isDebut: card.bannerType === "new",
+    image,
+    ...(fallbackImage ? { fallbackImage } : {}),
+    ...(bannerImage ? { bannerImage } : {}),
+    ...(signatureWeapon ? { signatureWeapon } : {}),
+    ...(existing?.briefDescription ? { briefDescription: existing.briefDescription } : (card.copy ? { briefDescription: card.copy.slice(0, 180) } : {})),
+  };
+  return record;
+}
+
+function buildWeaponBannerRecord(card, existingByName) {
+  const existing = existingByName.get(String(card.name || "").toLowerCase()) || null;
+  const icon = card.weaponIcon || existing?.icon || existing?.image || "";
+  return {
+    weaponId: existing?.weaponId || normalizeWeaponId(card.name),
+    name: card.name,
+    type: card.weaponType || existing?.type || "Sword",
+    rarity: 5,
+    ...(icon ? { icon } : {}),
+    ...(existing?.featuredForResonator ? { featuredForResonator: existing.featuredForResonator } : {}),
+    ...(card.bannerType === "new" ? { isDebut: true } : {}),
+  };
+}
+
+function buildFourStarRecord(name, catMap, catByName, existingByName) {
+  const cat = findCatalogCharacter(catMap, catByName, name);
+  const existing = existingByName.get(String(name || "").toLowerCase()) || null;
+  if (!cat && !existing) return null;
+  return {
+    characterId: cat?.id || existing?.characterId || normalizeId(slugifyName(name)),
+    name: cat?.name || existing?.name || name,
+    element: cat?.element || existing?.element || "Spectro",
+    weaponType: cat?.weaponType || existing?.weaponType || "Sword",
+    rarity: 4,
+    image: existing?.image || cat?.cardPictureUrl || cat?.illustrationPictureUrl || "",
+  };
+}
+
+function buildFourStarWeaponRecord(name, existingByName) {
+  const existing = existingByName.get(String(name || "").toLowerCase()) || null;
+  return {
+    weaponId: existing?.weaponId || normalizeWeaponId(name),
+    name: existing?.name || name,
+    type: existing?.type || "Sword",
+    rarity: 4,
+    ...(existing?.icon ? { icon: existing.icon } : {}),
+  };
+}
+
+function normalizeRegions(existingRegions, timer) {
+  const base = existingRegions || {
+    asia: { utcOffset: "+08:00", label: "Asia (UTC+8)" },
+    america: { utcOffset: "-05:00", label: "America (UTC-5)" },
+    europe: { utcOffset: "+01:00", label: "Europe (UTC+1)" },
+  };
+  const out = JSON.parse(JSON.stringify(base));
+  const map = { asia: "asia", america: "america", europe: "europe" };
+  for (const [key, src] of Object.entries(map)) {
+    if (!out[key]) out[key] = { utcOffset: key === "asia" ? "+08:00" : key === "america" ? "-05:00" : "+01:00", label: key };
+    const startIso = timer?.start?.[src];
+    const endIso = timer?.end?.[src];
+    if (startIso) out[key].startDateIso = startIso;
+    if (endIso) out[key].endDateIso = endIso;
+  }
+  return out;
+}
+
+function buildPhaseData({ phaseSummary, charCards, weaponCards, existingPhase, catalog }) {
+  if (!phaseSummary || !charCards || charCards.length === 0) return null;
+  const catMap = new Map((catalog || []).map((c) => [c.id, c]));
+  const catByName = new Map((catalog || []).map((c) => [String(c.name).toLowerCase(), c]));
+
+  const existingChars = [];
+  if (existingPhase?.mainBanner) existingChars.push(existingPhase.mainBanner);
+  for (const r of existingPhase?.rerunBanners || []) existingChars.push(r);
+  for (const f of existingPhase?.fourStars || []) existingChars.push(f);
+  const existingCharByName = new Map(existingChars.map((c) => [String(c.name).toLowerCase(), c]));
+
+  const existingWeapons = [];
+  if (existingPhase?.weaponBanners?.featuredWeapon) existingWeapons.push(existingPhase.weaponBanners.featuredWeapon);
+  for (const w of existingPhase?.weaponBanners?.rerunWeapons || []) existingWeapons.push(w);
+  for (const w of existingPhase?.weaponBanners?.fourStars || []) existingWeapons.push(w);
+  const existingWeaponByName = new Map(existingWeapons.map((w) => [String(w.name).toLowerCase(), w]));
+
+  const mainCard = charCards[0];
+  const rerunCards = charCards.slice(1);
+  const mainBanner = buildCharacterBannerRecord(mainCard, catMap, catByName, existingCharByName);
+  const rerunBanners = rerunCards.map((card) => {
+    const rec = buildCharacterBannerRecord(card, catMap, catByName, existingCharByName);
+    return {
+      characterId: rec.characterId,
+      name: rec.name,
+      title: rec.title,
+      element: rec.element,
+      weaponType: rec.weaponType,
+      rarity: rec.rarity,
+      image: rec.image,
+      ...(rec.fallbackImage ? { fallbackImage: rec.fallbackImage } : {}),
+      ...(rec.bannerImage ? { bannerImage: rec.bannerImage } : {}),
+      ...(rec.signatureWeapon ? { signatureWeapon: rec.signatureWeapon } : {}),
+    };
+  });
+
+  // 4-star rateups: use secondary list from main card (all main phase cards share same 4*s on Prydwen)
+  const fourStarNames = mainCard.secondary || [];
+  const fourStars = fourStarNames
+    .map((n) => buildFourStarRecord(n, catMap, catByName, existingCharByName))
+    .filter(Boolean);
+
+  // Weapon banners
+  let weaponBanners = existingPhase?.weaponBanners || undefined;
+  if (weaponCards && weaponCards.length > 0) {
+    const featuredWeapon = buildWeaponBannerRecord(weaponCards[0], existingWeaponByName);
+    const featuredFor = charCards.find((ch) => {
+      const sig = extractSignatureWeaponName(ch.copy);
+      return sig && sig.toLowerCase() === String(featuredWeapon.name).toLowerCase();
+    });
+    if (featuredFor && !featuredWeapon.featuredForResonator) featuredWeapon.featuredForResonator = featuredFor.name;
+
+    const rerunWeapons = weaponCards.slice(1).map((wc) => {
+      const rec = buildWeaponBannerRecord(wc, existingWeaponByName);
+      const owner = charCards.find((ch) => {
+        const sig = extractSignatureWeaponName(ch.copy);
+        return sig && sig.toLowerCase() === String(rec.name).toLowerCase();
+      });
+      if (owner && !rec.featuredForResonator) rec.featuredForResonator = owner.name;
+      return rec;
+    });
+
+    weaponBanners = {
+      featuredWeapon,
+      rerunWeapons,
+      fourStars: [],
+    };
+  }
+
+  // Attach weapon icons & ensure correct signature weapon naming for main & rerun characters
+  const allWeapons = [
+    weaponBanners?.featuredWeapon,
+    ...(weaponBanners?.rerunWeapons || []),
+  ].filter(Boolean);
+  const weaponIconByName = new Map();
+  for (const w of allWeapons) {
+    if (w.name && w.icon) {
+      weaponIconByName.set(w.name.toLowerCase(), w.icon);
+    }
+  }
+
+  const attachWeaponIcon = (charRecord) => {
+    if (!charRecord?.signatureWeapon) return;
+    const sigName = sanitizeSignatureWeaponName(charRecord.signatureWeapon.name);
+    if (sigName) charRecord.signatureWeapon.name = sigName;
+    const icon = weaponIconByName.get((charRecord.signatureWeapon.name || "").toLowerCase());
+    if (icon) {
+      charRecord.signatureWeapon.icon = icon;
+    }
+  };
+
+  attachWeaponIcon(mainBanner);
+  for (const r of rerunBanners) attachWeaponIcon(r);
+
+  const regions = normalizeRegions(existingPhase?.regions, mainCard.timer);
+  const dateText = phaseSummary.rangeDisplay || mainCard?.dates?.asia || existingPhase?.startDate || "";
+  const fmtIso = (iso) => {
+    if (!iso) return null;
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return null;
+    return d.toLocaleDateString("en-US", { month: "long", day: "2-digit", year: "numeric", timeZone: "UTC" });
+  };
+
+  let startDate = existingPhase?.startDate || dateText;
+  let endDate = existingPhase?.endDate || dateText;
+  const rangeParts = String(dateText).split(/\s+[–-]\s+/);
+  if (rangeParts.length === 2) {
+    startDate = rangeParts[0].trim();
+    endDate = rangeParts[1].trim();
+  } else if (/^Expected\s+/i.test(String(dateText))) {
+    startDate = String(dateText).replace(/^Expected\s+/i, "").trim();
+    const endIso = mainCard?.timer?.end?.asia || mainCard?.timer?.end?.europe || mainCard?.timer?.end?.america;
+    endDate = fmtIso(endIso) || existingPhase?.endDate || "TBA";
+  } else if (mainCard?.timer?.start?.asia && mainCard?.timer?.end?.asia) {
+    startDate = fmtIso(mainCard.timer.start.asia) || startDate;
+    endDate = fmtIso(mainCard.timer.end.asia) || endDate;
+  }
+
+  return {
+    version: phaseSummary.version || existingPhase?.version || "4.0",
+    phase: phaseSummary.phase || existingPhase?.phase || "Phase 1",
+    startDate,
+    endDate,
+    announcementNotice: generateAnnouncementNotice({
+      version: phaseSummary.version || existingPhase?.version || "4.0",
+      phase: phaseSummary.phase || existingPhase?.phase || "Phase 1",
+      mainBanner,
+      rerunBanners,
+    }),
+    mainBanner,
+    rerunBanners,
+    fourStars: fourStars.length > 0 ? fourStars : (existingPhase?.fourStars || []),
+    ...(weaponBanners ? { weaponBanners } : {}),
+    regions,
+  };
 }
 
 function parseLiveTierList(html, catalog) {
@@ -484,43 +843,114 @@ async function syncPrydwenData() {
   const html = await fetchPrydwenBannersHtml();
 
   if (html) {
-    const liveUpcoming = parseUpcomingBanners(html);
-    const liveCurrentImages = parseCurrentBannerImages(html);
-
     let updated = false;
 
-    if (liveUpcoming.length > 0) {
-      console.log(`Successfully extracted ${liveUpcoming.length} live upcoming banners from Prydwen.`);
-      bannersData.upcomingBanners = liveUpcoming;
-      updated = true;
+    // Load catalog for name/element/weapon resolution (best-effort).
+    let catalog = [];
+    try {
+      const catalogPath = path.resolve(__dirname, "../src/data/seed/full-resonators-catalog.json");
+      catalog = JSON.parse(await fs.readFile(catalogPath, "utf-8"));
+    } catch (err) {
+      console.warn("Could not load resonator catalog for banner sync:", err.message);
     }
 
-    if (liveCurrentImages.size > 0) {
-      // Update Phase 2 mainBanner if matches live current
-      if (bannersData.phase2?.mainBanner) {
-        const p2Name = bannersData.phase2.mainBanner.name.toLowerCase();
-        if (liveCurrentImages.has(p2Name)) {
-          bannersData.phase2.mainBanner.bannerImage = liveCurrentImages.get(p2Name);
-          console.log(`Updated Phase 2 bannerImage for ${bannersData.phase2.mainBanner.name}`);
-          updated = true;
-        }
+    // 1) Patch/phase rollover: parse Current (live) and Next (upcoming) blocks.
+    // Prydwen uses data-banner-block="upcoming-character"/"upcoming-weapon" for the "Next" section.
+    const currentCharSummary = parsePhaseSummary(html, "current-character");
+    const nextCharSummary = parsePhaseSummary(html, "next-character") || parsePhaseSummary(html, "upcoming-character");
+    const currentWeaponSummary = parsePhaseSummary(html, "current-weapon");
+    const nextWeaponSummary = parsePhaseSummary(html, "next-weapon") || parsePhaseSummary(html, "upcoming-weapon");
+    const currentCharCards = parseBannerCards(html, "current", "character");
+    const nextCharCards = parseBannerCards(html, "upcoming", "character");
+    const currentWeaponCards = parseBannerCards(html, "current", "weapon");
+    const nextWeaponCards = parseBannerCards(html, "upcoming", "weapon");
+
+    const existingPhase1 = {
+      version: bannersData.version,
+      phase: bannersData.phase,
+      startDate: bannersData.startDate,
+      endDate: bannersData.endDate,
+      announcementNotice: bannersData.announcementNotice,
+      mainBanner: bannersData.mainBanner,
+      rerunBanners: bannersData.rerunBanners,
+      fourStars: bannersData.fourStars,
+      weaponBanners: bannersData.weaponBanners,
+      regions: bannersData.regions,
+    };
+    const existingPhase2 = bannersData.phase2 || null;
+
+    const livePhase1 = buildPhaseData({
+      phaseSummary: currentCharSummary,
+      charCards: currentCharCards,
+      weaponCards: currentWeaponCards,
+      existingPhase: existingPhase1,
+      catalog,
+    });
+    const livePhase2 = buildPhaseData({
+      phaseSummary: nextCharSummary,
+      charCards: nextCharCards,
+      weaponCards: nextWeaponCards,
+      existingPhase: existingPhase2,
+      catalog,
+    });
+
+    if (livePhase1 && livePhase1.mainBanner?.name) {
+      const changed = livePhase1.version !== bannersData.version || livePhase1.phase !== bannersData.phase || livePhase1.mainBanner?.name !== bannersData.mainBanner?.name;
+      Object.assign(bannersData, {
+        version: livePhase1.version,
+        phase: livePhase1.phase,
+        startDate: livePhase1.startDate,
+        endDate: livePhase1.endDate,
+        announcementNotice: livePhase1.announcementNotice,
+        mainBanner: livePhase1.mainBanner,
+        rerunBanners: livePhase1.rerunBanners,
+        fourStars: livePhase1.fourStars,
+        weaponBanners: livePhase1.weaponBanners,
+        regions: livePhase1.regions,
+      });
+      console.log(`Synced live Phase 1 (${livePhase1.version} ${livePhase1.phase}) main=${livePhase1.mainBanner.name}${changed ? " [ROLLOVER]" : ""}.`);
+      updated = true;
+    } else {
+      console.warn("Could not parse live current banner phase; keeping existing phase 1 data.");
+    }
+
+    if (livePhase2 && livePhase2.mainBanner?.name) {
+      const prev = bannersData.phase2?.mainBanner?.name;
+      bannersData.phase2 = livePhase2;
+      console.log(`Synced live Phase 2 (${livePhase2.version} ${livePhase2.phase}) main=${livePhase2.mainBanner.name}${prev !== livePhase2.mainBanner.name ? " [ROLLOVER]" : ""}.`);
+      updated = true;
+    } else {
+      console.warn("Could not parse live next banner phase; keeping existing phase 2 data.");
+    }
+
+    // Special selective convenes (Starpath/Tideforge Reverb) were exclusive to Version 3.8 and expired Dec 23, 2026.
+    // In Patch 4.0, these are no longer active, so remove them from seed.
+    if (bannersData.version && bannersData.version !== "3.8") {
+      if (bannersData.starpathReverb) {
+        delete bannersData.starpathReverb;
+        updated = true;
       }
-      // Update Phase 1 mainBanner if matches live current
-      if (bannersData.mainBanner) {
-        const p1Name = bannersData.mainBanner.name.toLowerCase();
-        if (liveCurrentImages.has(p1Name)) {
-          bannersData.mainBanner.bannerImage = liveCurrentImages.get(p1Name);
-          console.log(`Updated Phase 1 bannerImage for ${bannersData.mainBanner.name}`);
-          updated = true;
-        }
+      if (bannersData.tideforgeReverb) {
+        delete bannersData.tideforgeReverb;
+        updated = true;
       }
+    }
+
+    // 2) Upcoming/teased banners (future patches, data-section="teased").
+    const liveUpcoming = parseUpcomingBanners(html);
+    if (liveUpcoming.length > 0) {
+      console.log(`Successfully extracted ${liveUpcoming.length} teased upcoming banners from Prydwen.`);
+      bannersData.upcomingBanners = liveUpcoming;
+      updated = true;
+    } else {
+      console.warn("No teased upcoming banners parsed; keeping existing upcomingBanners.");
     }
 
     if (updated) {
       await fs.writeFile(bannersPath, JSON.stringify(bannersData, null, 2) + "\n", "utf-8");
       console.log(`Updated ${bannersPath} dynamically.`);
     } else {
-      const msg = "Prydwen fetch succeeded but zero banners parsed; page structure may have changed";
+      const msg = "Prydwen fetch succeeded but banner data could not be parsed; page structure may have changed";
       if (process.env.CI) console.log(`::warning::${msg}`);
       console.warn(`${msg}; keeping existing data unchanged.`);
     }
@@ -551,7 +981,8 @@ async function syncPrydwenData() {
         }
 
         tierListData.modes.toa.characters = liveChars;
-        tierListData.lastUpdated = "December 2026";
+        tierListData.version = bannersData.version;
+        tierListData.lastUpdated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
         await fs.writeFile(tierListPath, JSON.stringify(tierListData, null, 2) + "\n", "utf-8");
         console.log(`Updated ${tierListPath} dynamically.`);
       } else {
@@ -578,7 +1009,8 @@ async function syncPrydwenData() {
         const rawTeamList = await fs.readFile(teamListPath, "utf-8");
         const teamListData = JSON.parse(rawTeamList);
         teamListData.teams = liveTeams;
-        teamListData.lastUpdated = "December 2026";
+        teamListData.version = bannersData.version;
+        teamListData.lastUpdated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
         await fs.writeFile(teamListPath, JSON.stringify(teamListData, null, 2) + "\n", "utf-8");
         console.log(`Updated ${teamListPath} dynamically.`);
       } else {
@@ -605,7 +1037,8 @@ async function syncPrydwenData() {
       if (liveItems.length > 0) {
         console.log(`Successfully extracted ${liveItems.length} value tier items from live Prydwen Value Tier List.`);
         valueListData.items = liveItems;
-        valueListData.lastUpdated = "December 2026";
+        valueListData.version = bannersData.version;
+        valueListData.lastUpdated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
         await fs.writeFile(valueListPath, JSON.stringify(valueListData, null, 2) + "\n", "utf-8");
         console.log(`Updated ${valueListPath} dynamically.`);
       } else {

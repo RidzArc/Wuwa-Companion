@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { KuroResonatorGuide } from "@/services/kuroGuideService";
 import { ELEMENT_REMOTE_ICONS } from "@/services/remoteAssetService";
@@ -25,6 +25,7 @@ const sectionLabel = "font-mono text-[10px] uppercase tracking-[0.14em] text-[#9
 export function OverviewPanel({ entry, kuroGuide, calculatedStats, autoPicked, loggedIn }: OverviewPanelProps) {
   const [showMore, setShowMore] = useState(false);
   const { catalog, instance, isOwned } = entry;
+  const isUpcoming = Boolean(catalog.isUpcoming);
   const color = ELEMENT_COLOR[catalog.element];
   const sequence = isOwned && instance ? instance.sequence || 0 : 0;
   const buildRank = isOwned && instance ? BUILD_TRACK.indexOf(instance.buildStatus) : -1;
@@ -36,7 +37,9 @@ export function OverviewPanel({ entry, kuroGuide, calculatedStats, autoPicked, l
   const comboSteps = useMemo(() => splitCombo(catalog.skillDisplay), [catalog.skillDisplay]);
   const teammates = kuroGuide?.teammates ?? [];
 
-  const tag = !autoPicked
+  const tag = isUpcoming
+    ? `UPCOMING RESONATOR · ${catalog.releasePatch || "FUTURE PATCH"}`
+    : !autoPicked
     ? null
     : loggedIn
       ? "AUTO-PICKED · MOST OPTIMIZED BUILD"
@@ -64,46 +67,95 @@ export function OverviewPanel({ entry, kuroGuide, calculatedStats, autoPicked, l
           </div>
         </div>
 
-        <div className="mt-1 flex items-center gap-3">
-          <div className="flex items-center gap-[9px]">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <span
-                key={i}
-                className={cn(
-                  "block h-[11px] w-[11px] rotate-45 border",
-                  i < sequence ? "border-[#DDBF61] bg-[#DDBF61]" : "border-[#929290] bg-transparent"
-                )}
-              />
-            ))}
-          </div>
-          <span className="font-mono text-[10px] tracking-[0.1em] text-[#929290]">SEQUENCE {sequence} / 6</span>
-        </div>
-
-        <div className="flex w-full flex-col gap-2">
-          <div className="flex items-baseline justify-between">
-            <span className="font-mono text-[10px] tracking-[0.1em] text-[#929290]">RATING TRACK</span>
-            <span className="text-[13px] font-semibold text-[#DDBF61]">
-              {isOwned && instance ? instance.buildStatus : "Not owned"}
-            </span>
-          </div>
-          <div className="flex gap-1">
-            {BUILD_TRACK.map((label, i) => (
-              <div key={label} className="flex-1">
-                <div className={cn("h-1", buildRank >= i ? "bg-[#DDBF61]" : "bg-[#383832]")} />
-                <div
-                  className={cn(
-                    "mt-1.5 font-mono text-[9px] uppercase tracking-[0.06em]",
-                    buildRank === i ? "text-[#DDBF61]" : "text-[#929290]"
-                  )}
-                >
-                  {label}
-                </div>
+        {!isUpcoming && (
+          <>
+            <div className="mt-1 flex items-center gap-3">
+              <div className="flex items-center gap-[9px]">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <span
+                    key={i}
+                    className={cn(
+                      "block h-[11px] w-[11px] rotate-45 border",
+                      i < sequence ? "border-[#DDBF61] bg-[#DDBF61]" : "border-[#929290] bg-transparent"
+                    )}
+                  />
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
+              <span className="font-mono text-[10px] tracking-[0.1em] text-[#929290]">SEQUENCE {sequence} / 6</span>
+            </div>
+
+            <div className="flex w-full flex-col gap-2">
+              <div className="flex items-baseline justify-between">
+                <span className="font-mono text-[10px] tracking-[0.1em] text-[#929290]">RATING TRACK</span>
+                <span className="text-[13px] font-semibold text-[#DDBF61]">
+                  {isOwned && instance ? instance.buildStatus : "Not owned"}
+                </span>
+              </div>
+              <div className="flex gap-1">
+                {BUILD_TRACK.map((label, i) => (
+                  <div key={label} className="flex-1">
+                    <div className={cn("h-1", buildRank >= i ? "bg-[#DDBF61]" : "bg-[#383832]")} />
+                    <div
+                      className={cn(
+                        "mt-1.5 font-mono text-[9px] uppercase tracking-[0.06em]",
+                        buildRank === i ? "text-[#DDBF61]" : "text-[#929290]"
+                      )}
+                    >
+                      {label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
       </div>
 
+      {isUpcoming ? (
+        <div className="mt-6 flex flex-1 flex-col items-center justify-center border border-[#524431]/60 bg-[#1B1B19]/85 p-8 text-center shadow-xl">
+          <div className="relative mb-4 flex h-14 w-14 items-center justify-center border border-[#DDBF61]/50 bg-[#DDBF61]/10">
+            <Sparkles className="h-7 w-7 text-[#DDBF61] drop-shadow-[0_0_8px_rgba(221,191,97,0.5)]" />
+          </div>
+
+          <h3 className="text-2xl font-bold tracking-tight text-[#FCEEE3]">
+            No data yet
+          </h3>
+
+          <div className="mt-2 inline-flex items-center gap-2 border border-[#DDBF61]/40 bg-[#DDBF61]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DDBF61]">
+            <span>Release: {catalog.releasePatch || "Upcoming Patch"}</span>
+          </div>
+
+          <p className="mt-4 max-w-sm text-xs leading-relaxed text-[#C1B9AE]">
+            Official Kuro build guide, kit progression, recommended Echoes, and weapon synergies for{" "}
+            <span className="font-semibold text-[#FCEEE3]">{catalog.name}</span> have not been published yet.
+          </p>
+
+          <div className="mt-6 w-full space-y-2 border-t border-[#383832] pt-4 text-left text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-[#929290]">Roster Status</span>
+              <span className="font-mono font-medium text-[#DDBF61]">
+                Upcoming ({catalog.releasePatch || "Future"})
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#929290]">Official Kuro Guide</span>
+              <span className="font-mono text-[#E5B76D]">Awaiting Kuro Release</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#929290]">Card & Splash Art</span>
+              <span className="font-mono text-[#70C99B]">Prydwen Verified</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-[#929290]">Auto-Sync Pipeline</span>
+              <span className="font-mono text-[#70C99B]">Active (Daily)</span>
+            </div>
+          </div>
+
+          <div className="mt-5 border border-[#383832]/60 bg-[#0f0f0e]/60 px-3 py-2 text-[11px] leading-relaxed text-[#929290]">
+            Detailed stats, rotation combos, and best-in-slot gear will be updated automatically as soon as Kuro releases the official guide.
+          </div>
+        </div>
+      ) : (
       <div className="mt-5 flex min-h-0 flex-1 flex-col overflow-y-auto" style={{ scrollbarWidth: "thin", scrollbarColor: "#383832 transparent" }}>
         {!showMore ? (
           <>
@@ -242,6 +294,7 @@ export function OverviewPanel({ entry, kuroGuide, calculatedStats, autoPicked, l
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
 import { BookOpen, Cloud, Disc3, LayoutGrid, Sparkles, Sword, User } from "lucide-react";
@@ -105,6 +105,13 @@ export function ResonatorsPage() {
   const activeTabMeta = TABS.find((t) => t.id === activeTab) ?? TABS[1];
   const ActiveIcon = activeTabMeta.icon;
   const ownedCount = ownedEntries.length;
+
+  // Upcoming resonators only have the Overview tab available (no guide data yet).
+  useEffect(() => {
+    if (entry?.catalog?.isUpcoming && activeTab !== "overview") {
+      setActiveTab("overview");
+    }
+  }, [entry?.catalog?.isUpcoming, activeTab]);
 
   if (!catalogCharacters || !accountResonators) {
     return (
@@ -294,6 +301,8 @@ export function ResonatorsPage() {
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const on = tab.id === activeTab;
+          const isUpcoming = Boolean(catalog?.isUpcoming);
+          const disabled = isUpcoming && tab.id !== "overview";
           return (
             <button
               key={tab.id}
@@ -301,13 +310,16 @@ export function ResonatorsPage() {
               role="tab"
               aria-selected={on}
               aria-label={tab.label}
-              title={tab.label}
-              onClick={() => setActiveTab(tab.id)}
+              title={disabled ? `No data yet for upcoming resonator ${catalog?.name}` : tab.label}
+              disabled={disabled}
+              onClick={() => !disabled && setActiveTab(tab.id)}
               className={cn(
-                "flex h-[60px] w-16 cursor-pointer flex-col items-center justify-center gap-[5px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDBF61]",
-                on
-                  ? "border-[#DDBF61] bg-[#DDBF61]/10 text-[#DDBF61]"
-                  : "border-[#383832] bg-[#1B1B19]/85 text-[#929290] hover:border-[#DDBF61] hover:text-[#FCEEE3]"
+                "flex h-[60px] w-16 flex-col items-center justify-center gap-[5px] border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDBF61]",
+                disabled
+                  ? "cursor-not-allowed border-[#242421] bg-[#121210]/60 text-[#4A4A45] opacity-35"
+                  : on
+                  ? "cursor-pointer border-[#DDBF61] bg-[#DDBF61]/10 text-[#DDBF61]"
+                  : "cursor-pointer border-[#383832] bg-[#1B1B19]/85 text-[#929290] hover:border-[#DDBF61] hover:text-[#FCEEE3]"
               )}
             >
               <Icon className="h-[22px] w-[22px]" />

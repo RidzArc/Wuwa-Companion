@@ -1,6 +1,7 @@
 import { assetsDb } from "@/data/db/assetsDb";
 import { generatePlaceholderSvg } from "./placeholder";
 import { remoteAssetService } from "@/services/remoteAssetService";
+import { tagCatalogService } from "@/services/tagCatalogService";
 import { assetKey, peekResolved, rememberResolved } from "./assetCache";
 import type { ElementType } from "@/domain/types";
 
@@ -8,7 +9,7 @@ export type AssetSlot = "portrait" | "icon" | "cover" | "element";
 export type AssetKind = "resonator" | "weapon" | "echo" | "element" | "ui";
 
 export interface AssetResolution {
-  source: "override" | "remote" | "placeholder";
+  source: "override" | "tag" | "remote" | "placeholder";
   url: string;
 }
 
@@ -53,7 +54,32 @@ async function resolveAssetUrlUncached({
     console.warn("Error reading from assets database:", err);
   }
 
-  // 3. Resolve from Remote CDNs (Encore.moe & Kuro official CDN)
+  // 3. For resonator card portraits & covers (used in dashboard Banner Watch / Up Next preview):
+  // - Cover slot (wide debut banner): prioritize TAG AltBanner / Banner.
+  // - Portrait slot (vertical cards / preview): prioritize TAG CardPortrait so tall cards render cleanly.
+  if (kind === "resonator") {
+    if (slot === "cover") {
+      const tagBanner =
+        tagCatalogService.getAsset(name || catalogId, "AltBanner") ||
+        tagCatalogService.getAsset(name || catalogId, "Banner");
+      if (tagBanner) {
+        return {
+          source: "tag",
+          url: tagBanner,
+        };
+      }
+    } else if (slot === "portrait") {
+      const tagCard = tagCatalogService.getAsset(name || catalogId, "CardPortrait");
+      if (tagCard) {
+        return {
+          source: "tag",
+          url: tagCard,
+        };
+      }
+    }
+  }
+
+  // 4. Resolve from Remote CDNs (Encore.moe & Kuro official CDN) -> MAIN SOURCE
   try {
     let remoteUrl: string | undefined;
 
@@ -87,7 +113,21 @@ async function resolveAssetUrlUncached({
     console.warn("Error resolving remote asset URL:", err);
   }
 
-  // 4. Fallback to deterministic SVG placeholder
+  // 5. Fallback to TAG (SoraichCore/tag) when official / Encore CDN art is unavailable
+  if (kind === "resonator") {
+    // For icon slot, always use HeadIcon (roster drawer, rails, avatar cards).
+    // For portrait slot (dashboard banner watch / up-next preview cards), allow CardPortrait.
+    const tagOrder =
+      slot === "cover"
+        ? (["Banner", "AltBanner", "FullBody", "CardPortrait", "HeadIcon"] as const)
+        : slot === "portrait"
+        ? (["CardPortrait", "HeadIcon"] as const)
+        : (["HeadIcon"] as const);
+    const tagUrl = tagCatalogService.getFirstAsset(name || catalogId, [...tagOrder]);
+    if (tagUrl) return { source: "tag", url: tagUrl };
+  }
+
+  // 6. Fallback to deterministic SVG placeholder
   const placeholderUrl = generatePlaceholderSvg({
     id: catalogId,
     name,

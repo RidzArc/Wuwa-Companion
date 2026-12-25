@@ -60,7 +60,7 @@ export function AppLayout() {
         <Menu className="h-5 w-5" />
       </button>
 
-      {/* Persistent Floating Main Banner Widget (Prydwen v3.8) */}
+      {/* Persistent Floating Main Banner Widget (live Prydwen) */}
       <FloatingMainBanner />
 
       {/* Toasts (for example: Sola finished her answer while you were on another page) */}

@@ -248,6 +248,16 @@ export const kuroGuideService = {
       D: "#687887",
     };
 
+    if (!resonator.owned) {
+      return {
+        score: 0,
+        grade: "—",
+        tier: "Not Owned",
+        color: "#929290",
+        notes: ["Resonator is not in your roster"],
+      };
+    }
+
     if (officialGrade && gradeColors[officialGrade]) {
       const gradeScores: Record<string, number> = {
         SS: 98,

@@ -1,5 +1,6 @@
 import type { ResonatorInstance, CharacterCatalogItem, UserProfile } from "@/domain/types";
 import { getKBChunks } from "./kbChunkAdapter";
+import { getTagChunks } from "@/services/tagCatalogService";
 import { buildBannerChunk } from "./ragKnowledgeIndex";
 import type { RetrievalResult, KnowledgeChunk } from "./types";
 
@@ -12,7 +13,8 @@ function normalizeQuery(text: string): string {
 
 /**
  * Retrieves the most relevant knowledge and account chunks based on user prompt.
- * Knowledge entities come from the bundled private wuwa-knowledge RAG export;
+ * Knowledge entities come from the bundled private wuwa-knowledge RAG export,
+ * with TAG (SoraichCore/tag) as the not-owned/fallback character data source;
  * the live banner schedule and account telemetry stay local. Only chunks whose
  * aliases appear in the query are pulled, keeping token consumption low.
  */
@@ -29,17 +31,29 @@ export function retrieveKnowledgeContext(
   const { profile, resonators = [], catalog = [], recentUserMessages = [] } = options;
   const normQuery = normalizeQuery(query);
   const kbChunks = getKBChunks();
+  const tagChunks = getTagChunks();
   const bannerChunk = buildBannerChunk();
 
   const retrievedChunks: KnowledgeChunk[] = [];
   const sources: string[] = [];
   const matchedEntities: string[] = [];
 
-  const catalogMap = new Map(catalog.map((c) => [c.id, c]));
-
   // 1. MATCH KNOWLEDGE-BASE ENTITIES (resonators builds, weapons, echoes, sets, patches)
+  // TAG chunks are the not-owned / fallback data source; synced owned Resonators
+  // are grounded in official Kuro guides and the player's synced Kuro account data.
+  const catalogMap = new Map(catalog.map((c) => [c.id, c]));
+  const isEntityOwned = (entityName: string): boolean =>
+    resonators.some((r) => {
+      if (!r.owned) return false;
+      const catName = (catalogMap.get(r.characterId)?.name || r.characterId).toLowerCase();
+      const target = entityName.toLowerCase();
+      return catName.includes(target) || target.includes(catName);
+    });
+
+  const activeTagChunks = tagChunks.filter((c) => !isEntityOwned(c.entityName));
+
   const matchChunks = (normText: string): KnowledgeChunk[] =>
-    kbChunks.filter((chunk) =>
+    [...kbChunks, ...activeTagChunks].filter((chunk) =>
       chunk.aliases.some((alias) => {
         // Word boundaries prevent substrings like "in" matching inside words.
         const regex = new RegExp(`(^|\\s)${alias.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\s|$)`, "i");
@@ -130,7 +144,7 @@ export function retrieveKnowledgeContext(
           `[account:resonator:${entityName.toLowerCase().replace(/[^a-z0-9]/g, "-")}] ${entityName} | NOT OWNED | status: unacquired
 ### Rover's Account Status: ${entityName} (NOT ACQUIRED)
 - Acquisition: NOT OWNED (Rover has not pulled or unlocked this Resonator yet)
-- Guidance: Rover does not currently own ${entityName}. Answer all questions regarding ${entityName}'s kit, recommended weapons, Echo sets, 43311 stats, and combat value using the grounded knowledge chunks above. Respect each chunk's fact_class and record_status: "official" facts are game data, "community_theorycraft" build advice is opinion. If Rover asks whether to pull or prepare for them, provide strategic pulling and team synergy advice based on Rover's other owned Resonators.`
+- Guidance: Rover does not currently own ${entityName}. For this NOT OWNED Resonator, prefer [TAG character record] chunks for base stats, signature weapon, profile, role tags, lore and artwork, and official Kuro / wuwa-knowledge chunks for build, Echo and skill-level guidance (TAG has no skill recommendations). Never invent current skill levels, equipped weapons or combat stats. If Rover asks whether to pull or prepare for them, provide strategic pulling and team synergy advice based on Rover's other owned Resonators.`
         );
         sources.push(`Roster Status: ${entityName} (Not Owned)`);
       }
@@ -174,8 +188,10 @@ ${compactRoster || "No Resonators synced yet."}`
   if (retrievedChunks.length > 0 || accountTelemetryParts.length > 0) {
     contextText = `================================================================================
 GROUNDED KNOWLEDGE & RELEVANT TACTICAL CONTEXT (RAG RETRIEVAL):
-Knowledge source: private wuwa-knowledge bundle. Treat "community_theorycraft"
-build chunks as opinion and "official" chunks as game data.
+Knowledge source: private wuwa-knowledge bundle + TAG (SoraichCore/tag) fallback
+character data. Treat "community_theorycraft" build chunks as opinion, "official"
+chunks as game data, and "community_verified" TAG chunks as reference data for
+not-owned Resonators (TAG has no skill-level recommendations).
 ================================================================================
 ${retrievedChunks.map((c) => c.content).join("\n\n")}
 

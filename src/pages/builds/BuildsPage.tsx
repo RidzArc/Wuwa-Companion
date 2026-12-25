@@ -281,7 +281,7 @@ export function BuildsPage() {
                       <AssetImage
                         catalogId={charCatalog.id}
                         kind="resonator"
-                        slot="portrait"
+                        slot="icon"
                         itemName={charCatalog.name}
                         element={charCatalog.element}
                         className="h-full w-full object-cover"
@@ -441,7 +441,7 @@ export function BuildsPage() {
                                 <AssetImage
                                   catalogId={charCatalog.id}
                                   kind="resonator"
-                                  slot="portrait"
+                                  slot="icon"
                                   itemName={charCatalog.name}
                                   element={charCatalog.element}
                                   className="h-full w-full object-cover"

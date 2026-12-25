@@ -333,10 +333,10 @@ export function TeamTierListPage() {
                                 <AssetImage
                                   catalogId={slot.characterId}
                                   kind="resonator"
-                                  slot="portrait"
+                                  slot="icon"
                                   itemName={slot.name}
                                   element={slot.element}
-                                  className={cn("h-full w-full object-contain", !owned && "opacity-60")}
+                                  className={cn("h-full w-full object-cover", !owned && "opacity-60")}
                                 />
                                 <span className="absolute left-1.5 top-1.5 bg-[#0f0f0e]/80 px-1 font-mono text-[9px] text-[#929290]">
                                   0{i + 1}

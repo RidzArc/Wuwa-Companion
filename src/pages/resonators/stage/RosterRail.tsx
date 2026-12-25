@@ -57,7 +57,7 @@ export function RosterRail({ entries, selectedId, onSelect, label }: RosterRailP
               <AssetImage
                 catalogId={catalog.id}
                 kind="resonator"
-                slot="portrait"
+                slot="icon"
                 itemName={catalog.name}
                 element={catalog.element}
                 className="h-full w-full object-cover object-top"

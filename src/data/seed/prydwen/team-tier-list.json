@@ -1,5 +1,5 @@
 {
-  "version": "3.8",
+  "version": "4.0",
   "lastUpdated": "December 2026",
   "teams": [
     {
@@ -384,8 +384,8 @@
         {
           "characterId": "resonator:anna",
           "name": "Anna",
-          "element": "Spectro",
-          "weaponType": "Sword",
+          "element": "Fusion",
+          "weaponType": "Rectifier",
           "role": "Sub DPS",
           "sequenceRecommendation": "S0",
           "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
@@ -630,8 +630,8 @@
         {
           "characterId": "resonator:anna",
           "name": "Anna",
-          "element": "Spectro",
-          "weaponType": "Sword",
+          "element": "Fusion",
+          "weaponType": "Rectifier",
           "role": "Sub DPS",
           "sequenceRecommendation": "S0",
           "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
@@ -1514,8 +1514,8 @@
         {
           "characterId": "resonator:anna",
           "name": "Anna",
-          "element": "Spectro",
-          "weaponType": "Sword",
+          "element": "Fusion",
+          "weaponType": "Rectifier",
           "role": "Sub DPS",
           "sequenceRecommendation": "S0",
           "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",

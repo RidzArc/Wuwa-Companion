@@ -19,6 +19,41 @@
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_53_UI.webp"
   },
   {
+    "id": "resonator:anna",
+    "roleGbId": "1213",
+    "name": "Anna",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "TBA",
+    "roleTags": [
+      "Sub DPS"
+    ],
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/136c1afa9c5b61e757bb5f4b65db3106/9ef85b7c3277b13f446684a2d06ba479.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/79ff81c03428d75e37357ce5e8b606eb/9ef85b7c3277b13f446684a2d06ba479.png",
+    "skillDisplay": "Basic Combo：Intro Skill → Resonance Skill → Resonance Liberation → Enhanced Resonance Skill → Resonance Skill → Hold - Basic Attack → Enhanced Resonance Skill → Outro Skill"
+  },
+  {
+    "id": "resonator:april",
+    "name": "April",
+    "rarity": 5,
+    "element": "Glacio",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "4.X",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/april_card.webp",
+    "illustrationPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/april_full.webp",
+    "isUpcoming": true
+  },
+  {
     "id": "resonator:augusta",
     "roleGbId": "1306",
     "name": "Augusta",
@@ -55,6 +90,23 @@
     "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/12af3a43a139b880f2f538677170f066.png",
     "skillDisplay": "Basic Combo：Intro Skill → Resonance Liberation → Hold - Basic Attack → Resonance Skill → Echo Skill → Outro Skill",
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_44_UI.webp"
+  },
+  {
+    "id": "resonator:cairn",
+    "name": "Cairn",
+    "rarity": 5,
+    "element": "Havoc",
+    "weaponType": "Broadblade",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "4.X",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/cairn_card.webp",
+    "illustrationPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/cairn_full.webp",
+    "isUpcoming": true
   },
   {
     "id": "resonator:calcharo",
@@ -266,6 +318,23 @@
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_55_UI.webp"
   },
   {
+    "id": "resonator:gordia",
+    "name": "Gordia",
+    "rarity": 5,
+    "element": "Fusion",
+    "weaponType": "Gauntlets",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "4.X",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/gordia_card.webp",
+    "illustrationPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/gordia_full.webp",
+    "isUpcoming": true
+  },
+  {
     "id": "resonator:hiyuki",
     "roleGbId": "1108",
     "name": "Hiyuki",
@@ -302,6 +371,23 @@
     "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/7b5a66c0c4ca3336063357e160453fa3/0e707e81e4a7c7b133dbf5c962baeed0.png",
     "skillDisplay": "Basic Combo：\nUnison Combo：Union Response → Basic Attack*2 → Enhanced Heavy Attack → Resonance Liberation → Union Response → Basic Attack*4 → Enhanced Heavy Attack → Resonance Liberation → Outro Skill\nElectro Flare Combo：Intro Skill → Basic Attack → Enhanced Heavy Attack → Resonance Liberation → Basic Attack → Resonance Skill → Enhanced Resonance Skill → Basic Attack*4 → Enhanced Heavy Attack → Resonance Liberation → Outro Skill",
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_75_UI.webp"
+  },
+  {
+    "id": "resonator:i-ya",
+    "name": "I.Ya",
+    "rarity": 5,
+    "element": "Aero",
+    "weaponType": "Rectifier",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "4.X",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/iya_card.webp",
+    "illustrationPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/iya_full.webp",
+    "isUpcoming": true
   },
   {
     "id": "resonator:iuno",
@@ -412,8 +498,8 @@
     "roleTags": [
       "Support"
     ],
-    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/a8dfb8a5fca67d2590e31e2b031bd971/6cc2275c788f35471d114c4b72dfdf4f.png",
-    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/f1ef1026ebbfcfb125c8cfe4b63de8ad/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "cardPictureUrl": "https://guide-res.aki-game.net/introduction/material/3e3c82c93e14f46cfe5d8084026d2dfb/6cc2275c788f35471d114c4b72dfdf4f.png",
+    "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/f4caba75be8651a57a49a7ee3595a906/6cc2275c788f35471d114c4b72dfdf4f.png",
     "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*2 → Enhanced Heavy Attack → Resonance Liberation → Outro Skill",
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_77_UI.webp"
   },
@@ -454,6 +540,23 @@
     "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/5b6fdcf9c649468d04fdd5a5ec4d7675/77e6b7f90219f64bba05731581f5090f.png",
     "skillDisplay": "Basic Combo：Intro Skill → Echo Skill → Hold - Resonance Skill → Resonance Liberation → Hold - Basic Attack → Outro Skill",
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_66_UI.webp"
+  },
+  {
+    "id": "resonator:lucille",
+    "name": "Lucille",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "4.0 Phase 2",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lucielle_card.webp",
+    "illustrationPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lucielle_full.webp",
+    "isUpcoming": true
   },
   {
     "id": "resonator:lucy",
@@ -777,6 +880,23 @@
     "illustrationPictureUrl": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/a3b0035d8d82501df8c7f8fd5591fb39.png",
     "skillDisplay": "Basic Combo：Intro Skill → Basic Attack*3 → Basic Attack/Resonance Skill→ Echo Skill → Enhanced Heavy Attack → Resonance Liberation → Basic Attack*3 → Basic Attack / Resonance Skill → Enhanced Heavy Attack→ Enhanced Resonance Skill→Outro Skill",
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_65_UI.webp"
+  },
+  {
+    "id": "resonator:simulsys",
+    "name": "Simulsys",
+    "rarity": 5,
+    "element": "Electro",
+    "weaponType": "Pistols",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "4.X",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/simulsys_card.webp",
+    "illustrationPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/simulsys_full.webp",
+    "isUpcoming": true
   },
   {
     "id": "resonator:suisui",

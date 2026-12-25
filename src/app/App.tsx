@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { RouterProvider } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { router } from "./router";
 import { catalogRepo } from "@/data/repositories/catalogRepo";
 import { accountRepo } from "@/data/repositories/accountRepo";
@@ -58,5 +59,10 @@ export function App() {
     );
   }
 
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <Analytics />
+    </>
+  );
 }

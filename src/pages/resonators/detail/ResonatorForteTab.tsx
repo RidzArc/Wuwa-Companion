@@ -44,6 +44,7 @@ const DONE_RING =
 const IDLE_RING = "border-[#4A3F31] bg-[#2A2318]";
 
 export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabProps) {
+  const isOwned = Boolean(resonator && resonator.owned);
   const prioritySkills = kuroGuide?.skills?.priorityOrder || [];
   const fixedSkills = kuroGuide?.skills?.fixedSkills || [];
   const keynoteSkills = kuroGuide?.skills?.keynoteSkills || [];
@@ -57,24 +58,25 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
   const outroSkill = keynoteSkills.find((s) => s.type === "Outro Skill");
   const tuneBreak = keynoteSkills.find((s) => s.type.includes("Tune Break"));
 
-  // Current and target levels (using player's actual Kuro data or fallback)
-  const getLevels = (type: string, defCur: number, defRec: number) => {
-    const playerSkill = resonator?.kuroPlayerData?.skills?.find((s) => s.type === type);
+  // Current and target levels (only show player's level when owned)
+  const getLevels = (type: string, defRec: number) => {
+    const playerSkill = isOwned ? resonator?.kuroPlayerData?.skills?.find((s) => s.type === type) : undefined;
     const guideSkill = prioritySkills.find((s) => s.type === type);
     return {
-      current: playerSkill?.currentLevel ?? defCur,
-      recommended: guideSkill?.recommendLevel ?? defRec,
+      current: playerSkill?.currentLevel,
+      recommended: guideSkill?.recommendLevel ?? (kuroGuide ? undefined : defRec),
     };
   };
 
-  const normalLvl = getLevels("Normal Attack", 6, 8);
-  const skillLvl = getLevels("Resonance Skill", 6, 10);
-  const forteLvl = getLevels("Forte Circuit", 10, 10);
-  const libLvl = getLevels("Resonance Liberation", 6, 8);
-  const introLvl = getLevels("Intro Skill", 6, 1);
-  // A node "lights up" once the player's level has reached the recommended level.
-  const isDone = (l: { current: number; recommended: number }) => l.current >= l.recommended;
-  const sequence = Math.max(0, Math.min(6, resonator?.sequence ?? 0));
+  const normalLvl = getLevels("Normal Attack", 8);
+  const skillLvl = getLevels("Resonance Skill", 10);
+  const forteLvl = getLevels("Forte Circuit", 10);
+  const libLvl = getLevels("Resonance Liberation", 8);
+  const introLvl = getLevels("Intro Skill", 1);
+  // A node "lights up" once the player's level has reached the recommended level (owned only).
+  const isDone = (l: { current: number | undefined; recommended: number | undefined }) =>
+    Boolean(l.current && l.recommended && l.current >= l.recommended);
+  const sequence = isOwned ? Math.max(0, Math.min(6, resonator?.sequence ?? 0)) : 0;
   const resonanceChain = kuroGuide?.resonanceChain;
 
   // Skill detail modal
@@ -85,7 +87,7 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
     extraType?: string
   ) {
     if (!skill) return;
-    const playerSkill = resonator?.kuroPlayerData?.skills?.find((s) => s.type === skill.type);
+    const playerSkill = isOwned ? resonator?.kuroPlayerData?.skills?.find((s) => s.type === skill.type) : undefined;
     const guideSkill = prioritySkills.find((s) => s.type === skill.type);
     setSkillModal({
       name: skill.name,
@@ -143,7 +145,15 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
                 <SkillNode
                   icon={normalAtk?.icon}
                   fallback={<Swords className="h-5 w-5 text-[#FCEEE3]" />}
-                  level={`${normalLvl.current}/${normalLvl.recommended}`}
+                  level={
+                    isOwned && normalLvl.current != null
+                      ? normalLvl.recommended != null
+                        ? `${normalLvl.current}/${normalLvl.recommended}`
+                        : `Lv.${normalLvl.current}`
+                      : normalLvl.recommended != null
+                      ? `Rec. ${normalLvl.recommended}`
+                      : "—"
+                  }
                   done={isDone(normalLvl)}
                 />
                 <span className="text-center text-[11px] font-bold text-[#FCEEE3]">Normal Attack</span>
@@ -157,7 +167,15 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
                 <SkillNode
                   icon={resonanceSkill?.icon}
                   fallback={<Zap className="h-5 w-5 text-[#FCEEE3]" />}
-                  level={`${skillLvl.current}/${skillLvl.recommended}`}
+                  level={
+                    isOwned && skillLvl.current != null
+                      ? skillLvl.recommended != null
+                        ? `${skillLvl.current}/${skillLvl.recommended}`
+                        : `Lv.${skillLvl.current}`
+                      : skillLvl.recommended != null
+                      ? `Rec. ${skillLvl.recommended}`
+                      : "—"
+                  }
                   done={isDone(skillLvl)}
                 />
                 <span className="text-center text-[11px] font-bold text-[#FCEEE3]">Resonance Skill</span>
@@ -190,7 +208,18 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
                       <Orbit className="h-6 w-6 text-[#DDBF61]" />
                     )}
                   </div>
-                  <LevelBadge level={`${forteLvl.current}/${forteLvl.recommended}`} done={isDone(forteLvl)} />
+                  <LevelBadge
+                    level={
+                      isOwned && forteLvl.current != null
+                        ? forteLvl.recommended != null
+                          ? `${forteLvl.current}/${forteLvl.recommended}`
+                          : `Lv.${forteLvl.current}`
+                        : forteLvl.recommended != null
+                        ? `Rec. ${forteLvl.recommended}`
+                        : "—"
+                    }
+                    done={isDone(forteLvl)}
+                  />
                 </div>
                 <span className="text-center text-xs font-bold text-[#FCEEE3]">Forte Circuit</span>
               </div>
@@ -203,7 +232,15 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
                 <SkillNode
                   icon={liberation?.icon}
                   fallback={<Flame className="h-5 w-5 text-[#FCEEE3]" />}
-                  level={`${libLvl.current}/${libLvl.recommended}`}
+                  level={
+                    isOwned && libLvl.current != null
+                      ? libLvl.recommended != null
+                        ? `${libLvl.current}/${libLvl.recommended}`
+                        : `Lv.${libLvl.current}`
+                      : libLvl.recommended != null
+                      ? `Rec. ${libLvl.recommended}`
+                      : "—"
+                  }
                   done={isDone(libLvl)}
                 />
                 <span className="text-center text-[11px] font-bold text-[#FCEEE3]">Resonance Liberation</span>
@@ -214,7 +251,15 @@ export function ResonatorForteTab({ resonator, kuroGuide }: ResonatorForteTabPro
                 <SkillNode
                   icon={introSkill?.icon}
                   fallback={<Eye className="h-5 w-5 text-[#FCEEE3]" />}
-                  level={`${introLvl.current}/${introLvl.recommended}`}
+                  level={
+                    isOwned && introLvl.current != null
+                      ? introLvl.recommended != null
+                        ? `${introLvl.current}/${introLvl.recommended}`
+                        : `Lv.${introLvl.current}`
+                      : introLvl.recommended != null
+                      ? `Rec. ${introLvl.recommended}`
+                      : "—"
+                  }
                   done={isDone(introLvl)}
                 />
                 <span className="text-center text-[11px] font-bold text-[#FCEEE3]">Intro Skill</span>

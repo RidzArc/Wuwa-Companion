@@ -72,10 +72,10 @@ export function ResonatorCard({
         <AssetImage
           catalogId={catalogItem.id}
           kind="resonator"
-          slot="portrait"
+          slot="icon"
           itemName={catalogItem.name}
           element={catalogItem.element}
-          className="h-full w-full object-contain transition-transform duration-300"
+          className="h-full w-full object-cover transition-transform duration-300"
         />
 
         {/* Top-Left: Favorite & Actions */}

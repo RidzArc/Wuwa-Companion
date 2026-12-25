@@ -1,70 +1,106 @@
 {
-  "version": "3.8",
+  "version": "4.0",
   "phase": "Phase 1",
-  "startDate": "November 12, 2026",
-  "endDate": "December 03, 2026",
-  "announcementNotice": "Prydwen Version 3.8 Phase 1: Lily debut banner (Support/Healer); reruns for Sigrika and Qiuyuan. Phase 2 starts Dec 03 featuring Yangyang Xuanling, Suisui, and Hiyuki.",
+  "startDate": "Dec 22, 2026",
+  "endDate": "Jan 14, 2027",
+  "announcementNotice": "Prydwen Version 4.0 Phase 1: Anna, Aemeath, Mornye, Lucy, Rebecca rate-up convenes. Schedules and rates follow Prydwen's live banner tracker.",
   "mainBanner": {
-    "characterId": "resonator:lily",
-    "name": "Lily",
-    "title": "Bloom of Yesterday's Dreamsoil",
-    "element": "Spectro",
-    "weaponType": "Pistols",
+    "characterId": "resonator:anna",
+    "name": "Anna",
+    "title": "New Resonator",
+    "element": "Fusion",
+    "weaponType": "Rectifier",
     "rarity": 5,
     "isDebut": true,
-    "image": "https://cdn.prydwen.gg/images/ww/bannners/1791345485326-8df5e29474c4c1e74df93aa3ef8ebf42.webp",
-    "fallbackImage": "https://guide-res.aki-game.net/introduction/material/f1ef1026ebbfcfb125c8cfe4b63de8ad/6cc2275c788f35471d114c4b72dfdf4f.png",
-    "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1791345485326-8df5e29474c4c1e74df93aa3ef8ebf42.webp",
+    "image": "https://cdn.prydwen.gg/images/ww/bannners/1795147244867-1f4b04ac3fbbe7b1ad3b39331035c3f9.webp",
+    "fallbackImage": "https://cdn.prydwen.gg/images/ww/bannners/1795147244867-1f4b04ac3fbbe7b1ad3b39331035c3f9.webp",
+    "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1795147244867-1f4b04ac3fbbe7b1ad3b39331035c3f9.webp",
     "signatureWeapon": {
-      "name": "Lullaby",
-      "type": "Pistols",
+      "name": "Nightmare's Desire",
+      "type": "Rectifier",
       "rarity": 5,
-      "icon": "https://guide-res.aki-game.net/introduction/material/6b94b82c68eb83e1d3ad74847a44af79/04490ea39fc3c85aea74fc9dcf1ca20e.png"
+      "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050126.webp?v=1797861589914"
     },
-    "briefDescription": "Spectro support/healer focused on team survivability and DMG amplification; not a primary main DPS."
+    "briefDescription": "Anna is a Fusion Resonator who wields Rectifier and is the new limited 5★ running in Phase 1 of Patch 4.0. Anna is also running alongside her Signature Weapon Nightmare's Desire."
   },
   "rerunBanners": [
     {
-      "characterId": "resonator:sigrika",
-      "name": "Sigrika",
-      "title": "Rune Meister: Cipher Dissolved",
-      "element": "Glacio",
-      "weaponType": "Rectifier",
+      "characterId": "resonator:aemeath",
+      "name": "Aemeath",
+      "title": "Featured Resonator",
+      "element": "Fusion",
+      "weaponType": "Sword",
       "rarity": 5,
-      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/a3b0035d8d82501df8c7f8fd5591fb39.png",
-      "fallbackImage": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/52f422d633124cf6e287e57dda5cb98f.png",
+      "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/aemeath_full.webp",
+      "fallbackImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/aemeath_full.webp",
+      "bannerImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/aemeath_full.webp",
       "signatureWeapon": {
-        "name": "Solsworn Ciphers",
-        "type": "Gauntlets",
+        "name": "Everbright Polestar",
+        "type": "Sword",
         "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/2bf23086c815ffb5b50f112b48b096a1/5bd21f64e398ca98e16fca986d8acd53.png"
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020076.webp?v=1783505460663"
       }
     },
     {
-      "characterId": "resonator:qiuyuan",
-      "name": "Qiuyuan",
-      "title": "The Blind Swordsman of One Thousand Blades",
-      "element": "Aero",
-      "weaponType": "Sword",
+      "characterId": "resonator:mornye",
+      "name": "Mornye",
+      "title": "Featured Resonator",
+      "element": "Fusion",
+      "weaponType": "Broadblade",
       "rarity": 5,
-      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/d5e2a4a3f93538f69107a2ee95222de4.png",
-      "fallbackImage": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/5c55ba3c1d477731d683752375c8c22f.png",
+      "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/mornye_full.webp",
+      "fallbackImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/mornye_full.webp",
+      "bannerImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/mornye_full.webp",
       "signatureWeapon": {
-        "name": "Emerald Sentence",
-        "type": "Sword",
+        "name": "Starfield Calibrator",
+        "type": "Broadblade",
         "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/969d788346824691716d6a6f88f14e9e/e393918666d312da64c0039a65db6c32.png"
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21010066.webp?v=1791218750924"
+      }
+    },
+    {
+      "characterId": "resonator:lucy",
+      "name": "Lucy",
+      "title": "Featured Resonator",
+      "element": "Spectro",
+      "weaponType": "Pistols",
+      "rarity": 5,
+      "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lucy_full.webp",
+      "fallbackImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lucy_full.webp",
+      "bannerImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lucy_full.webp",
+      "signatureWeapon": {
+        "name": "Spectral Trigger",
+        "type": "Pistols",
+        "rarity": 5,
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030056.webp?v=1781800746517"
+      }
+    },
+    {
+      "characterId": "resonator:rebecca",
+      "name": "Rebecca",
+      "title": "Featured Resonator",
+      "element": "Electro",
+      "weaponType": "Pistols",
+      "rarity": 5,
+      "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/rebecca_full.webp",
+      "fallbackImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/rebecca_full.webp",
+      "bannerImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/rebecca_full.webp",
+      "signatureWeapon": {
+        "name": "Skull Thrasher",
+        "type": "Pistols",
+        "rarity": 5,
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030066.webp?v=1780819823864"
       }
     }
   ],
   "fourStars": [
     {
-      "characterId": "resonator:sanhua",
-      "name": "Sanhua",
-      "element": "Glacio",
-      "weaponType": "Sword",
+      "characterId": "resonator:chixia",
+      "name": "Chixia",
+      "element": "Fusion",
+      "weaponType": "Pistols",
       "rarity": 4,
-      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/016f91853740e75f2548041f7b86db3b.png"
+      "image": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/e05a962eda74b62db0f8ada80845e1c4.png"
     },
     {
       "characterId": "resonator:mortefi",
@@ -75,82 +111,76 @@
       "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/50a37085725e57ca1904015e848d5d07.png"
     },
     {
-      "characterId": "resonator:yangyang",
-      "name": "Yangyang",
-      "element": "Aero",
-      "weaponType": "Sword",
+      "characterId": "resonator:lumi",
+      "name": "Lumi",
+      "element": "Electro",
+      "weaponType": "Broadblade",
       "rarity": 4,
-      "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/87d919a165e38fd43355d8bbec5a3e2e.png"
+      "image": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/16d26d0d0948c1242774840c50601c97.png"
     }
   ],
   "weaponBanners": {
     "featuredWeapon": {
-      "weaponId": "weapon:lullaby",
-      "name": "Lullaby",
-      "type": "Pistols",
+      "weaponId": "weapon:nightmares-desire",
+      "name": "Nightmare's Desire",
+      "type": "Rectifier",
       "rarity": 5,
-      "icon": "https://guide-res.aki-game.net/introduction/material/6b94b82c68eb83e1d3ad74847a44af79/04490ea39fc3c85aea74fc9dcf1ca20e.png",
-      "featuredForResonator": "Lily",
+      "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050126.webp?v=1797861589914",
+      "featuredForResonator": "Anna",
       "isDebut": true
     },
     "rerunWeapons": [
       {
-        "weaponId": "weapon:solsworn-ciphers",
-        "name": "Solsworn Ciphers",
-        "type": "Gauntlets",
+        "weaponId": "weapon:starfield-calibrator",
+        "name": "Starfield Calibrator",
+        "type": "Broadblade",
         "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/2bf23086c815ffb5b50f112b48b096a1/5bd21f64e398ca98e16fca986d8acd53.png",
-        "featuredForResonator": "Sigrika"
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21010066.webp?v=1791218750924",
+        "featuredForResonator": "Mornye"
       },
       {
-        "weaponId": "weapon:emerald-sentence",
-        "name": "Emerald Sentence",
+        "weaponId": "weapon:everbright-polestar",
+        "name": "Everbright Polestar",
         "type": "Sword",
         "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/969d788346824691716d6a6f88f14e9e/e393918666d312da64c0039a65db6c32.png",
-        "featuredForResonator": "Qiuyuan"
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020076.webp?v=1783505460663",
+        "featuredForResonator": "Aemeath"
+      },
+      {
+        "weaponId": "weapon:skull-thrasher",
+        "name": "Skull Thrasher",
+        "type": "Pistols",
+        "rarity": 5,
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030066.webp?v=1780819823864",
+        "featuredForResonator": "Rebecca"
+      },
+      {
+        "weaponId": "weapon:spectral-trigger",
+        "name": "Spectral Trigger",
+        "type": "Pistols",
+        "rarity": 5,
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030056.webp?v=1781800746517",
+        "featuredForResonator": "Lucy"
       }
     ],
-    "fourStars": [
-      {
-        "weaponId": "weapon:cadenza",
-        "name": "Cadenza",
-        "type": "Pistols",
-        "rarity": 4,
-        "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/1d091c3b53c06011fe0ca9f8aa3dbf9c.png"
-      },
-      {
-        "weaponId": "weapon:celestial-spiral",
-        "name": "Celestial Spiral",
-        "type": "Gauntlets",
-        "rarity": 4,
-        "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/7785a89324569bfb5e7d306427b15fa1.png"
-      },
-      {
-        "weaponId": "weapon:comet-flare",
-        "name": "Comet Flare",
-        "type": "Rectifier",
-        "rarity": 4,
-        "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/c41fd0e1390e1ae46b64a913946ee7a7.png"
-      }
-    ]
+    "fourStars": []
   },
   "regions": {
     "asia": {
-      "startDateIso": "2026-11-12T11:00:00+08:00",
-      "endDateIso": "2026-12-03T11:59:00+08:00",
+      "startDateIso": "2026-12-22T03:00:00.000Z",
+      "endDateIso": "2027-01-14T02:00:00.000Z",
       "utcOffset": "+08:00",
       "label": "Asia (UTC+8)"
     },
     "america": {
-      "startDateIso": "2026-11-12T11:00:00-05:00",
-      "endDateIso": "2026-12-03T11:59:00-05:00",
+      "startDateIso": "2026-12-22T03:00:00.000Z",
+      "endDateIso": "2027-01-14T15:00:00.000Z",
       "utcOffset": "-05:00",
       "label": "America (UTC-5)"
     },
     "europe": {
-      "startDateIso": "2026-11-12T11:00:00+01:00",
-      "endDateIso": "2026-12-03T11:59:00+01:00",
+      "startDateIso": "2026-12-22T03:00:00.000Z",
+      "endDateIso": "2027-01-14T09:00:00.000Z",
       "utcOffset": "+01:00",
       "label": "Europe (UTC+1)"
     }
@@ -217,265 +247,143 @@
       "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
     }
   ],
-  "upcomingPreview": {
-    "version": "3.8",
-    "phase": "Phase 2",
-    "startDate": "December 03, 2026",
-    "endDate": "December 23, 2026",
-    "characters": [
-      "Yangyang Xuanling",
-      "Suisui",
-      "Hiyuki"
-    ],
-    "description": "Version 3.8 Phase 2 features Yangyang Xuanling (Havoc Sword), Suisui (Glacio Rectifier), and Hiyuki (Glacio Sword) starting December 03, 2026. Rate-up 4★: Danjin, Baizhi, and Yuanwu."
-  },
   "phase2": {
-    "version": "3.8",
+    "version": "4.0",
     "phase": "Phase 2",
-    "startDate": "December 03, 2026",
-    "endDate": "December 23, 2026",
-    "announcementNotice": "Prydwen Version 3.8 Phase 2: Yangyang Xuanling limited banner with Azure Oath; reruns for Suisui (Firstlight's Herald) and Hiyuki (Frostburn). 4★ rate-ups: Danjin, Baizhi, Yuanwu.",
+    "startDate": "Jan 14, 2027",
+    "endDate": "February 01, 2027",
+    "announcementNotice": "Prydwen Version 4.0 Phase 2: Lucille, Qingxiao, Denia rate-up convenes. Schedules and rates follow Prydwen's live banner tracker.",
     "mainBanner": {
-      "characterId": "resonator:yangyang-xuanling",
-      "name": "Yangyang Xuanling",
-      "title": "Succor and Smite",
-      "element": "Havoc",
-      "weaponType": "Sword",
+      "characterId": "resonator:lucille",
+      "name": "Lucille",
+      "title": "New Resonator",
+      "element": "Spectro",
+      "weaponType": "Pistols",
       "rarity": 5,
-      "isDebut": false,
-      "image": "https://cdn.prydwen.gg/images/ww/bannners/1793978549079-22101b72b5c3911729f37e8858c77ead.webp",
-      "fallbackImage": "https://guide-res.aki-game.net/introduction/material/46a2036c6e6e5a89133570f18abe6d7f/605b547fe33aa6a8ffd6db8c94e24ada.png",
-      "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1793978549079-22101b72b5c3911729f37e8858c77ead.webp",
+      "isDebut": true,
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1795147148353-b8e79a4a172b677e1440df9b06721b3a.webp",
+      "fallbackImage": "https://cdn.prydwen.gg/images/ww/bannners/1795147148353-b8e79a4a172b677e1440df9b06721b3a.webp",
+      "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1795147148353-b8e79a4a172b677e1440df9b06721b3a.webp",
       "signatureWeapon": {
-        "name": "Azure Oath",
-        "type": "Sword",
+        "name": "Meow",
+        "type": "Pistols",
         "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/6734f89615f83e89588720ea71fbd861/a30852baeff799d7577493211bc60e83.png"
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030086.webp?v=1797861585053"
       },
-      "briefDescription": "5-star Havoc Sword Resonator running in Version 3.8 Phase 2, specializing in Havoc DMG amplification, DEF ignore, and enhanced Heavy Attacks with Azure Oath."
+      "briefDescription": "Lucille is a Spectro Resonator who wields Pistols and is the upcoming limited 5★ expected to debut in Phase 2 of Patch 4.0. Lucille is also running alongside her Signature Weapon M"
     },
     "rerunBanners": [
       {
-        "characterId": "resonator:suisui",
-        "name": "Suisui",
-        "title": "Unraveled Spring",
-        "element": "Glacio",
-        "weaponType": "Rectifier",
+        "characterId": "resonator:qingxiao",
+        "name": "Qingxiao",
+        "title": "New Resonator",
+        "element": "Aero",
+        "weaponType": "Sword",
         "rarity": 5,
-        "image": "https://cdn.prydwen.gg/images/ww/bannners/1793978048189-4a46a1621225c686afdc249223daec37.webp",
-        "fallbackImage": "https://guide-res.aki-game.net/introduction/material/5776bc9b9fe180db76ecf76add47bf44/6941a971665e80a206db56b0ad3c59b7.png",
-        "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1793978048189-4a46a1621225c686afdc249223daec37.webp",
+        "image": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
+        "fallbackImage": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
+        "bannerImage": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
         "signatureWeapon": {
-          "name": "Firstlight's Herald",
-          "type": "Rectifier",
+          "name": "Glint of Clouds",
+          "type": "Sword",
           "rarity": 5,
-          "icon": "https://guide-res.aki-game.net/introduction/material/acd90e7d0fcc4a40b815bb6d6787ed13/9d07112dee5498e579842a5656cb44aa.png"
+          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020106.webp?v=1787046490298"
         }
       },
       {
-        "characterId": "resonator:hiyuki",
-        "name": "Hiyuki",
-        "title": "The Frostfire Blade",
-        "element": "Glacio",
-        "weaponType": "Sword",
+        "characterId": "resonator:denia",
+        "name": "Denia",
+        "title": "Featured Resonator",
+        "element": "Fusion",
+        "weaponType": "Rectifier",
         "rarity": 5,
-        "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/cca7f28cb5e35e396e2f027394780b9a.png",
-        "fallbackImage": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/cca7f28cb5e35e396e2f027394780b9a.png",
+        "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/denia_full.webp",
+        "fallbackImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/denia_full.webp",
+        "bannerImage": "https://cdn.prydwen.gg/images/wuthering-waves/characters/denia_full.webp",
         "signatureWeapon": {
-          "name": "Frostburn",
-          "type": "Sword",
+          "name": "Forged Dwarf Star",
+          "type": "Rectifier",
           "rarity": 5,
-          "icon": "https://guide-res.aki-game.net/introduction/material/cf7c1805516c1ab81c3d0a3ce017c193/67259dd0cb97cb48a558c6e284e60639.png"
+          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050076.webp?v=1779378737901"
         }
       }
     ],
     "fourStars": [
       {
-        "characterId": "resonator:danjin",
-        "name": "Danjin",
-        "element": "Havoc",
+        "characterId": "resonator:aalto",
+        "name": "Aalto",
+        "element": "Aero",
+        "weaponType": "Pistols",
+        "rarity": 4,
+        "image": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/3fbfcf454c32a1b6d81aa5fd20ac90a4.png"
+      },
+      {
+        "characterId": "resonator:yangyang",
+        "name": "Yangyang",
+        "element": "Aero",
         "weaponType": "Sword",
         "rarity": 4,
-        "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/cf5ff52b21c469f37c4e51cb2a784d6b.png"
+        "image": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/87d919a165e38fd43355d8bbec5a3e2e.png"
       },
       {
-        "characterId": "resonator:baizhi",
-        "name": "Baizhi",
-        "element": "Glacio",
-        "weaponType": "Rectifier",
-        "rarity": 4,
-        "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/a62ce9bf31a44e591b65074e0d463870.png"
-      },
-      {
-        "characterId": "resonator:yuanwu",
-        "name": "Yuanwu",
+        "characterId": "resonator:buling",
+        "name": "Buling",
         "element": "Electro",
-        "weaponType": "Gauntlets",
+        "weaponType": "Sword",
         "rarity": 4,
-        "image": "https://guide-res.aki-game.net/introduction/material/96574f5d80c21f91c18c0450608530eb/fb23647321ebf5ae1245fae16aaee3b9.png"
+        "image": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/2fdb664642d57f6fe3a444c595821059.png"
       }
     ],
+    "weaponBanners": {
+      "featuredWeapon": {
+        "weaponId": "weapon:glint-of-clouds",
+        "name": "Glint of Clouds",
+        "type": "Sword",
+        "rarity": 5,
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020106.webp?v=1787046490298",
+        "featuredForResonator": "Qingxiao",
+        "isDebut": true
+      },
+      "rerunWeapons": [
+        {
+          "weaponId": "weapon:meow",
+          "name": "Meow",
+          "type": "Pistols",
+          "rarity": 5,
+          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030086.webp?v=1797861585053",
+          "featuredForResonator": "Lucille",
+          "isDebut": true
+        },
+        {
+          "weaponId": "weapon:forged-dwarf-star",
+          "name": "Forged Dwarf Star",
+          "type": "Rectifier",
+          "rarity": 5,
+          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050076.webp?v=1779378737901",
+          "featuredForResonator": "Denia"
+        }
+      ],
+      "fourStars": []
+    },
     "regions": {
       "asia": {
-        "startDateIso": "2026-12-03T10:00:00+08:00",
-        "endDateIso": "2026-12-23T11:59:00+08:00",
+        "startDateIso": "2027-01-14T02:00:00.000Z",
+        "endDateIso": "2027-02-01T03:59:00.000Z",
         "utcOffset": "+08:00",
         "label": "Asia (UTC+8)"
       },
       "america": {
-        "startDateIso": "2026-12-03T10:00:00-05:00",
-        "endDateIso": "2026-12-23T11:59:00-05:00",
+        "startDateIso": "2027-01-14T15:00:00.000Z",
+        "endDateIso": "2027-02-01T16:59:00.000Z",
         "utcOffset": "-05:00",
         "label": "America (UTC-5)"
       },
       "europe": {
-        "startDateIso": "2026-12-03T10:00:00+01:00",
-        "endDateIso": "2026-12-23T11:59:00+01:00",
+        "startDateIso": "2027-01-14T09:00:00.000Z",
+        "endDateIso": "2027-02-01T10:59:00.000Z",
         "utcOffset": "+01:00",
         "label": "Europe (UTC+1)"
       }
-    },
-    "weaponBanners": {
-      "featuredWeapon": {
-        "weaponId": "weapon:azure-oath",
-        "name": "Azure Oath",
-        "type": "Sword",
-        "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/6734f89615f83e89588720ea71fbd861/a30852baeff799d7577493211bc60e83.png",
-        "featuredForResonator": "Yangyang Xuanling",
-        "isDebut": false
-      },
-      "rerunWeapons": [
-        {
-          "weaponId": "weapon:firstlight-s-herald",
-          "name": "Firstlight's Herald",
-          "type": "Rectifier",
-          "rarity": 5,
-          "icon": "https://guide-res.aki-game.net/introduction/material/acd90e7d0fcc4a40b815bb6d6787ed13/9d07112dee5498e579842a5656cb44aa.png",
-          "featuredForResonator": "Suisui"
-        },
-        {
-          "weaponId": "weapon:frostburn",
-          "name": "Frostburn",
-          "type": "Sword",
-          "rarity": 5,
-          "icon": "https://guide-res.aki-game.net/introduction/material/cf7c1805516c1ab81c3d0a3ce017c193/67259dd0cb97cb48a558c6e284e60639.png",
-          "featuredForResonator": "Hiyuki"
-        }
-      ],
-      "fourStars": [
-        {
-          "weaponId": "weapon:commando-of-conviction",
-          "name": "Commando of Conviction",
-          "type": "Sword",
-          "rarity": 4,
-          "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/886e51e45d312e37b60549ffcd325b25.png"
-        },
-        {
-          "weaponId": "weapon:variation",
-          "name": "Variation",
-          "type": "Rectifier",
-          "rarity": 4,
-          "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/ab48e86c1f806763539a4c3cbe831866.png"
-        },
-        {
-          "weaponId": "weapon:hollow-mirage",
-          "name": "Hollow Mirage",
-          "type": "Gauntlets",
-          "rarity": 4,
-          "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/20d6e756eb1fee8a07e84d8a9aa2e909.png"
-        }
-      ]
     }
-  },
-  "starpathReverb": {
-    "id": "starpath-reverbs-2",
-    "name": "Starpath Reverb II",
-    "title": "Selective 5★ Resonator Convene",
-    "type": "character",
-    "duration": "Patch 3.8 (Nov 12 – Dec 23, 2026)",
-    "description": "The Starpath Reverb II Banner allows either Camellya, Roccia, Phoebe or Brant to be chosen as the rate-up, and you can swap your choice at any time. Runs for the entirety of Patch 3.8 alongside The Tideforge Reverb II.",
-    "bannerImage": "https://cdn.prydwen.gg/images/ww/generic/1793980705325-795d11faef4de206f3d69156d214599a.webp",
-    "items": [
-      {
-        "characterId": "resonator:camellya",
-        "name": "Camellya",
-        "element": "Havoc",
-        "weaponType": "Sword",
-        "rarity": 5,
-        "fallbackImage": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/100a9fae9d727b610c144c45ae9477e7.png",
-        "signatureWeaponName": "Red Spring"
-      },
-      {
-        "characterId": "resonator:roccia",
-        "name": "Roccia",
-        "element": "Havoc",
-        "weaponType": "Gauntlets",
-        "rarity": 5,
-        "fallbackImage": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/455ae0e665d9564245fc3065b93d39fc.png",
-        "signatureWeaponName": "Tragicomedy"
-      },
-      {
-        "characterId": "resonator:phoebe",
-        "name": "Phoebe",
-        "element": "Spectro",
-        "weaponType": "Rectifier",
-        "rarity": 5,
-        "fallbackImage": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/b18600fa14f98402ba75b5661494b3ee.png",
-        "signatureWeaponName": "Luminous Hymn"
-      },
-      {
-        "characterId": "resonator:brant",
-        "name": "Brant",
-        "element": "Fusion",
-        "weaponType": "Sword",
-        "rarity": 5,
-        "fallbackImage": "https://guide-res.aki-game.net/introduction/material/43865e670f6c369a47b31994276a5a4f/f49b1ff088ee3d434d262ff0dfdf86bf.png",
-        "signatureWeaponName": "Unflickering Valor"
-      }
-    ]
-  },
-  "tideforgeReverb": {
-    "id": "tideforge-reverbs-2",
-    "name": "The Tideforge Reverb II",
-    "title": "Selective 5★ Weapon Convene",
-    "type": "weapon",
-    "duration": "Patch 3.8 (Nov 12 – Dec 23, 2026)",
-    "description": "The Tideforge Reverb II Banner allows either Red Spring, Tragicomedy, Luminous Hymn or Unflickering Valor to be chosen as the rate-up, and you can swap your choice at any time. Runs for the entirety of Patch 3.8 alongside The Starpath Reverb II.",
-    "bannerImage": "https://cdn.prydwen.gg/images/ww/bannners/1793981273459-d4b1ecabfc124354610e11f3dd84feaf.webp",
-    "items": [
-      {
-        "weaponId": "weapon:red-spring",
-        "name": "Red Spring",
-        "type": "Sword",
-        "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/8d3976f029e2765ae3634ec04a2406d7.png",
-        "signatureForResonator": "Camellya"
-      },
-      {
-        "weaponId": "weapon:tragicomedy",
-        "name": "Tragicomedy",
-        "type": "Gauntlets",
-        "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/20d6e756eb1fee8a07e84d8a9aa2e909.png",
-        "signatureForResonator": "Roccia"
-      },
-      {
-        "weaponId": "weapon:luminous-hymn",
-        "name": "Luminous Hymn",
-        "type": "Rectifier",
-        "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/378c30a08a77ad2661964608aa7bbfa1.png",
-        "signatureForResonator": "Phoebe"
-      },
-      {
-        "weaponId": "weapon:unflickering-valor",
-        "name": "Unflickering Valor",
-        "type": "Sword",
-        "rarity": 5,
-        "icon": "https://guide-res.aki-game.net/introduction/material/49510458d2254a5c31ac68faa3c89e5b/eed3a2fdf3cc77ac67e28b1b79e6b309.png",
-        "signatureForResonator": "Brant"
-      }
-    ]
   }
 }

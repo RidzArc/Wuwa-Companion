@@ -8,7 +8,7 @@ import fullResonators from "./full-resonators-catalog.json";
 import fullEchoes from "./full-echoes-catalog.json";
 import fullSonata from "./full-sonata-catalog.json";
 
-export const CATALOG_VERSION = "2.5.1";
+export const CATALOG_VERSION = "4.0.3dd941f1";
 
 export const SONATA_SETS: SonataCatalogItem[] = fullSonata as SonataCatalogItem[];
 
