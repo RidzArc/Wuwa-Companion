@@ -202,7 +202,7 @@ export const remoteAssetService = {
     catalogId?: string;
     name?: string;
     roleGbId?: string;
-    slot?: "portrait" | "icon" | "cover" | "element";
+    slot?: "portrait" | "icon" | "cover" | "splash" | "element";
   }): Promise<string | undefined> {
     await this.ensureIndexLoaded();
 
@@ -214,7 +214,8 @@ export const remoteAssetService = {
       (cleanName ? memoryCache.characters.get(cleanName) : undefined) ||
       (roleGbId ? memoryCache.characters.get(`gbid:${roleGbId}`) : undefined);
 
-    if (slot === "cover") {
+    if (slot === "cover" || slot === "splash") {
+      // `portrait` here is illustrationPictureUrl (falls back to the card art in the seed).
       return cached?.portrait || cached?.card || cached?.headIcon;
     }
 

@@ -15,6 +15,18 @@ import type { ElementType } from "@/domain/types";
 import { accountDb } from "@/data/db/accountDb";
 import { ELEMENT_COLOR } from "@/pages/resonators/stage/stageUtils";
 import { cn } from "@/lib/cn";
+import {
+  OwnedBadge,
+  PortraitTile,
+  ROLE_COLUMNS,
+  RoleColumns,
+  RoleHeaderBar,
+  TILE_GRID,
+  emptyRoleGroups,
+  guidePath,
+  roleToColumn,
+  type RoleColumn,
+} from "./roleColumns";
 
 /* ------------------------------------------------------------------ data */
 
@@ -33,24 +45,23 @@ const TIER_STYLES: Record<PrydwenTier, { label: string; color: string; filled: b
 
 const ELEMENTS: ElementType[] = ["Glacio", "Fusion", "Electro", "Aero", "Spectro", "Havoc"];
 
-const ROLE_OPTIONS: { id: PrydwenRole | "all"; label: string }[] = [
+const ROLE_OPTIONS: { id: RoleColumn | "all"; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "main_dps", label: "Main DPS" },
-  { id: "sub_dps", label: "Sub DPS" },
-  { id: "support", label: "Support" },
-  { id: "hybrid", label: "Hybrid" },
+  ...ROLE_COLUMNS.map((r) => ({ id: r.id, label: r.label })),
 ];
 
-const ROLE_LABEL: Record<string, string> = Object.fromEntries(ROLE_OPTIONS.map((r) => [r.id, r.label]));
+/** Exact role inside a column: the DPS column mixes Main DPS and Sub DPS, so tiles say which. */
+const ROLE_LABEL: Record<PrydwenRole, string> = {
+  main_dps: "Main DPS",
+  sub_dps: "Sub DPS",
+  support: "Support",
+  hybrid: "Hybrid",
+};
 
 const MODES = [
   { id: "toa", label: "Tower of Adversity" },
   { id: "whiwa", label: "Whimpering Wastes" },
 ] as const;
-
-function guidePath(characterId: string) {
-  return `/resonators/${characterId.replace(/^resonator:/, "")}`;
-}
 
 /* ------------------------------------------------------------ primitives */
 
@@ -59,71 +70,6 @@ function FilterLabel({ children }: { children: string }) {
     <span className="w-16 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929290]">
       {children}
     </span>
-  );
-}
-
-function OwnedBadge() {
-  return (
-    <span
-      title="In your roster"
-      className="flex h-4 w-4 items-center justify-center bg-[#70c99b] text-[#0f0f0e]"
-      aria-label="Owned"
-    >
-      <Check className="h-3 w-3" strokeWidth={3} />
-    </span>
-  );
-}
-
-/** Compact portrait tile: the default view, built for scanning a whole tier at a glance. */
-function CharacterTile({ character, owned }: { character: PrydwenTierCharacter; owned: boolean }) {
-  const elementIcon = ELEMENT_REMOTE_ICONS[character.element];
-  return (
-    <Link
-      to={guidePath(character.characterId)}
-      title={character.ratingSummary}
-      className="group flex min-w-0 flex-col focus-visible:outline-none"
-    >
-      <div className="relative aspect-square w-full overflow-hidden border border-[#383832] bg-[#1b1b19] transition-colors group-hover:border-[#ddbf61]/70 group-focus-visible:border-[#ddbf61] group-focus-visible:ring-2 group-focus-visible:ring-[#ddbf61]">
-        <AssetImage
-          catalogId={character.characterId}
-          kind="resonator"
-          slot="icon"
-          itemName={character.name}
-          element={character.element}
-          className="h-full w-full object-cover"
-        />
-        {owned && (
-          <div className="absolute left-1.5 top-1.5">
-            <OwnedBadge />
-          </div>
-        )}
-        {elementIcon && (
-          <img
-            src={elementIcon}
-            alt={character.element}
-            title={character.element}
-            className="absolute right-1.5 top-1.5 h-6 w-6 object-contain drop-shadow-[0_0_3px_rgba(0,0,0,0.7)]"
-          />
-        )}
-        <div
-          className={cn(
-            "absolute inset-x-0 bottom-0 h-[3px]",
-            character.rarity === 5 ? "bg-gradient-to-r from-[#ddbf61]/80 via-[#ffe072] to-[#ddbf61]/80" : "bg-[#9b7bdb]"
-          )}
-        />
-      </div>
-      <div className="mt-2 flex items-center justify-between gap-2">
-        <span className="truncate text-xs font-semibold text-[#fceee3] transition-colors group-hover:text-[#ddbf61]">
-          {character.name}
-        </span>
-        <span className="shrink-0 font-mono text-[10px] font-semibold text-[#ddbf61]">
-          {character.recommendedSequence}
-        </span>
-      </div>
-      <span className="truncate font-mono text-[10px] uppercase tracking-wider text-[#929290]">
-        {ROLE_LABEL[character.role] ?? character.role.replace("_", " ")}
-      </span>
-    </Link>
   );
 }
 
@@ -169,7 +115,7 @@ function CharacterRow({ character, owned }: { character: PrydwenTierCharacter; o
 export function TierListPage() {
   const [tierData] = useState(() => prydwenService.getTierList());
   const [selectedMode, setSelectedMode] = useState<"toa" | "whiwa">("toa");
-  const [selectedRole, setSelectedRole] = useState<PrydwenRole | "all">("all");
+  const [selectedRole, setSelectedRole] = useState<RoleColumn | "all">("all");
   const [selectedElement, setSelectedElement] = useState<ElementType | "all">("all");
   const [ownedOnly, setOwnedOnly] = useState(false);
   const [view, setView] = useState<"tiles" | "details">("tiles");
@@ -185,20 +131,29 @@ export function TierListPage() {
     () =>
       activeCharacters.filter(
         (c) =>
-          (selectedRole === "all" || c.role === selectedRole) &&
+          (selectedRole === "all" || roleToColumn(c.role) === selectedRole) &&
           (selectedElement === "all" || c.element === selectedElement) &&
           (!ownedOnly || ownedIdSet.has(c.characterId))
       ),
     [activeCharacters, selectedRole, selectedElement, ownedOnly, ownedIdSet]
   );
 
+  /** Tier -> role column -> characters. */
   const charactersByTier = useMemo(() => {
-    const groups: Record<PrydwenTier, PrydwenTierCharacter[]> = {
-      T0: [], "T0.5": [], T1: [], "T1.5": [], T2: [], T3: [], T4: [],
-    };
-    for (const c of filteredCharacters) if (groups[c.tier]) groups[c.tier].push(c);
+    const groups = Object.fromEntries(
+      TIERS.map((t) => [t, emptyRoleGroups<PrydwenTierCharacter>()])
+    ) as Record<PrydwenTier, Record<RoleColumn, PrydwenTierCharacter[]>>;
+    for (const c of filteredCharacters) groups[c.tier]?.[roleToColumn(c.role)].push(c);
     return groups;
   }, [filteredCharacters]);
+
+  const roleCounts = useMemo(() => {
+    const counts: Record<RoleColumn, number> = { dps: 0, hybrid: 0, support: 0 };
+    for (const c of filteredCharacters) counts[roleToColumn(c.role)] += 1;
+    return counts;
+  }, [filteredCharacters]);
+
+  const visibleRoles: RoleColumn[] = selectedRole === "all" ? ROLE_COLUMNS.map((r) => r.id) : [selectedRole];
 
   const ownedCount = activeCharacters.filter((c) => ownedIdSet.has(c.characterId)).length;
   const filtersActive = selectedRole !== "all" || selectedElement !== "all" || ownedOnly;
@@ -393,9 +348,12 @@ export function TierListPage() {
 
       {/* Tiers */}
       <div className="space-y-6">
+        {filteredCharacters.length > 0 && <RoleHeaderBar roles={visibleRoles} counts={roleCounts} />}
+
         {TIERS.map((tier) => {
-          const characters = charactersByTier[tier];
-          if (characters.length === 0) return null;
+          const byRole = charactersByTier[tier];
+          const total = byRole.dps.length + byRole.hybrid.length + byRole.support.length;
+          if (total === 0) return null;
           const style = TIER_STYLES[tier];
 
           return (
@@ -426,28 +384,48 @@ export function TierListPage() {
                     {style.label}
                   </h2>
                   <p className="mt-0.5 font-mono text-[11px] tabular-nums text-[#929290]">
-                    {characters.length} Resonator{characters.length === 1 ? "" : "s"}
+                    {total} Resonator{total === 1 ? "" : "s"}
                   </p>
                 </div>
               </div>
 
-              {view === "tiles" ? (
-                <div className="grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-8">
-                  {characters.map((c) => (
-                    <m.div key={c.characterId} {...ITEM_MOTION} className="min-w-0">
-                      <CharacterTile character={c} owned={ownedIdSet.has(c.characterId)} />
-                    </m.div>
-                  ))}
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-3">
-                  {characters.map((c) => (
-                    <m.div key={c.characterId} {...ITEM_MOTION} className="min-w-0 [&>a]:h-full">
-                      <CharacterRow character={c} owned={ownedIdSet.has(c.characterId)} />
-                    </m.div>
-                  ))}
-                </div>
-              )}
+              <RoleColumns
+                roles={visibleRoles}
+                byRole={byRole}
+                render={(characters) =>
+                  view === "tiles" ? (
+                    <div className={TILE_GRID}>
+                      {characters.map((c) => (
+                        <m.div key={c.characterId} {...ITEM_MOTION} className="min-w-0">
+                          <PortraitTile
+                            characterId={c.characterId}
+                            name={c.name}
+                            element={c.element}
+                            rarity={c.rarity}
+                            owned={ownedIdSet.has(c.characterId)}
+                            title={c.ratingSummary}
+                            tag={c.recommendedSequence}
+                            sub={c.role === "main_dps" || c.role === "sub_dps" ? ROLE_LABEL[c.role] : undefined}
+                          />
+                        </m.div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div
+                      className={cn(
+                        "grid grid-cols-1 gap-3",
+                        visibleRoles.length === 1 && "md:grid-cols-2 2xl:grid-cols-3"
+                      )}
+                    >
+                      {characters.map((c) => (
+                        <m.div key={c.characterId} {...ITEM_MOTION} className="min-w-0 [&>a]:h-full">
+                          <CharacterRow character={c} owned={ownedIdSet.has(c.characterId)} />
+                        </m.div>
+                      ))}
+                    </div>
+                  )
+                }
+              />
             </m.section>
           );
         })}

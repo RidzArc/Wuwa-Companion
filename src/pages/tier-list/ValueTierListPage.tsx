@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ArrowUpRight, Check, Gem, X } from "lucide-react";
+import { ArrowUpRight, Check, Gem, LayoutGrid, Rows3, X } from "lucide-react";
 import { m } from "motion/react";
 import { CountUp } from "@/components/ui/CountUp";
-import { ITEM_MOTION, fadeUp } from "@/lib/motion";
+import { ITEM_MOTION, SPRING_LAYOUT, fadeUp } from "@/lib/motion";
 import { PageContainer } from "@/layout/PageContainer";
 import { ElementBadge } from "@/components/domain/ElementBadge";
 import { AssetImage } from "@/components/domain/AssetImage";
@@ -12,6 +12,17 @@ import { prydwenService } from "@/services/prydwenService";
 import type { PrydwenValueTier, PrydwenValueTierItem, PrydwenValueMode } from "@/domain/prydwen";
 import { accountDb } from "@/data/db/accountDb";
 import { cn } from "@/lib/cn";
+import {
+  PortraitTile,
+  ROLE_COLUMNS,
+  RoleColumns,
+  RoleHeaderBar,
+  TILE_GRID,
+  emptyRoleGroups,
+  guidePath,
+  roleToColumn,
+  type RoleColumn,
+} from "./roleColumns";
 
 /* ------------------------------------------------------------------ data */
 
@@ -33,22 +44,15 @@ const VALUE_TIER_STYLES: Record<PrydwenValueTier, { label: string; note: string;
 
 const TIER_FILTERS: (PrydwenValueTier | "all")[] = ["all", "T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
 
-const VALUE_MODES: { id: PrydwenValueMode; label: string; bgImage?: string }[] = [
-  {
-    id: "overall",
-    label: "Overall (Value)",
-    bgImage: "https://cdn.prydwen.gg/images/ww/generic/1793980705325-795d11faef4de206f3d69156d214599a.webp",
-  },
-  {
-    id: "toa",
-    label: "Tower of Adversity (Value)",
-    bgImage: "https://cdn.prydwen.gg/images/wuthering-waves/teams/team_hiyuki.webp",
-  },
-  {
-    id: "whiwa",
-    label: "Whimpering Wastes (Value)",
-    bgImage: "https://cdn.prydwen.gg/images/ww/bannners/1793981273459-d4b1ecabfc124354610e11f3dd84feaf.webp",
-  },
+const ROLE_OPTIONS: { id: RoleColumn | "all"; label: string }[] = [
+  { id: "all", label: "All" },
+  ...ROLE_COLUMNS.map((r) => ({ id: r.id, label: r.label })),
+];
+
+const VALUE_MODES: { id: PrydwenValueMode; label: string }[] = [
+  { id: "overall", label: "Overall" },
+  { id: "toa", label: "Tower of Adversity" },
+  { id: "whiwa", label: "Whimpering Wastes" },
 ];
 
 const OWNERSHIP_FILTERS = [
@@ -65,10 +69,6 @@ function normalizeTier(tier: string): PrydwenValueTier {
   if (tier === "A") return "T1";
   if (tier === "B") return "T2";
   return (tier as PrydwenValueTier) || "T4";
-}
-
-function guidePath(characterId: string) {
-  return `/resonators/${characterId.replace(/^resonator:/, "")}`;
 }
 
 /* ------------------------------------------------------------ primitives */
@@ -164,10 +164,13 @@ function ValueCard({ item, owned }: { item: PrydwenValueTierItem; owned: boolean
 
 export function ValueTierListPage() {
   const [valueData] = useState(() => prydwenService.getValueTierList());
+  const [tierData] = useState(() => prydwenService.getTierList());
   const [activeMode, setActiveMode] = useState<PrydwenValueMode>("overall");
   const [selectedTier, setSelectedTier] = useState<PrydwenValueTier | "all">("all");
+  const [selectedRole, setSelectedRole] = useState<RoleColumn | "all">("all");
   const [ownership, setOwnership] = useState<Ownership>("all");
   const [f2pOnly, setF2pOnly] = useState(false);
+  const [view, setView] = useState<"tiles" | "details">("tiles");
 
   const ownedResonators = useLiveQuery(() => accountDb.resonators.toArray(), []);
   const ownedIdSet = useMemo(
@@ -175,12 +178,35 @@ export function ValueTierListPage() {
     [ownedResonators]
   );
 
-  // Active items based on selected mode (Overall, ToA, or WhiWa)
-  const currentItems = useMemo(() => {
-    if (valueData.modes && valueData.modes[activeMode]) {
-      return valueData.modes[activeMode].items;
+  /**
+   * The value seed has no DPS / Hybrid / Support column of its own, so each Resonator takes the
+   * column Prydwen gives it in the Tier List (Tower of Adversity first). An item that carries its
+   * own `role` wins, which lets the sync script fill this in later without touching the UI.
+   */
+  const roleById = useMemo(() => {
+    const map = new Map<string, RoleColumn>();
+    for (const mode of ["toa", "whiwa"] as const) {
+      for (const c of tierData.modes[mode].characters) {
+        if (!map.has(c.characterId)) map.set(c.characterId, roleToColumn(c.role));
+      }
     }
-    return valueData.items || [];
+    return map;
+  }, [tierData]);
+
+  function roleOf(item: PrydwenValueTierItem): RoleColumn {
+    if (item.role) return roleToColumn(item.role);
+    return roleById.get(item.characterId) ?? "hybrid";
+  }
+
+  // Active items based on selected mode (Overall, ToA, or WhiWa), one entry per Resonator.
+  const currentItems = useMemo(() => {
+    const raw = valueData.modes?.[activeMode]?.items ?? valueData.items ?? [];
+    const seen = new Set<string>();
+    return raw.filter((item) => {
+      if (seen.has(item.characterId)) return false;
+      seen.add(item.characterId);
+      return true;
+    });
   }, [valueData, activeMode]);
 
   const filteredItems = useMemo(
@@ -188,42 +214,44 @@ export function ValueTierListPage() {
       currentItems.filter((item) => {
         const itemTier = normalizeTier(item.tier);
         if (selectedTier !== "all" && itemTier !== selectedTier) return false;
+        if (selectedRole !== "all" && roleOf(item) !== selectedRole) return false;
         if (f2pOnly && !item.f2pFriendly) return false;
         const owned = ownedIdSet.has(item.characterId);
         if (ownership === "missing" && owned) return false;
         if (ownership === "owned" && !owned) return false;
         return true;
       }),
-    [currentItems, selectedTier, ownership, f2pOnly, ownedIdSet]
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [currentItems, selectedTier, selectedRole, ownership, f2pOnly, ownedIdSet, roleById]
   );
 
+  /** Tier -> role column -> items. */
   const itemsByTier = useMemo(() => {
-    const groups: Record<PrydwenValueTier, PrydwenValueTierItem[]> = {
-      T0: [],
-      "T0.5": [],
-      T1: [],
-      "T1.5": [],
-      T2: [],
-      T3: [],
-      T4: [],
-      SS: [],
-      S: [],
-      A: [],
-      B: [],
-    };
+    const groups = new Map<PrydwenValueTier, Record<RoleColumn, PrydwenValueTierItem[]>>();
+    for (const tier of VALUE_TIERS) groups.set(tier, emptyRoleGroups<PrydwenValueTierItem>());
     for (const item of filteredItems) {
-      const norm = normalizeTier(item.tier);
-      if (groups[norm]) groups[norm].push(item);
+      groups.get(normalizeTier(item.tier))?.[roleOf(item)].push(item);
     }
     return groups;
-  }, [filteredItems]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredItems, roleById]);
+
+  const roleCounts = useMemo(() => {
+    const counts: Record<RoleColumn, number> = { dps: 0, hybrid: 0, support: 0 };
+    for (const item of filteredItems) counts[roleOf(item)] += 1;
+    return counts;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredItems, roleById]);
+
+  const visibleRoles: RoleColumn[] = selectedRole === "all" ? ROLE_COLUMNS.map((r) => r.id) : [selectedRole];
 
   const ownedCount = currentItems.filter((i) => ownedIdSet.has(i.characterId)).length;
   const missingCount = currentItems.length - ownedCount;
-  const filtersActive = selectedTier !== "all" || ownership !== "all" || f2pOnly;
+  const filtersActive = selectedTier !== "all" || selectedRole !== "all" || ownership !== "all" || f2pOnly;
 
   function clearFilters() {
     setSelectedTier("all");
+    setSelectedRole("all");
     setOwnership("all");
     setF2pOnly(false);
   }
@@ -266,68 +294,34 @@ export function ValueTierListPage() {
         </dl>
       </header>
 
-      {/* 3-WAY SUB-SECTION BANNER SWITCHER (Matching Prydwen UI) */}
-      <section aria-label="Value category modes" className="space-y-3">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {VALUE_MODES.map((mode) => {
-            const isSelected = activeMode === mode.id;
-            return (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => setActiveMode(mode.id)}
-                className={cn(
-                  "relative h-20 sm:h-24 rounded-[6px] border overflow-hidden p-4 flex items-center justify-center text-center cursor-pointer transition-all duration-300 group select-none",
-                  isSelected
-                    ? "border-[#ff6a00] ring-2 ring-[#ff6a00]/40 shadow-[0_0_20px_rgba(255,106,0,0.25)]"
-                    : "border-[#383832] opacity-65 hover:opacity-100 hover:border-[#ddbf61]/60"
-                )}
-              >
-                {/* Background Image Texture */}
-                {mode.bgImage && (
-                  <img
-                    src={mode.bgImage}
-                    alt={mode.label}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                )}
-                {/* Vignette Overlay */}
-                <div
-                  className={cn(
-                    "absolute inset-0 transition-colors",
-                    isSelected
-                      ? "bg-gradient-to-t from-black/90 via-black/60 to-black/70"
-                      : "bg-black/75 group-hover:bg-black/60"
-                  )}
-                />
-                {/* Title */}
-                <div className="relative z-10">
-                  <h3
-                    className={cn(
-                      "font-extrabold text-sm sm:text-base tracking-wide transition-colors drop-shadow-md",
-                      isSelected ? "text-white scale-105" : "text-[#d0d0d0] group-hover:text-white"
-                    )}
-                  >
-                    {mode.label}
-                  </h3>
-                  <span
-                    className={cn(
-                      "text-[10px] font-mono tracking-wider block mt-0.5",
-                      isSelected ? "text-[#ff9800] font-bold" : "text-[#888880]"
-                    )}
-                  >
-                    {isSelected ? "Active View" : "Click to view"}
-                  </span>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      {/* Mode tabs: same look as the Tier List */}
+      <div role="tablist" aria-label="Value mode" className="mb-0! flex flex-wrap items-center gap-2 border-b border-[#383832]">
+        {VALUE_MODES.map((mode) => (
+          <button
+            key={mode.id}
+            role="tab"
+            type="button"
+            aria-selected={activeMode === mode.id}
+            onClick={() => setActiveMode(mode.id)}
+            className={cn(
+              "relative -mb-px cursor-pointer px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#ddbf61]",
+              activeMode === mode.id ? "text-[#fceee3]" : "text-[#929290] hover:text-[#fceee3]"
+            )}
+          >
+            {mode.label}
+            {activeMode === mode.id && (
+              <m.span
+                layoutId="value-mode-underline"
+                transition={SPRING_LAYOUT}
+                className="absolute inset-x-0 bottom-0 h-0.5 bg-[#ddbf61]"
+              />
+            )}
+          </button>
+        ))}
+      </div>
 
       {/* Filters */}
-      <section aria-label="Value tier filters" className="space-y-3 border-y border-[#383832] py-5">
+      <section aria-label="Value tier filters" className="mt-0! space-y-3 border-b border-[#383832] pb-5 pt-5">
         <div className="flex flex-wrap items-center gap-2">
           <FilterLabel>Priority</FilterLabel>
           {TIER_FILTERS.map((tier) => (
@@ -344,6 +338,49 @@ export function ValueTierListPage() {
               )}
             >
               {tier === "all" ? "All" : tier}
+            </button>
+          ))}
+
+          {/* View switch */}
+          <div className="ml-auto flex border border-[#383832]" role="group" aria-label="View">
+            {(
+              [
+                { id: "tiles", label: "Tiles", Icon: LayoutGrid },
+                { id: "details", label: "Details", Icon: Rows3 },
+              ] as const
+            ).map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={view === id}
+                onClick={() => setView(id)}
+                className={cn(
+                  "flex cursor-pointer items-center gap-1.5 border-l border-[#383832] px-3 py-1.5 font-mono text-[11px] transition-colors first:border-l-0 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[#ddbf61]",
+                  view === id ? "bg-[#ddbf61]/12 font-bold text-[#ddbf61]" : "bg-[#1b1b19] text-[#929290] hover:text-[#fceee3]"
+                )}
+              >
+                <Icon className="h-3.5 w-3.5" /> {label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterLabel>Role</FilterLabel>
+          {ROLE_OPTIONS.map((role) => (
+            <button
+              key={role.id}
+              type="button"
+              onClick={() => setSelectedRole(role.id)}
+              aria-pressed={selectedRole === role.id}
+              className={cn(
+                "cursor-pointer border px-3 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ddbf61]",
+                selectedRole === role.id
+                  ? "border-[#ddbf61]/60 bg-[#ddbf61]/10 font-semibold text-[#ddbf61]"
+                  : "border-[#383832] text-[#929290] hover:border-[#929290]/60 hover:text-[#fceee3]"
+              )}
+            >
+              {role.label}
             </button>
           ))}
         </div>
@@ -395,11 +432,15 @@ export function ValueTierListPage() {
         </div>
       </section>
 
-      {/* Tier Sections */}
+      {/* Tier sections */}
       <div className="space-y-6">
+        {filteredItems.length > 0 && <RoleHeaderBar roles={visibleRoles} counts={roleCounts} />}
+
         {VALUE_TIERS.map((tier) => {
-          const items = itemsByTier[tier];
-          if (!items || items.length === 0) return null;
+          const byRole = itemsByTier.get(tier);
+          if (!byRole) return null;
+          const total = byRole.dps.length + byRole.hybrid.length + byRole.support.length;
+          if (total === 0) return null;
           const style = VALUE_TIER_STYLES[tier];
 
           return (
@@ -431,20 +472,41 @@ export function ValueTierListPage() {
                   </h2>
                   <p className="mt-0.5 text-[11px] text-[#929290]">{style.note}</p>
                   <p className="mt-1 font-mono text-[11px] tabular-nums text-[#929290]">
-                    {items.length} Resonator{items.length === 1 ? "" : "s"}
+                    {total} Resonator{total === 1 ? "" : "s"}
                   </p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-                {items.map((item) => (
-                  <ValueCard
-                    key={item.characterId}
-                    item={item}
-                    owned={ownedIdSet.has(item.characterId)}
-                  />
-                ))}
-              </div>
+              <RoleColumns
+                roles={visibleRoles}
+                byRole={byRole}
+                render={(items) =>
+                  view === "tiles" ? (
+                    <div className={TILE_GRID}>
+                      {items.map((item) => (
+                        <m.div key={item.characterId} {...ITEM_MOTION} className="min-w-0">
+                          <PortraitTile
+                            characterId={item.characterId}
+                            name={item.name}
+                            element={item.element}
+                            rarity={item.rarity}
+                            owned={ownedIdSet.has(item.characterId)}
+                            title={`${item.pullPriority}. ${item.pullVerdict}`}
+                            tag={item.f2pFriendly ? <span className="text-[#70c99b]">F2P</span> : undefined}
+                            sub={`${item.investmentTier} invest`}
+                          />
+                        </m.div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className={cn("grid grid-cols-1 gap-4", visibleRoles.length === 1 && "2xl:grid-cols-2")}>
+                      {items.map((item) => (
+                        <ValueCard key={item.characterId} item={item} owned={ownedIdSet.has(item.characterId)} />
+                      ))}
+                    </div>
+                  )
+                }
+              />
             </m.section>
           );
         })}
@@ -453,7 +515,7 @@ export function ValueTierListPage() {
           <div className="border border-dashed border-[#383832] px-5 py-14 text-center">
             <Gem className="mx-auto h-5 w-5 text-[#929290]" />
             <p className="mt-3 text-sm font-medium text-[#fceee3]">No Resonators match these filters</p>
-            <p className="mt-1 text-xs text-[#929290]">Try another priority, or switch the roster filter.</p>
+            <p className="mt-1 text-xs text-[#929290]">Try another priority or role, or switch the roster filter.</p>
             {filtersActive && (
               <button
                 type="button"
