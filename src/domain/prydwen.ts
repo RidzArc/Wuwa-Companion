@@ -263,6 +263,8 @@ export interface PrydwenValueTierItem {
   weaponType: WeaponType;
   rarity: Rarity;
   tier: PrydwenValueTier;
+  /** Prydwen column (DPS / Hybrid / Support). Older seed data has none; the UI then borrows it from the tier list. */
+  role?: PrydwenRole;
   investmentTier: "Low" | "Medium" | "High";
   f2pFriendly: boolean;
   pullPriority: string;

@@ -5,7 +5,8 @@ import { tagCatalogService } from "@/services/tagCatalogService";
 import { assetKey, peekResolved, rememberResolved } from "./assetCache";
 import type { ElementType } from "@/domain/types";
 
-export type AssetSlot = "portrait" | "icon" | "cover" | "element";
+/** `splash` = official illustration art (illustrationPictureUrl). `cover` = wide debut banner. */
+export type AssetSlot = "portrait" | "icon" | "cover" | "splash" | "element";
 export type AssetKind = "resonator" | "weapon" | "echo" | "element" | "ui";
 
 export interface AssetResolution {
@@ -120,6 +121,8 @@ async function resolveAssetUrlUncached({
     const tagOrder =
       slot === "cover"
         ? (["Banner", "AltBanner", "FullBody", "CardPortrait", "HeadIcon"] as const)
+        : slot === "splash"
+        ? (["FullBody", "CardPortrait", "HeadIcon"] as const)
         : slot === "portrait"
         ? (["CardPortrait", "HeadIcon"] as const)
         : (["HeadIcon"] as const);
