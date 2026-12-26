@@ -2025,5 +2025,4058 @@
         }
       ]
     }
-  ]
+  ],
+  "modes": {
+    "toa": {
+      "name": "Tower of Adversity",
+      "teams": [
+        {
+          "id": "team-hiyuki-hypercarry",
+          "name": "Hiyuki Hypercarry",
+          "tier": "T0",
+          "elementFocus": "Glacio",
+          "synergyScore": 98,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Suisui buffer setup -> Lucilla Concerto & Outro -> Hiyuki on-field damage sequence.",
+          "strengths": [
+            "Optimized Glacio team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lucilla and Hiyuki",
+            "Reliable sustain & party damage amplification via Suisui"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:hiyuki",
+              "name": "Hiyuki",
+              "element": "Glacio",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/hiyuki_sm.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lucilla",
+              "name": "Lucilla",
+              "element": "Glacio",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/47_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:suisui",
+              "name": "Suisui",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suisui_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:mornye",
+                  "name": "Mornye",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-hsin-unison",
+          "name": "Hsin Unison",
+          "tier": "T0",
+          "elementFocus": "Electro",
+          "synergyScore": 98,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Lily buffer setup -> Suoming Concerto & Outro -> Hsin on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Suoming and Hsin",
+            "Reliable sustain & party damage amplification via Lily"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:hsin",
+              "name": "Hsin",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/hsin_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:suoming",
+              "name": "Suoming",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suoming_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lily",
+              "name": "Lily",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lily_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jingran-hypercarry",
+          "name": "Jingran Hypercarry",
+          "tier": "T0",
+          "elementFocus": "Fusion",
+          "synergyScore": 98,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Shorekeeper buffer setup -> Iuno Concerto & Outro -> Jingran on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Iuno and Jingran",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jingran",
+              "name": "Jingran",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/jingran_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:mortefi",
+                  "name": "Mortefi",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lupa",
+                  "name": "Lupa",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-qingxiao-hypercarry",
+          "name": "Qingxiao Hypercarry",
+          "tier": "T0",
+          "elementFocus": "Aero",
+          "synergyScore": 98,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Denia Concerto & Outro -> Qingxiao on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Denia and Qingxiao",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:qingxiao",
+              "name": "Qingxiao",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/qingxiao_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-xuanling-hypercarry",
+          "name": "Xuanling Hypercarry",
+          "tier": "T0",
+          "elementFocus": "Havoc",
+          "synergyScore": 98,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Suisui buffer setup -> Chisa Concerto & Outro -> Yangyang: Xuanling on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Chisa and Yangyang: Xuanling",
+            "Reliable sustain & party damage amplification via Suisui"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:yangyang-xuanling",
+              "name": "Yangyang: Xuanling",
+              "element": "Havoc",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/yangyang-xuanling_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:chisa",
+              "name": "Chisa",
+              "element": "Havoc",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chisa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:rebecca",
+                  "name": "Rebecca",
+                  "element": "Electro"
+                },
+                {
+                  "characterId": "resonator:phrolova",
+                  "name": "Phrolova",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:suisui",
+              "name": "Suisui",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suisui_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-aemeath-fusion-burst",
+          "name": "Aemeath Fusion Burst",
+          "tier": "T0.5",
+          "elementFocus": "Fusion",
+          "synergyScore": 94,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Chisa buffer setup -> Denia Concerto & Outro -> Aemeath on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Denia and Aemeath",
+            "Reliable sustain & party damage amplification via Chisa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:aemeath",
+              "name": "Aemeath",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/math_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:chisa",
+              "name": "Chisa",
+              "element": "Havoc",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chisa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:suisui",
+                  "name": "Suisui",
+                  "element": "Glacio"
+                },
+                {
+                  "characterId": "resonator:lupa",
+                  "name": "Lupa",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-aemeath-rupture",
+          "name": "Aemeath Rupture",
+          "tier": "T0.5",
+          "elementFocus": "Fusion",
+          "synergyScore": 94,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Aemeath on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Anna and Aemeath",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:aemeath",
+              "name": "Aemeath",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/math_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:anna",
+              "name": "Anna",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lupa",
+                  "name": "Lupa",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-hsin-flare",
+          "name": "Hsin Flare",
+          "tier": "T0.5",
+          "elementFocus": "Electro",
+          "synergyScore": 94,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Suisui buffer setup -> Rover: Electro Concerto & Outro -> Hsin on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Rover: Electro and Hsin",
+            "Reliable sustain & party damage amplification via Suisui"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:hsin",
+              "name": "Hsin",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/hsin_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:rover-electro",
+              "name": "Rover: Electro",
+              "element": "Electro",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:suisui",
+              "name": "Suisui",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suisui_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:buling",
+                  "name": "Buling",
+                  "element": "Electro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-luuk-hypercarry",
+          "name": "Luuk Hypercarry",
+          "tier": "T0.5",
+          "elementFocus": "Spectro",
+          "synergyScore": 94,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Denia Concerto & Outro -> Luuk Herssen on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Denia and Luuk Herssen",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:luuk-herssen",
+              "name": "Luuk Herssen",
+              "element": "Spectro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/45_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:sanhua",
+                  "name": "Sanhua",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-sigrika-hypercarry",
+          "name": "Sigrika Hypercarry",
+          "tier": "T0.5",
+          "elementFocus": "Aero",
+          "synergyScore": 94,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Ciaccona buffer setup -> Qiuyuan Concerto & Outro -> Sigrika on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Qiuyuan and Sigrika",
+            "Reliable sustain & party damage amplification via Ciaccona"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:sigrika",
+              "name": "Sigrika",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/44_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:qiuyuan",
+              "name": "Qiuyuan",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/qiu_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lucilla",
+                  "name": "Lucilla",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:lily",
+                  "name": "Lily",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-suoming-hypercarry",
+          "name": "Suoming Hypercarry",
+          "tier": "T0.5",
+          "elementFocus": "Electro",
+          "synergyScore": 94,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Suoming on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Anna and Suoming",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:suoming",
+              "name": "Suoming",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suoming_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:anna",
+              "name": "Anna",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:sanhua",
+                  "name": "Sanhua",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-aemeath-mono-fusion",
+          "name": "Aemeath Mono Fusion",
+          "tier": "T1",
+          "elementFocus": "Fusion",
+          "synergyScore": 89,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lupa Concerto & Outro -> Aemeath on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lupa and Aemeath",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:aemeath",
+              "name": "Aemeath",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/math_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:brant",
+                  "name": "Brant",
+                  "element": "Fusion"
+                },
+                {
+                  "characterId": "resonator:changli",
+                  "name": "Changli",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-augusta-hypercarry",
+          "name": "Augusta Hypercarry",
+          "tier": "T1",
+          "elementFocus": "Electro",
+          "synergyScore": 89,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Shorekeeper buffer setup -> Iuno Concerto & Outro -> Augusta on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Iuno and Augusta",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:augusta",
+              "name": "Augusta",
+              "element": "Electro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/aug_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:mortefi",
+                  "name": "Mortefi",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-cartethyia-hypercarry",
+          "name": "Cartethyia Hypercarry",
+          "tier": "T1",
+          "elementFocus": "Aero",
+          "synergyScore": 89,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Chisa buffer setup -> Ciaccona Concerto & Outro -> Cartethyia on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Ciaccona and Cartethyia",
+            "Reliable sustain & party damage amplification via Chisa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:cartethyia",
+              "name": "Cartethyia",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cart_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:chisa",
+              "name": "Chisa",
+              "element": "Havoc",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chisa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:rover-aero",
+                  "name": "Rover: Aero",
+                  "element": "Aero"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-galbrena-hypercarry",
+          "name": "Galbrena Hypercarry",
+          "tier": "T1",
+          "elementFocus": "Fusion",
+          "synergyScore": 89,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lupa Concerto & Outro -> Galbrena on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lupa and Galbrena",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:galbrena",
+              "name": "Galbrena",
+              "element": "Fusion",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/gal_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:lucilla",
+                  "name": "Lucilla",
+                  "element": "Glacio"
+                },
+                {
+                  "characterId": "resonator:qiuyuan",
+                  "name": "Qiuyuan",
+                  "element": "Aero"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:denia",
+                  "name": "Denia",
+                  "element": "Fusion"
+                },
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:lily",
+                  "name": "Lily",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-iuno-hypercarry",
+          "name": "Iuno Hypercarry",
+          "tier": "T1",
+          "elementFocus": "Aero",
+          "synergyScore": 89,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Iuno on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lynae and Iuno",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:ciaccona",
+                  "name": "Ciaccona",
+                  "element": "Aero"
+                },
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-lucy-hypercarry",
+          "name": "Lucy Hypercarry",
+          "tier": "T1",
+          "elementFocus": "Spectro",
+          "synergyScore": 89,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Rebecca Concerto & Outro -> Lucy on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Rebecca and Lucy",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:lucy",
+              "name": "Lucy",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lucy_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:rebecca",
+              "name": "Rebecca",
+              "element": "Electro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/rebecca_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-phrolova-echo",
+          "name": "Phrolova Echo",
+          "tier": "T1",
+          "elementFocus": "Havoc",
+          "synergyScore": 89,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Qiuyuan buffer setup -> Lucilla Concerto & Outro -> Phrolova on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lucilla and Phrolova",
+            "Reliable sustain & party damage amplification via Qiuyuan"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:phrolova",
+              "name": "Phrolova",
+              "element": "Havoc",
+              "weaponType": "Rectifier",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/phr_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lucilla",
+              "name": "Lucilla",
+              "element": "Glacio",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/47_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:cantarella",
+                  "name": "Cantarella",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:sigrika",
+                  "name": "Sigrika",
+                  "element": "Aero"
+                },
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:qiuyuan",
+              "name": "Qiuyuan",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/qiu_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:roccia",
+                  "name": "Roccia",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-carlotta-hypercarry",
+          "name": "Carlotta Hypercarry",
+          "tier": "T1.5",
+          "elementFocus": "Glacio",
+          "synergyScore": 85,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Carlotta on-field damage sequence.",
+          "strengths": [
+            "Optimized Glacio team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lynae and Carlotta",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:carlotta",
+              "name": "Carlotta",
+              "element": "Glacio",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_carlotta.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:zhezhi",
+                  "name": "Zhezhi",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jinhsi-unison",
+          "name": "Jinhsi Unison",
+          "tier": "T1.5",
+          "elementFocus": "Spectro",
+          "synergyScore": 85,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Shorekeeper buffer setup -> Hsin Concerto & Outro -> Jinhsi on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Hsin and Jinhsi",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jinhsi",
+              "name": "Jinhsi",
+              "element": "Spectro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jihni_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:hsin",
+              "name": "Hsin",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/hsin_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lily",
+                  "name": "Lily",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-tri-dps-fusion",
+          "name": "Tri-DPS Fusion",
+          "tier": "T1.5",
+          "elementFocus": "Fusion",
+          "synergyScore": 85,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Lupa buffer setup -> Brant Concerto & Outro -> Galbrena on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Brant and Galbrena",
+            "Reliable sustain & party damage amplification via Lupa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:galbrena",
+              "name": "Galbrena",
+              "element": "Fusion",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/gal_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:changli",
+                  "name": "Changli",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:brant",
+              "name": "Brant",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_brant.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-brant-hypercarry",
+          "name": "Brant Hypercarry",
+          "tier": "T2",
+          "elementFocus": "Fusion",
+          "synergyScore": 80,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Denia buffer setup -> Lupa Concerto & Outro -> Brant on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lupa and Brant",
+            "Reliable sustain & party damage amplification via Denia"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:brant",
+              "name": "Brant",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_brant.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:mornye",
+                  "name": "Mornye",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jiyan-mono-aero",
+          "name": "Jiyan Mono Aero",
+          "tier": "T2",
+          "elementFocus": "Aero",
+          "synergyScore": 80,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Ciaccona buffer setup -> Iuno Concerto & Outro -> Jiyan on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Iuno and Jiyan",
+            "Reliable sustain & party damage amplification via Ciaccona"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jiyan",
+              "name": "Jiyan",
+              "element": "Aero",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jiyan_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-phoebe-hypercarry",
+          "name": "Phoebe Hypercarry",
+          "tier": "T2",
+          "elementFocus": "Spectro",
+          "synergyScore": 80,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Rover: Spectro buffer setup -> Lynae Concerto & Outro -> Phoebe on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lynae and Phoebe",
+            "Reliable sustain & party damage amplification via Rover: Spectro"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:phoebe",
+              "name": "Phoebe",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_phoebe.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:mortefi",
+                  "name": "Mortefi",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:rover-spectro",
+              "name": "Rover: Spectro",
+              "element": "Spectro",
+              "weaponType": "Sword",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-zani-hypercarry",
+          "name": "Zani Hypercarry",
+          "tier": "T2",
+          "elementFocus": "Spectro",
+          "synergyScore": 80,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Rover: Spectro buffer setup -> Phoebe Concerto & Outro -> Zani on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Phoebe and Zani",
+            "Reliable sustain & party damage amplification via Rover: Spectro"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:zani",
+              "name": "Zani",
+              "element": "Spectro",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_zani.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:phoebe",
+              "name": "Phoebe",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_phoebe.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:rover-spectro",
+              "name": "Rover: Spectro",
+              "element": "Spectro",
+              "weaponType": "Sword",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-camellya-hypercarry",
+          "name": "Camellya Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Havoc",
+          "synergyScore": 74,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Camellya on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Anna and Camellya",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:camellya",
+              "name": "Camellya",
+              "element": "Havoc",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_cam.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:anna",
+              "name": "Anna",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:roccia",
+                  "name": "Roccia",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:sanhua",
+                  "name": "Sanhua",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-encore-hypercarry",
+          "name": "Encore Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Fusion",
+          "synergyScore": 74,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lupa Concerto & Outro -> Encore on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lupa and Encore",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:encore",
+              "name": "Encore",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/encore_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:brant",
+                  "name": "Brant",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jinhsi-hypercarry",
+          "name": "Jinhsi Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Spectro",
+          "synergyScore": 74,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Shorekeeper buffer setup -> Zhezhi Concerto & Outro -> Jinhsi on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Zhezhi and Jinhsi",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jinhsi",
+              "name": "Jinhsi",
+              "element": "Spectro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jihni_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:zhezhi",
+              "name": "Zhezhi",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_zhe.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:yinlin",
+                  "name": "Yinlin",
+                  "element": "Electro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jiyan-dual-dps",
+          "name": "Jiyan Dual DPS",
+          "tier": "T3",
+          "elementFocus": "Aero",
+          "synergyScore": 74,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Shorekeeper buffer setup -> Ciaccona Concerto & Outro -> Jiyan on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Ciaccona and Jiyan",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jiyan",
+              "name": "Jiyan",
+              "element": "Aero",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jiyan_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-lingyang-hypercarry",
+          "name": "Lingyang Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Glacio",
+          "synergyScore": 74,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Lingyang on-field damage sequence.",
+          "strengths": [
+            "Optimized Glacio team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lynae and Lingyang",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:lingyang",
+              "name": "Lingyang",
+              "element": "Glacio",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ling_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:zhezhi",
+                  "name": "Zhezhi",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-xiangli-yao-hypercarry",
+          "name": "Xiangli Yao Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Electro",
+          "synergyScore": 74,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Xiangli Yao on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lynae and Xiangli Yao",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:xiangli-yao",
+              "name": "Xiangli Yao",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_xiang.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:yinlin",
+                  "name": "Yinlin",
+                  "element": "Electro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-calcharo-dual-dps",
+          "name": "Calcharo Dual DPS",
+          "tier": "T4",
+          "elementFocus": "Electro",
+          "synergyScore": 68,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Shorekeeper buffer setup -> Xiangli Yao Concerto & Outro -> Calcharo on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Xiangli Yao and Calcharo",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:calcharo",
+              "name": "Calcharo",
+              "element": "Electro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/kakarot_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:xiangli-yao",
+              "name": "Xiangli Yao",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_xiang.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-chixia-mono-fusion",
+          "name": "Chixia Mono Fusion",
+          "tier": "T4",
+          "elementFocus": "Fusion",
+          "synergyScore": 68,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Lupa buffer setup -> Brant Concerto & Outro -> Chixia on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Brant and Chixia",
+            "Reliable sustain & party damage amplification via Lupa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:chixia",
+              "name": "Chixia",
+              "element": "Fusion",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S6",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chixia_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:brant",
+              "name": "Brant",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_brant.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:mornye",
+                  "name": "Mornye",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-havoc-rover-hypercarry",
+          "name": "Havoc Rover Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Havoc",
+          "synergyScore": 68,
+          "optimalMode": "Tower of Adversity",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Rover: Havoc on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Tower of Adversity",
+            "Effective dual-rotation burst with Lynae and Rover: Havoc",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:rover-havoc",
+              "name": "Rover: Havoc",
+              "element": "Havoc",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:roccia",
+                  "name": "Roccia",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:danjin",
+                  "name": "Danjin",
+                  "element": "Havoc"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "whiwa": {
+      "name": "Whimpering Wastes",
+      "teams": [
+        {
+          "id": "team-hiyuki-hypercarry",
+          "name": "Hiyuki Hypercarry",
+          "tier": "T0",
+          "elementFocus": "Glacio",
+          "synergyScore": 98,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Suisui buffer setup -> Lucilla Concerto & Outro -> Hiyuki on-field damage sequence.",
+          "strengths": [
+            "Optimized Glacio team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lucilla and Hiyuki",
+            "Reliable sustain & party damage amplification via Suisui"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:hiyuki",
+              "name": "Hiyuki",
+              "element": "Glacio",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/hiyuki_sm.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lucilla",
+              "name": "Lucilla",
+              "element": "Glacio",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/47_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:suisui",
+              "name": "Suisui",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suisui_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:mornye",
+                  "name": "Mornye",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-hsin-unison",
+          "name": "Hsin Unison",
+          "tier": "T0",
+          "elementFocus": "Electro",
+          "synergyScore": 98,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Lily buffer setup -> Suoming Concerto & Outro -> Hsin on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Suoming and Hsin",
+            "Reliable sustain & party damage amplification via Lily"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:hsin",
+              "name": "Hsin",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/hsin_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:suoming",
+              "name": "Suoming",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suoming_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lily",
+              "name": "Lily",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lily_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-phrolova-echo",
+          "name": "Phrolova Echo",
+          "tier": "T0",
+          "elementFocus": "Havoc",
+          "synergyScore": 98,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Qiuyuan buffer setup -> Lucilla Concerto & Outro -> Phrolova on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lucilla and Phrolova",
+            "Reliable sustain & party damage amplification via Qiuyuan"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:phrolova",
+              "name": "Phrolova",
+              "element": "Havoc",
+              "weaponType": "Rectifier",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/phr_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lucilla",
+              "name": "Lucilla",
+              "element": "Glacio",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/47_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:cantarella",
+                  "name": "Cantarella",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:sigrika",
+                  "name": "Sigrika",
+                  "element": "Aero"
+                },
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:qiuyuan",
+              "name": "Qiuyuan",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/qiu_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:roccia",
+                  "name": "Roccia",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-sigrika-hypercarry",
+          "name": "Sigrika Hypercarry",
+          "tier": "T0",
+          "elementFocus": "Aero",
+          "synergyScore": 98,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Ciaccona buffer setup -> Qiuyuan Concerto & Outro -> Sigrika on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Qiuyuan and Sigrika",
+            "Reliable sustain & party damage amplification via Ciaccona"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:sigrika",
+              "name": "Sigrika",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/44_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:qiuyuan",
+              "name": "Qiuyuan",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/qiu_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lucilla",
+                  "name": "Lucilla",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:lily",
+                  "name": "Lily",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-aemeath-fusion-burst",
+          "name": "Aemeath Fusion Burst",
+          "tier": "T0.5",
+          "elementFocus": "Fusion",
+          "synergyScore": 94,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Chisa buffer setup -> Denia Concerto & Outro -> Aemeath on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Denia and Aemeath",
+            "Reliable sustain & party damage amplification via Chisa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:aemeath",
+              "name": "Aemeath",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/math_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:chisa",
+              "name": "Chisa",
+              "element": "Havoc",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chisa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:suisui",
+                  "name": "Suisui",
+                  "element": "Glacio"
+                },
+                {
+                  "characterId": "resonator:lupa",
+                  "name": "Lupa",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-hsin-flare",
+          "name": "Hsin Flare",
+          "tier": "T0.5",
+          "elementFocus": "Electro",
+          "synergyScore": 94,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Suisui buffer setup -> Rover: Electro Concerto & Outro -> Hsin on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Rover: Electro and Hsin",
+            "Reliable sustain & party damage amplification via Suisui"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:hsin",
+              "name": "Hsin",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/hsin_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:rover-electro",
+              "name": "Rover: Electro",
+              "element": "Electro",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:suisui",
+              "name": "Suisui",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suisui_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:buling",
+                  "name": "Buling",
+                  "element": "Electro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-qingxiao-hypercarry",
+          "name": "Qingxiao Hypercarry",
+          "tier": "T0.5",
+          "elementFocus": "Aero",
+          "synergyScore": 94,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Denia Concerto & Outro -> Qingxiao on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Denia and Qingxiao",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:qingxiao",
+              "name": "Qingxiao",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/qingxiao_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-jingran-hypercarry",
+          "name": "Jingran Hypercarry",
+          "tier": "T1",
+          "elementFocus": "Fusion",
+          "synergyScore": 89,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Shorekeeper buffer setup -> Iuno Concerto & Outro -> Jingran on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Iuno and Jingran",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jingran",
+              "name": "Jingran",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/jingran_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:mortefi",
+                  "name": "Mortefi",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lupa",
+                  "name": "Lupa",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jinhsi-unison",
+          "name": "Jinhsi Unison",
+          "tier": "T1",
+          "elementFocus": "Spectro",
+          "synergyScore": 89,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Shorekeeper buffer setup -> Hsin Concerto & Outro -> Jinhsi on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Hsin and Jinhsi",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jinhsi",
+              "name": "Jinhsi",
+              "element": "Spectro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jihni_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:hsin",
+              "name": "Hsin",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/hsin_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lily",
+                  "name": "Lily",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-augusta-hypercarry",
+          "name": "Augusta Hypercarry",
+          "tier": "T1.5",
+          "elementFocus": "Electro",
+          "synergyScore": 85,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Shorekeeper buffer setup -> Iuno Concerto & Outro -> Augusta on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Iuno and Augusta",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:augusta",
+              "name": "Augusta",
+              "element": "Electro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/aug_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:mortefi",
+                  "name": "Mortefi",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-galbrena-hypercarry",
+          "name": "Galbrena Hypercarry",
+          "tier": "T1.5",
+          "elementFocus": "Fusion",
+          "synergyScore": 85,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lupa Concerto & Outro -> Galbrena on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lupa and Galbrena",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:galbrena",
+              "name": "Galbrena",
+              "element": "Fusion",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/gal_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:lucilla",
+                  "name": "Lucilla",
+                  "element": "Glacio"
+                },
+                {
+                  "characterId": "resonator:qiuyuan",
+                  "name": "Qiuyuan",
+                  "element": "Aero"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:denia",
+                  "name": "Denia",
+                  "element": "Fusion"
+                },
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:lily",
+                  "name": "Lily",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-xuanling-hypercarry",
+          "name": "Xuanling Hypercarry",
+          "tier": "T1.5",
+          "elementFocus": "Havoc",
+          "synergyScore": 85,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Suisui buffer setup -> Chisa Concerto & Outro -> Yangyang: Xuanling on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Chisa and Yangyang: Xuanling",
+            "Reliable sustain & party damage amplification via Suisui"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:yangyang-xuanling",
+              "name": "Yangyang: Xuanling",
+              "element": "Havoc",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/yangyang-xuanling_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:chisa",
+              "name": "Chisa",
+              "element": "Havoc",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chisa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:rebecca",
+                  "name": "Rebecca",
+                  "element": "Electro"
+                },
+                {
+                  "characterId": "resonator:phrolova",
+                  "name": "Phrolova",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:suisui",
+              "name": "Suisui",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suisui_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-cartethyia-hypercarry",
+          "name": "Cartethyia Hypercarry",
+          "tier": "T2",
+          "elementFocus": "Aero",
+          "synergyScore": 80,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Chisa buffer setup -> Ciaccona Concerto & Outro -> Cartethyia on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Ciaccona and Cartethyia",
+            "Reliable sustain & party damage amplification via Chisa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:cartethyia",
+              "name": "Cartethyia",
+              "element": "Aero",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cart_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:chisa",
+              "name": "Chisa",
+              "element": "Havoc",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chisa_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:rover-aero",
+                  "name": "Rover: Aero",
+                  "element": "Aero"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-luuk-hypercarry",
+          "name": "Luuk Hypercarry",
+          "tier": "T2",
+          "elementFocus": "Spectro",
+          "synergyScore": 80,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Denia Concerto & Outro -> Luuk Herssen on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Denia and Luuk Herssen",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:luuk-herssen",
+              "name": "Luuk Herssen",
+              "element": "Spectro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/45_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:sanhua",
+                  "name": "Sanhua",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-aemeath-mono-fusion",
+          "name": "Aemeath Mono Fusion",
+          "tier": "T3",
+          "elementFocus": "Fusion",
+          "synergyScore": 74,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lupa Concerto & Outro -> Aemeath on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lupa and Aemeath",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:aemeath",
+              "name": "Aemeath",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/math_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:brant",
+                  "name": "Brant",
+                  "element": "Fusion"
+                },
+                {
+                  "characterId": "resonator:changli",
+                  "name": "Changli",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-aemeath-rupture",
+          "name": "Aemeath Rupture",
+          "tier": "T3",
+          "elementFocus": "Fusion",
+          "synergyScore": 74,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Aemeath on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Anna and Aemeath",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:aemeath",
+              "name": "Aemeath",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/math_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:anna",
+              "name": "Anna",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lupa",
+                  "name": "Lupa",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-lucy-hypercarry",
+          "name": "Lucy Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Spectro",
+          "synergyScore": 74,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Rebecca Concerto & Outro -> Lucy on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Rebecca and Lucy",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:lucy",
+              "name": "Lucy",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/lucy_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:rebecca",
+              "name": "Rebecca",
+              "element": "Electro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/rebecca_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-suoming-hypercarry",
+          "name": "Suoming Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Electro",
+          "synergyScore": 74,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Suoming on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Anna and Suoming",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:suoming",
+              "name": "Suoming",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/suoming_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:anna",
+              "name": "Anna",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:sanhua",
+                  "name": "Sanhua",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-tri-dps-fusion",
+          "name": "Tri-DPS Fusion",
+          "tier": "T3",
+          "elementFocus": "Fusion",
+          "synergyScore": 74,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Lupa buffer setup -> Brant Concerto & Outro -> Galbrena on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Brant and Galbrena",
+            "Reliable sustain & party damage amplification via Lupa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:galbrena",
+              "name": "Galbrena",
+              "element": "Fusion",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/gal_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:changli",
+                  "name": "Changli",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:brant",
+              "name": "Brant",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_brant.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-zani-hypercarry",
+          "name": "Zani Hypercarry",
+          "tier": "T3",
+          "elementFocus": "Spectro",
+          "synergyScore": 74,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Rover: Spectro buffer setup -> Phoebe Concerto & Outro -> Zani on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Phoebe and Zani",
+            "Reliable sustain & party damage amplification via Rover: Spectro"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:zani",
+              "name": "Zani",
+              "element": "Spectro",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_zani.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:phoebe",
+              "name": "Phoebe",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_phoebe.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:rover-spectro",
+              "name": "Rover: Spectro",
+              "element": "Spectro",
+              "weaponType": "Sword",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-brant-hypercarry",
+          "name": "Brant Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Fusion",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Denia buffer setup -> Lupa Concerto & Outro -> Brant on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lupa and Brant",
+            "Reliable sustain & party damage amplification via Denia"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:brant",
+              "name": "Brant",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_brant.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:denia",
+              "name": "Denia",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/denia_sm.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:mornye",
+                  "name": "Mornye",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-calcharo-dual-dps",
+          "name": "Calcharo Dual DPS",
+          "tier": "T4",
+          "elementFocus": "Electro",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Shorekeeper buffer setup -> Xiangli Yao Concerto & Outro -> Calcharo on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Xiangli Yao and Calcharo",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:calcharo",
+              "name": "Calcharo",
+              "element": "Electro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/kakarot_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:xiangli-yao",
+              "name": "Xiangli Yao",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_xiang.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-camellya-hypercarry",
+          "name": "Camellya Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Havoc",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Anna Concerto & Outro -> Camellya on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Anna and Camellya",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:camellya",
+              "name": "Camellya",
+              "element": "Havoc",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_cam.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:anna",
+              "name": "Anna",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/wuthering-waves/characters/anna_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:lynae",
+                  "name": "Lynae",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:roccia",
+                  "name": "Roccia",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:sanhua",
+                  "name": "Sanhua",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-carlotta-hypercarry",
+          "name": "Carlotta Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Glacio",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Carlotta on-field damage sequence.",
+          "strengths": [
+            "Optimized Glacio team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lynae and Carlotta",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:carlotta",
+              "name": "Carlotta",
+              "element": "Glacio",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_carlotta.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:zhezhi",
+                  "name": "Zhezhi",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-chixia-mono-fusion",
+          "name": "Chixia Mono Fusion",
+          "tier": "T4",
+          "elementFocus": "Fusion",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Lupa buffer setup -> Brant Concerto & Outro -> Chixia on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Brant and Chixia",
+            "Reliable sustain & party damage amplification via Lupa"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:chixia",
+              "name": "Chixia",
+              "element": "Fusion",
+              "weaponType": "Pistols",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S6",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/chixia_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:brant",
+              "name": "Brant",
+              "element": "Fusion",
+              "weaponType": "Sword",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_brant.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:mornye",
+                  "name": "Mornye",
+                  "element": "Fusion"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-encore-hypercarry",
+          "name": "Encore Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Fusion",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lupa Concerto & Outro -> Encore on-field damage sequence.",
+          "strengths": [
+            "Optimized Fusion team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lupa and Encore",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:encore",
+              "name": "Encore",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/encore_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lupa",
+              "name": "Lupa",
+              "element": "Fusion",
+              "weaponType": "Broadblade",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/lupa_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:brant",
+                  "name": "Brant",
+                  "element": "Fusion"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-havoc-rover-hypercarry",
+          "name": "Havoc Rover Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Havoc",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Rover: Havoc on-field damage sequence.",
+          "strengths": [
+            "Optimized Havoc team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lynae and Rover: Havoc",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:rover-havoc",
+              "name": "Rover: Havoc",
+              "element": "Havoc",
+              "weaponType": "Sword",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:roccia",
+                  "name": "Roccia",
+                  "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:danjin",
+                  "name": "Danjin",
+                  "element": "Havoc"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-iuno-hypercarry",
+          "name": "Iuno Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Aero",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Iuno on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lynae and Iuno",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:ciaccona",
+                  "name": "Ciaccona",
+                  "element": "Aero"
+                },
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jinhsi-hypercarry",
+          "name": "Jinhsi Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Spectro",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Shorekeeper buffer setup -> Zhezhi Concerto & Outro -> Jinhsi on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Zhezhi and Jinhsi",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jinhsi",
+              "name": "Jinhsi",
+              "element": "Spectro",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jihni_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:zhezhi",
+              "name": "Zhezhi",
+              "element": "Glacio",
+              "weaponType": "Rectifier",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_zhe.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:yinlin",
+                  "name": "Yinlin",
+                  "element": "Electro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jiyan-dual-dps",
+          "name": "Jiyan Dual DPS",
+          "tier": "T4",
+          "elementFocus": "Aero",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Shorekeeper buffer setup -> Ciaccona Concerto & Outro -> Jiyan on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Ciaccona and Jiyan",
+            "Reliable sustain & party damage amplification via Shorekeeper"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jiyan",
+              "name": "Jiyan",
+              "element": "Aero",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jiyan_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:shorekeeper",
+              "name": "Shorekeeper",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_keeper.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-jiyan-mono-aero",
+          "name": "Jiyan Mono Aero",
+          "tier": "T4",
+          "elementFocus": "Aero",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Ciaccona buffer setup -> Iuno Concerto & Outro -> Jiyan on-field damage sequence.",
+          "strengths": [
+            "Optimized Aero team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Iuno and Jiyan",
+            "Reliable sustain & party damage amplification via Ciaccona"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:jiyan",
+              "name": "Jiyan",
+              "element": "Aero",
+              "weaponType": "Broadblade",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/jiyan_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:iuno",
+              "name": "Iuno",
+              "element": "Aero",
+              "weaponType": "Gauntlets",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ioun_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-lingyang-hypercarry",
+          "name": "Lingyang Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Glacio",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Lingyang on-field damage sequence.",
+          "strengths": [
+            "Optimized Glacio team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lynae and Lingyang",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:lingyang",
+              "name": "Lingyang",
+              "element": "Glacio",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/ling_icon.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:zhezhi",
+                  "name": "Zhezhi",
+                  "element": "Glacio"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "team-phoebe-hypercarry-ww",
+          "name": "Phoebe Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Spectro",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Ciaccona buffer setup -> Lynae Concerto & Outro -> Phoebe on-field damage sequence.",
+          "strengths": [
+            "Optimized Spectro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lynae and Phoebe",
+            "Reliable sustain & party damage amplification via Ciaccona"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:phoebe",
+              "name": "Phoebe",
+              "element": "Spectro",
+              "weaponType": "Rectifier",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_phoebe.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:chisa",
+                  "name": "Chisa",
+                  "element": "Havoc"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:ciaccona",
+              "name": "Ciaccona",
+              "element": "Aero",
+              "weaponType": "Pistols",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "spares": []
+            }
+          ]
+        },
+        {
+          "id": "team-xiangli-yao-hypercarry",
+          "name": "Xiangli Yao Hypercarry",
+          "tier": "T4",
+          "elementFocus": "Electro",
+          "synergyScore": 68,
+          "optimalMode": "Whimpering Wastes",
+          "rotationSummary": "Mornye buffer setup -> Lynae Concerto & Outro -> Xiangli Yao on-field damage sequence.",
+          "strengths": [
+            "Optimized Electro team synergy in Whimpering Wastes",
+            "Effective dual-rotation burst with Lynae and Xiangli Yao",
+            "Reliable sustain & party damage amplification via Mornye"
+          ],
+          "slots": [
+            {
+              "characterId": "resonator:xiangli-yao",
+              "name": "Xiangli Yao",
+              "element": "Electro",
+              "weaponType": "Gauntlets",
+              "role": "Main DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/icon_xiang.webp",
+              "spares": []
+            },
+            {
+              "characterId": "resonator:lynae",
+              "name": "Lynae",
+              "element": "Spectro",
+              "weaponType": "Pistols",
+              "role": "Sub DPS",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/48_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:yinlin",
+                  "name": "Yinlin",
+                  "element": "Electro"
+                }
+              ]
+            },
+            {
+              "characterId": "resonator:mornye",
+              "name": "Mornye",
+              "element": "Fusion",
+              "weaponType": "Rectifier",
+              "role": "Sustain / Buffer",
+              "sequenceRecommendation": "S0",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/46_icon.webp",
+              "spares": [
+                {
+                  "characterId": "resonator:shorekeeper",
+                  "name": "Shorekeeper",
+                  "element": "Spectro"
+                },
+                {
+                  "characterId": "resonator:verina",
+                  "name": "Verina",
+                  "element": "Spectro"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

@@ -238,10 +238,22 @@ export interface PrydwenTeamComposition {
   optimalMode: string;
 }
 
+export type PrydwenTeamMode = "toa" | "whiwa";
+
 export interface PrydwenTeamTierListData {
   version: string;
   lastUpdated: string;
   teams: PrydwenTeamComposition[];
+  modes?: {
+    toa: {
+      name: string;
+      teams: PrydwenTeamComposition[];
+    };
+    whiwa: {
+      name: string;
+      teams: PrydwenTeamComposition[];
+    };
+  };
 }
 
 export interface PrydwenValueTierItem {

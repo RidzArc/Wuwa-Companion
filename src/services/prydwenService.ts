@@ -20,7 +20,7 @@ import type {
 const STORAGE_KEYS = {
   BANNERS: "wuwa_prydwen_banners_v40_p2",
   TIER_LIST: "wuwa_prydwen_tier_list_v40_p1",
-  TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v40_p1",
+  TEAM_TIER_LIST: "wuwa_prydwen_team_tier_list_v40_p2",
   VALUE_TIER_LIST: "wuwa_prydwen_value_tier_list_v40_p1",
   LAST_CHECK: "wuwa_prydwen_last_check_ts",
 };
@@ -39,6 +39,7 @@ if (typeof window !== "undefined") {
       "wuwa_prydwen_banners_v38_p4",
       "wuwa_prydwen_banners_v38_p5",
       "wuwa_prydwen_banners_v40_p1",
+      "wuwa_prydwen_team_tier_list_v40_p1",
       "wuwa_prydwen_tier_list_v38_p3",
       "wuwa_prydwen_team_tier_list_v38_p3",
       "wuwa_prydwen_value_tier_list_v38_p3",
@@ -237,7 +238,7 @@ export const prydwenService = {
       const cached = localStorage.getItem(STORAGE_KEYS.TEAM_TIER_LIST);
       if (cached) {
         const parsed = JSON.parse(cached);
-        if (parsed?.teams?.length && parsed.teams.length > 10) {
+        if (parsed?.modes?.toa?.teams?.length && parsed?.modes?.whiwa?.teams?.length) {
           return parsed;
         }
       }

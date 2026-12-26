@@ -652,7 +652,7 @@ function resolveCharacter(slug, name, catMap, catByName) {
   };
 }
 
-function parseLiveTeamTierList(html, catalog) {
+function parseLiveTeamTierList(html, catalog, existingSeed = null) {
   const catMap = new Map(catalog.map((c) => [c.id, c]));
   const catByName = new Map(catalog.map((c) => [c.name.toLowerCase(), c]));
   const teamTiers = html.split(/<div class="custom-tier tier-/);
@@ -758,7 +758,82 @@ function parseLiveTeamTierList(html, catalog) {
       });
     }
   }
-  return teams;
+
+  // Check for teamTierRatings in Next.js RSC payload to extract Whimpering Wastes teams as well
+  let whiwaTeams = [];
+  const marker = '\\"teamTierRatings\\":';
+  const start = html.indexOf(marker);
+  if (start !== -1) {
+    try {
+      const jsonStart = start + marker.length;
+      let depth = 0;
+      let end = jsonStart;
+      for (let i = jsonStart; i < html.length; i++) {
+        if (html[i] === '[') depth++;
+        else if (html[i] === ']') {
+          depth--;
+          if (depth === 0) { end = i + 1; break; }
+        }
+      }
+      const rawArray = html.substring(jsonStart, end);
+      const cleanJson = JSON.parse('"' + rawArray + '"');
+      const rawTeams = JSON.parse(cleanJson);
+      const TIER_NUM_MAP = { 11: "T0", 10: "T0.5", 9: "T1", 8: "T1.5", 7: "T2", 6: "T3", 5: "T4" };
+      const SYNERGY_MAP = { T0: 98, "T0.5": 94, T1: 89, "T1.5": 85, T2: 80, T3: 74, T4: 68 };
+      const teamByName = new Map(teams.map((t) => [t.name.toLowerCase(), t]));
+
+      for (const r of rawTeams) {
+        if (!r.rating_ww || r.rating_ww < 5) continue;
+        const tier = TIER_NUM_MAP[r.rating_ww];
+        if (!tier) continue;
+        const base = teamByName.get(r.name.toLowerCase());
+        if (base) {
+          whiwaTeams.push({
+            ...base,
+            tier,
+            synergyScore: SYNERGY_MAP[tier] || 80,
+            optimalMode: "Whimpering Wastes",
+            strengths: [
+              `Optimized ${base.elementFocus} team synergy in Whimpering Wastes`,
+              `Effective dual-rotation burst with ${base.slots[1].name} and ${base.slots[0].name}`,
+              `Reliable sustain & party damage amplification via ${base.slots[2].name}`,
+            ],
+          });
+        }
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  if (whiwaTeams.length === 0 && existingSeed?.modes?.whiwa?.teams?.length) {
+    whiwaTeams = existingSeed.modes.whiwa.teams;
+  }
+
+  const TIER_SORT = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
+  const sortTeams = (list) =>
+    [...list].sort((a, b) => {
+      const diff = TIER_SORT.indexOf(a.tier) - TIER_SORT.indexOf(b.tier);
+      if (diff !== 0) return diff;
+      return b.synergyScore - a.synergyScore || a.name.localeCompare(b.name);
+    });
+
+  const finalToa = sortTeams(teams);
+  const finalWhiwa = sortTeams(whiwaTeams.length > 0 ? whiwaTeams : teams);
+
+  return {
+    teams: finalToa,
+    modes: {
+      toa: {
+        name: "Tower of Adversity",
+        teams: finalToa,
+      },
+      whiwa: {
+        name: "Whimpering Wastes",
+        teams: finalWhiwa,
+      },
+    },
+  };
 }
 
 function parseLiveValueTierList(html, catalog, existingItems = []) {
@@ -1002,16 +1077,19 @@ async function syncPrydwenData() {
     try {
       const catalogPath = path.resolve(__dirname, "../src/data/seed/full-resonators-catalog.json");
       const catalog = JSON.parse(await fs.readFile(catalogPath, "utf-8"));
-      const liveTeams = parseLiveTeamTierList(teamListHtml, catalog);
+      const rawTeamList = await fs.readFile(teamListPath, "utf-8");
+      const existingTeamListData = JSON.parse(rawTeamList);
+      const parsedResult = parseLiveTeamTierList(teamListHtml, catalog, existingTeamListData);
 
-      if (liveTeams.length > 0) {
-        console.log(`Successfully extracted ${liveTeams.length} teams from live Prydwen Team Tier List.`);
-        const rawTeamList = await fs.readFile(teamListPath, "utf-8");
-        const teamListData = JSON.parse(rawTeamList);
-        teamListData.teams = liveTeams;
-        teamListData.version = bannersData.version;
-        teamListData.lastUpdated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
-        await fs.writeFile(teamListPath, JSON.stringify(teamListData, null, 2) + "\n", "utf-8");
+      if (parsedResult?.teams?.length > 0) {
+        console.log(`Successfully extracted ${parsedResult.teams.length} teams from live Prydwen Team Tier List.`);
+        existingTeamListData.teams = parsedResult.teams;
+        if (parsedResult.modes) {
+          existingTeamListData.modes = parsedResult.modes;
+        }
+        existingTeamListData.version = bannersData.version;
+        existingTeamListData.lastUpdated = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
+        await fs.writeFile(teamListPath, JSON.stringify(existingTeamListData, null, 2) + "\n", "utf-8");
         console.log(`Updated ${teamListPath} dynamically.`);
       } else {
         console.warn("Prydwen team tier list fetch returned zero parsed teams; keeping seed unchanged.");

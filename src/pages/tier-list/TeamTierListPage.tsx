@@ -3,7 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { Check, ChevronDown, Users, X } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
 import { CountUp } from "@/components/ui/CountUp";
-import { ITEM_MOTION, TRANSITION, fadeUp } from "@/lib/motion";
+import { ITEM_MOTION, TRANSITION } from "@/lib/motion";
 import { PageContainer } from "@/layout/PageContainer";
 import { ElementBadge } from "@/components/domain/ElementBadge";
 import { AssetImage } from "@/components/domain/AssetImage";
@@ -30,6 +30,21 @@ const TIER_STYLES: Record<TeamTier, { label: string; note: string; color: string
 };
 
 const ELEMENTS: ElementType[] = ["Glacio", "Fusion", "Electro", "Aero", "Spectro", "Havoc"];
+
+const TEAM_MODES = [
+  {
+    id: "toa",
+    label: "Tower of Adversity",
+    bgImage: "https://cdn.prydwen.gg/images/wuthering-waves/teams/team_hiyuki.webp",
+  },
+  {
+    id: "whiwa",
+    label: "Whimpering Wastes",
+    bgImage: "https://cdn.prydwen.gg/images/ww/bannners/1793981273459-d4b1ecabfc124354610e11f3dd84feaf.webp",
+  },
+] as const;
+
+type TeamMode = (typeof TEAM_MODES)[number]["id"];
 
 /* ------------------------------------------------------------ primitives */
 
@@ -65,6 +80,7 @@ function SynergyMeter({ score }: { score: number }) {
 
 export function TeamTierListPage() {
   const [teamData] = useState(() => prydwenService.getTeamTierList());
+  const [selectedMode, setSelectedMode] = useState<TeamMode>("toa");
   const [selectedElement, setSelectedElement] = useState<ElementType | "all">("all");
   const [runnableOnly, setRunnableOnly] = useState(false);
   const [openIds, setOpenIds] = useState<Set<string>>(() => new Set());
@@ -77,14 +93,21 @@ export function TeamTierListPage() {
 
   const isComplete = (slots: { characterId: string }[]) => slots.every((s) => ownedIdSet.has(s.characterId));
 
+  const activeTeams = useMemo(() => {
+    if (teamData.modes?.[selectedMode]?.teams?.length) {
+      return teamData.modes[selectedMode].teams;
+    }
+    return teamData.teams;
+  }, [teamData, selectedMode]);
+
   const filteredTeams = useMemo(
     () =>
-      teamData.teams.filter(
+      activeTeams.filter(
         (t) =>
           (selectedElement === "all" || t.elementFocus === selectedElement) &&
           (!runnableOnly || t.slots.every((s) => ownedIdSet.has(s.characterId)))
       ),
-    [teamData.teams, selectedElement, runnableOnly, ownedIdSet]
+    [activeTeams, selectedElement, runnableOnly, ownedIdSet]
   );
 
   const teamsByTier = useMemo(
@@ -92,9 +115,9 @@ export function TeamTierListPage() {
     [filteredTeams]
   );
 
-  const completeTeams = teamData.teams.filter((t) => isComplete(t.slots)).length;
-  const averageSynergy = teamData.teams.length
-    ? Math.round(teamData.teams.reduce((sum, t) => sum + t.synergyScore, 0) / teamData.teams.length)
+  const completeTeams = activeTeams.filter((t) => isComplete(t.slots)).length;
+  const averageSynergy = activeTeams.length
+    ? Math.round(activeTeams.reduce((sum, t) => sum + t.synergyScore, 0) / activeTeams.length)
     : 0;
 
   const filtersActive = selectedElement !== "all" || runnableOnly;
@@ -118,6 +141,8 @@ export function TeamTierListPage() {
     setRunnableOnly(false);
   }
 
+  const modeName = selectedMode === "toa" ? "Tower of Adversity" : "Whimpering Wastes";
+
   return (
     <PageContainer className="space-y-8 md:space-y-10" maxWidth="wide">
       {/* Header */}
@@ -129,21 +154,20 @@ export function TeamTierListPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-4xl font-semibold leading-none tracking-tight text-[#fceee3] md:text-5xl">
-              Team tier list
+              Team tier list <span className="text-2xl sm:text-3xl font-normal text-[#38bdf8]">({modeName})</span>
             </h1>
             <span className="border border-[#ddbf61]/30 bg-[#ddbf61]/10 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ddbf61]">
               Version {teamData.version}
             </span>
           </div>
-          <p className="mt-3 max-w-[56ch] text-[13px] leading-relaxed text-[#929290]">
-            Three-Resonator teams ranked by synergy and endgame performance, by Prydwen. Updated{" "}
-            {teamData.lastUpdated}.
+          <p className="mt-3 max-w-[65ch] text-[13px] leading-relaxed text-[#929290]">
+            You're currently viewing the <strong className="text-[#fceee3]">{modeName}</strong> team tier list. It shows how the teams perform in the {modeName} endgame mode. Use the switcher below to view a different tier list.
           </p>
         </div>
 
         <dl className="flex gap-8 border-l border-[#383832] pl-8">
           {[
-            { k: "Teams", v: teamData.teams.length, tone: "text-[#fceee3]" },
+            { k: "Teams", v: activeTeams.length, tone: "text-[#fceee3]" },
             { k: "You can run", v: completeTeams, tone: "text-[#70c99b]" },
             { k: "Avg synergy", v: averageSynergy, tone: "text-[#ddbf61]" },
           ].map((s) => (
@@ -156,6 +180,60 @@ export function TeamTierListPage() {
           ))}
         </dl>
       </header>
+
+      {/* 2-WAY ENDGAME MODE SWITCHER (Matching Prydwen UI) */}
+      <section aria-label="Endgame modes" className="space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3" role="tablist" aria-label="Endgame mode switcher">
+          {TEAM_MODES.map((mode) => {
+            const isSelected = selectedMode === mode.id;
+            return (
+              <button
+                key={mode.id}
+                role="tab"
+                aria-selected={isSelected}
+                type="button"
+                onClick={() => setSelectedMode(mode.id)}
+                className={cn(
+                  "relative h-20 sm:h-24 overflow-hidden border p-4 flex items-center justify-center text-center cursor-pointer transition-all duration-300 group select-none",
+                  isSelected
+                    ? "border-[#ff6a00] ring-2 ring-[#ff6a00]/40 shadow-[0_0_20px_rgba(255,106,0,0.25)]"
+                    : "border-[#383832] opacity-65 hover:opacity-100 hover:border-[#ddbf61]/60"
+                )}
+              >
+                {/* Background Image Texture */}
+                {mode.bgImage && (
+                  <img
+                    src={mode.bgImage}
+                    alt={mode.label}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                )}
+                {/* Vignette Overlay */}
+                <div
+                  className={cn(
+                    "absolute inset-0 transition-colors",
+                    isSelected
+                      ? "bg-gradient-to-t from-black/85 via-black/60 to-black/70"
+                      : "bg-black/75 group-hover:bg-black/60"
+                  )}
+                />
+                {/* Title */}
+                <div className="relative z-10">
+                  <h3
+                    className={cn(
+                      "font-extrabold text-base sm:text-lg tracking-wide transition-colors drop-shadow-md",
+                      isSelected ? "text-white scale-105" : "text-[#d0d0d0] group-hover:text-white"
+                    )}
+                  >
+                    {mode.label}
+                  </h3>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Filters */}
       <section aria-label="Team filters" className="space-y-3 border-y border-[#383832] py-5">
@@ -243,30 +321,22 @@ export function TeamTierListPage() {
       </section>
 
       {/* Tiers */}
-      <div className="space-y-6">
+      <div className="space-y-10">
         {teamsByTier.map(({ tier, teams }) => {
           if (teams.length === 0) return null;
           const style = TIER_STYLES[tier];
-
           return (
-            <m.section
-              key={tier}
-              layout="position"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "0px 0px -40px 0px" }}
-              aria-labelledby={`team-tier-${tier}`}
-              className="grid gap-x-6 gap-y-4 border border-[#383832] bg-[#1b1b19]/50 p-4 sm:p-5 lg:grid-cols-[148px_minmax(0,1fr)]"
-              style={{ borderLeftColor: style.color, borderLeftWidth: 3 }}
-            >
-              <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
+            <section key={tier} aria-labelledby={`team-tier-${tier}`} className="space-y-4">
+              <div className="flex items-center gap-4 border-b border-[#383832] pb-3">
                 <div
-                  className="flex h-14 min-w-[72px] items-center justify-center px-3 font-mono text-2xl font-bold tracking-tight"
+                  className={cn(
+                    "flex h-11 w-14 shrink-0 items-center justify-center font-mono text-sm font-bold uppercase",
+                    style.filled ? "bg-[#ddbf61] text-[#0f0f0e]" : "border border-[#383832] text-[#fceee3]"
+                  )}
                   style={
                     style.filled
-                      ? { backgroundColor: style.color, color: "#0f0f0e" }
-                      : { border: `1px solid ${style.color}`, color: style.color }
+                      ? undefined
+                      : { borderColor: `${style.color}55`, color: style.color }
                   }
                 >
                   {tier}
@@ -364,97 +434,108 @@ export function TeamTierListPage() {
                         })}
                       </div>
 
-                      {/* Details toggle */}
-                      <button
-                        type="button"
-                        onClick={() => toggleOne(team.id)}
-                        aria-expanded={open}
-                        className="mt-4 flex w-full cursor-pointer items-center justify-between border-t border-[#383832] px-4 py-2.5 font-mono text-[11px] text-[#929290] transition-colors hover:bg-[#1b1b19] hover:text-[#fceee3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ddbf61]"
-                      >
-                        <span>Rotation and details</span>
-                        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                      {open && (
-                        <m.div
-                          key="details"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={TRANSITION.base}
-                          className="overflow-hidden"
+                      {/* Rotation toggle */}
+                      <div className="mt-4 border-t border-[#383832]/60 px-4 py-2.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleOne(team.id)}
+                          aria-expanded={open}
+                          className="flex w-full cursor-pointer items-center justify-between text-left text-xs font-medium text-[#929290] transition-colors hover:text-[#fceee3] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ddbf61]"
                         >
-                        <div className="space-y-4 border-t border-[#383832] bg-[#1b1b19]/60 px-4 py-4">
-                          <div>
-                            <h4 className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ddbf61]">
-                              Rotation
-                            </h4>
-                            <p className="text-[13px] leading-[1.7] text-[#c1b9ae]">{team.rotationSummary}</p>
-                          </div>
+                          <span>Rotation and details</span>
+                          <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} />
+                        </button>
 
-                          {team.strengths.length > 0 && (
-                            <div>
-                              <h4 className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929290]">
-                                Strengths
-                              </h4>
-                              <div className="flex flex-wrap gap-1.5">
-                                {team.strengths.map((s) => (
-                                  <span
-                                    key={s}
-                                    className="border border-[#383832] bg-[#0f0f0e] px-2 py-1 text-[11px] text-[#c1b9ae]"
-                                  >
-                                    {s}
-                                  </span>
-                                ))}
+                        <AnimatePresence>
+                          {open && (
+                            <m.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={TRANSITION.fast}
+                              className="overflow-hidden"
+                            >
+                              <div className="space-y-3 pt-3 text-xs leading-relaxed text-[#c1b9ae]">
+                                <div className="border border-[#383832] bg-[#141413] p-3">
+                                  <div className="font-mono text-[10px] uppercase tracking-wider text-[#ddbf61]">
+                                    Suggested rotation
+                                  </div>
+                                  <p className="mt-1 font-mono text-[11px] text-[#fceee3]">{team.rotationSummary}</p>
+                                </div>
+
+                                {team.strengths.length > 0 && (
+                                  <div>
+                                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#929290]">
+                                      Strengths
+                                    </div>
+                                    <ul className="mt-1.5 space-y-1">
+                                      {team.strengths.map((s, idx) => (
+                                        <li key={idx} className="flex items-start gap-2">
+                                          <span className="text-[#ddbf61]">▪</span>
+                                          <span>{s}</span>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                )}
+
+                                {subs.length > 0 && (
+                                  <div>
+                                    <div className="font-mono text-[10px] uppercase tracking-wider text-[#929290]">
+                                      Substitutions
+                                    </div>
+                                    <div className="mt-1.5 flex flex-wrap gap-2">
+                                      {subs.flatMap((s) =>
+                                        (s.spares || []).map((spare) => (
+                                          <span
+                                            key={spare.characterId}
+                                            className="inline-flex items-center gap-1 border border-[#383832] bg-[#1b1b19] px-2 py-0.5 text-[11px]"
+                                          >
+                                            <span className="text-[#929290]">for {s.name}:</span>
+                                            <span className="font-semibold text-[#fceee3]">{spare.name}</span>
+                                            <ElementBadge element={spare.element} size="sm" showLabel={false} />
+                                          </span>
+                                        ))
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
-                            </div>
+                            </m.div>
                           )}
-
-                          {subs.length > 0 && (
-                            <div>
-                              <h4 className="mb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#929290]">
-                                Substitutions
-                              </h4>
-                              <ul className="space-y-1">
-                                {subs.map((s) => (
-                                  <li key={s.characterId} className="text-[12px] leading-relaxed text-[#929290]">
-                                    <span className="text-[#c1b9ae]">{s.name}</span> can swap with{" "}
-                                    {s.spares?.map((sp) => sp.name).join(", ")}
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          )}
-                        </div>
-                        </m.div>
-                      )}
-                      </AnimatePresence>
+                        </AnimatePresence>
+                      </div>
                     </m.article>
                   );
                 })}
               </div>
-            </m.section>
+            </section>
           );
         })}
-
-        {filteredTeams.length === 0 && (
-          <div className="border border-dashed border-[#383832] px-5 py-14 text-center">
-            <Users className="mx-auto h-5 w-5 text-[#929290]" />
-            <p className="mt-3 text-sm font-medium text-[#fceee3]">No teams match these filters</p>
-            <p className="mt-1 text-xs text-[#929290]">Try another element, or turn off "Only teams I can run".</p>
-            {filtersActive && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="mt-4 cursor-pointer border border-[#ddbf61]/50 px-3 py-1.5 font-mono text-[11px] text-[#ddbf61] transition-colors hover:bg-[#ddbf61]/10"
-              >
-                Clear filters
-              </button>
-            )}
-          </div>
-        )}
       </div>
+
+      {filteredTeams.length === 0 && (
+        <div className="flex flex-col items-center justify-center border border-dashed border-[#383832] py-16 text-center">
+          <Users className="h-8 w-8 text-[#4f5551]" />
+          <h2 className="mt-3 text-base font-semibold text-[#fceee3]">No teams match your filters</h2>
+          <p className="mt-1 max-w-sm text-xs text-[#929290]">
+            Try relaxing the element or roster constraints to see available team compositions.
+          </p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="mt-4 border border-[#ddbf61] bg-[#ddbf61] px-4 py-2 font-mono text-xs font-semibold text-[#0f0f0e] transition-colors hover:bg-[#ead17f]"
+          >
+            Reset filters
+          </button>
+        </div>
+      )}
+
+      {/* Attribution footer */}
+      <footer className="border-t border-[#383832] pt-6 font-mono text-[11px] text-[#929290]">
+        Data source: Prydwen Institute Wuthering Waves Team Tier List. Team synergies and sequence recommendations
+        reflect competitive endgame evaluations.
+      </footer>
     </PageContainer>
   );
 }
