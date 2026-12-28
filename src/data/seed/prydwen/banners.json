@@ -19,7 +19,7 @@
       "name": "Nightmare's Desire",
       "type": "Rectifier",
       "rarity": 5,
-      "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050126.webp?v=1797861589914"
+      "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050126.webp?v=1797967484149"
     },
     "briefDescription": "Anna is a Fusion Resonator who wields Rectifier and is the new limited 5★ running in Phase 1 of Patch 4.0. Anna is also running alongside her Signature Weapon Nightmare's Desire."
   },
@@ -125,7 +125,7 @@
       "name": "Nightmare's Desire",
       "type": "Rectifier",
       "rarity": 5,
-      "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050126.webp?v=1797861589914",
+      "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050126.webp?v=1797967484149",
       "featuredForResonator": "Anna",
       "isDebut": true
     },
@@ -252,10 +252,10 @@
     "phase": "Phase 2",
     "startDate": "Jan 14, 2027",
     "endDate": "February 01, 2027",
-    "announcementNotice": "Prydwen Version 4.0 Phase 2: Lucille, Qingxiao, Denia rate-up convenes. Schedules and rates follow Prydwen's live banner tracker.",
+    "announcementNotice": "Prydwen Version 4.0 Phase 2: Lucielle, Denia, Qingxiao rate-up convenes. Schedules and rates follow Prydwen's live banner tracker.",
     "mainBanner": {
-      "characterId": "resonator:lucille",
-      "name": "Lucille",
+      "characterId": "resonator:lucielle",
+      "name": "Lucielle",
       "title": "New Resonator",
       "element": "Spectro",
       "weaponType": "Pistols",
@@ -270,26 +270,9 @@
         "rarity": 5,
         "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030086.webp?v=1797861585053"
       },
-      "briefDescription": "Lucille is a Spectro Resonator who wields Pistols and is the upcoming limited 5★ expected to debut in Phase 2 of Patch 4.0. Lucille is also running alongside her Signature Weapon M"
+      "briefDescription": "Lucielle is a Spectro Resonator who wields Pistols and is the upcoming limited 5★ expected to debut in Phase 2 of Patch 4.0. Lucielle is also running alongside her Signature Weapon"
     },
     "rerunBanners": [
-      {
-        "characterId": "resonator:qingxiao",
-        "name": "Qingxiao",
-        "title": "New Resonator",
-        "element": "Aero",
-        "weaponType": "Sword",
-        "rarity": 5,
-        "image": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
-        "fallbackImage": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
-        "bannerImage": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
-        "signatureWeapon": {
-          "name": "Glint of Clouds",
-          "type": "Sword",
-          "rarity": 5,
-          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020106.webp?v=1787046490298"
-        }
-      },
       {
         "characterId": "resonator:denia",
         "name": "Denia",
@@ -305,6 +288,23 @@
           "type": "Rectifier",
           "rarity": 5,
           "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050076.webp?v=1779378737901"
+        }
+      },
+      {
+        "characterId": "resonator:qingxiao",
+        "name": "Qingxiao",
+        "title": "New Resonator",
+        "element": "Aero",
+        "weaponType": "Sword",
+        "rarity": 5,
+        "image": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
+        "fallbackImage": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
+        "bannerImage": "https://cdn.prydwen.gg/images/ww/generic/1781759529418-ff0f2e22193979dd139ace20efc0d78e.webp",
+        "signatureWeapon": {
+          "name": "Glint of Clouds",
+          "type": "Sword",
+          "rarity": 5,
+          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020106.webp?v=1787046490298"
         }
       }
     ],
@@ -336,24 +336,15 @@
     ],
     "weaponBanners": {
       "featuredWeapon": {
-        "weaponId": "weapon:glint-of-clouds",
-        "name": "Glint of Clouds",
-        "type": "Sword",
+        "weaponId": "weapon:meow",
+        "name": "Meow",
+        "type": "Pistols",
         "rarity": 5,
-        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020106.webp?v=1787046490298",
-        "featuredForResonator": "Qingxiao",
+        "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030086.webp?v=1797861585053",
+        "featuredForResonator": "Lucille",
         "isDebut": true
       },
       "rerunWeapons": [
-        {
-          "weaponId": "weapon:meow",
-          "name": "Meow",
-          "type": "Pistols",
-          "rarity": 5,
-          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21030086.webp?v=1797861585053",
-          "featuredForResonator": "Lucille",
-          "isDebut": true
-        },
         {
           "weaponId": "weapon:forged-dwarf-star",
           "name": "Forged Dwarf Star",
@@ -361,6 +352,14 @@
           "rarity": 5,
           "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21050076.webp?v=1779378737901",
           "featuredForResonator": "Denia"
+        },
+        {
+          "weaponId": "weapon:glint-of-clouds",
+          "name": "Glint of Clouds",
+          "type": "Sword",
+          "rarity": 5,
+          "icon": "https://cdn.prydwen.gg/images/wuthering-waves/weapons/21020106.webp?v=1787046490298",
+          "featuredForResonator": "Qingxiao"
         }
       ],
       "fourStars": []

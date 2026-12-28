@@ -5962,17 +5962,17 @@
           ]
         },
         {
-          "id": "team-phoebe-hypercarry-ww",
+          "id": "team-phoebe-hypercarry",
           "name": "Phoebe Hypercarry",
           "tier": "T4",
           "elementFocus": "Spectro",
           "synergyScore": 68,
           "optimalMode": "Whimpering Wastes",
-          "rotationSummary": "Ciaccona buffer setup -> Lynae Concerto & Outro -> Phoebe on-field damage sequence.",
+          "rotationSummary": "Rover: Spectro buffer setup -> Lynae Concerto & Outro -> Phoebe on-field damage sequence.",
           "strengths": [
             "Optimized Spectro team synergy in Whimpering Wastes",
             "Effective dual-rotation burst with Lynae and Phoebe",
-            "Reliable sustain & party damage amplification via Ciaccona"
+            "Reliable sustain & party damage amplification via Rover: Spectro"
           ],
           "slots": [
             {
@@ -5998,17 +5998,22 @@
                   "characterId": "resonator:chisa",
                   "name": "Chisa",
                   "element": "Havoc"
+                },
+                {
+                  "characterId": "resonator:mortefi",
+                  "name": "Mortefi",
+                  "element": "Fusion"
                 }
               ]
             },
             {
-              "characterId": "resonator:ciaccona",
-              "name": "Ciaccona",
-              "element": "Aero",
-              "weaponType": "Pistols",
+              "characterId": "resonator:rover-spectro",
+              "name": "Rover: Spectro",
+              "element": "Spectro",
+              "weaponType": "Sword",
               "role": "Sustain / Buffer",
               "sequenceRecommendation": "S0",
-              "image": "https://cdn.prydwen.gg/images/ww/characters/cia_icon.webp",
+              "image": "https://cdn.prydwen.gg/images/ww/characters/rover_icon.webp",
               "spares": []
             }
           ]
