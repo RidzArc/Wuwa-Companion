@@ -1,11 +1,11 @@
 {
   "source": "SoraichCore/tag",
   "sourceUrl": "https://soraichcore.github.io/tag/",
-  "indexUpdatedAt": "2026-12-27T10:23:36Z",
-  "syncedAt": "2026-12-28T13:51:09.858Z",
-  "totalCharacters": 65,
-  "expectedCharacters": 65,
-  "fetchedCharacters": 65,
+  "indexUpdatedAt": "2026-12-29T06:56:18Z",
+  "syncedAt": "2026-12-29T13:15:07.584Z",
+  "totalCharacters": 66,
+  "expectedCharacters": 66,
+  "fetchedCharacters": 66,
   "characters": {
     "aalto": {
       "slug": "aalto",
@@ -330,6 +330,35 @@
         "Banner": "https://cdn.jsdelivr.net/gh/SoraichCore/tag@main/wuthering-waves/assets/aemeath/banner.webp",
         "AltBanner": "https://cdn.jsdelivr.net/gh/SoraichCore/tag@main/wuthering-waves/assets/aemeath/alt-banner.webp",
         "CardPortrait": "https://cdn.jsdelivr.net/gh/SoraichCore/tag@main/wuthering-waves/assets/aemeath/card-portrait.webp"
+      }
+    },
+    "amethyst": {
+      "slug": "amethyst",
+      "status": "Upcoming",
+      "dataUrl": "https://cdn.jsdelivr.net/gh/SoraichCore/tag@main/wuthering-waves/character/amethyst.json",
+      "name": "Amethyst",
+      "rarity": 5,
+      "element": null,
+      "weaponType": null,
+      "weaponName": null,
+      "weaponImage": null,
+      "stats": [],
+      "roleTags": [],
+      "lore": {
+        "Introduction": null,
+        "Personality": null,
+        "CharacterStories": []
+      },
+      "gender": "Female",
+      "birthplace": null,
+      "nation": "New Federation",
+      "releaseDate": null,
+      "assets": {
+        "HeadIcon": null,
+        "FullBody": null,
+        "Banner": null,
+        "AltBanner": null,
+        "CardPortrait": null
       }
     },
     "anna": {
