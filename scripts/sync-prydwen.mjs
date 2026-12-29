@@ -189,7 +189,11 @@ function parseUpcomingBanners(html) {
     if (!isAllowedImageUrl(image)) continue;
 
     const transformMatch = rawTransform.match(/transform:\s*([^;]+)/i);
-    const transformStyle = sanitizeTransformStyle(transformMatch ? transformMatch[1] : undefined);
+    let transformStyle = sanitizeTransformStyle(transformMatch ? transformMatch[1] : undefined);
+    // If the transform is just a raw scale(...) without translate (like Prydwen's broken scale(3.22) on full banners), omit it so full banners don't get cropped
+    if (transformStyle && !transformStyle.includes("translate")) {
+      transformStyle = undefined;
+    }
 
     results.push({
       id: `upcoming-${slug}`,
