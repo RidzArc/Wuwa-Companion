@@ -171,6 +171,12 @@ const SOURCES: { name: string; host: string; for: string; how: string }[] = [
     how: "Browser, direct, with a fallback endpoint",
   },
   {
+    name: "TAG",
+    host: "github.com/SoraichCore/tag · cdn.jsdelivr.net",
+    for: "Character catalog and art (banners, card portraits, head icons). Used first for some art, and as a fallback when the official CDN has none.",
+    how: "Catalog bundled as a snapshot, images direct (GitHub Raw as fallback)",
+  },
+  {
     name: "Prydwen",
     host: "prydwen.gg · cdn.prydwen.gg",
     for: "Banner schedules and tier lists, bundled as snapshots. Some banner art loads from their CDN.",
