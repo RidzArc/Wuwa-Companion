@@ -18,6 +18,7 @@ import {
   RoleColumns,
   RoleHeaderBar,
   TILE_GRID,
+  TierStrip,
   emptyRoleGroups,
   guidePath,
   roleToColumn,
@@ -28,18 +29,19 @@ import {
 
 const VALUE_TIERS: PrydwenValueTier[] = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
 
-const VALUE_TIER_STYLES: Record<PrydwenValueTier, { label: string; note: string; color: string; filled: boolean }> = {
-  T0: { label: "Account defining", note: "Must-pull, transformative", color: "#ddbf61", filled: true },
-  "T0.5": { label: "Extremely high value", note: "Top-tier account utility", color: "#ddbf61", filled: false },
-  T1: { label: "High priority", note: "Core meta value", color: "#c1b9ae", filled: false },
-  "T1.5": { label: "Solid value", note: "Strong and capable", color: "#c1b9ae", filled: false },
-  T2: { label: "Situational", note: "Specialized value", color: "#929290", filled: false },
-  T3: { label: "Niche value", note: "Specific team needs", color: "#777770", filled: false },
-  T4: { label: "Entry level", note: "Baseline options", color: "#555550", filled: false },
-  SS: { label: "Account defining", note: "Must-pull, transformative", color: "#ddbf61", filled: true },
-  S: { label: "High priority", note: "Core meta value", color: "#ddbf61", filled: false },
-  A: { label: "Strong choice", note: "Specialized value", color: "#c1b9ae", filled: false },
-  B: { label: "Situational", note: "Luxury or niche value", color: "#777770", filled: false },
+/** Shown as a tooltip on the tier strip; the strip itself only carries the tier text. */
+const VALUE_TIER_LABELS: Record<PrydwenValueTier, string> = {
+  T0: "Account defining",
+  "T0.5": "Extremely high value",
+  T1: "High priority",
+  "T1.5": "Solid value",
+  T2: "Situational",
+  T3: "Niche value",
+  T4: "Entry level",
+  SS: "Account defining",
+  S: "High priority",
+  A: "Strong choice",
+  B: "Situational",
 };
 
 const TIER_FILTERS: (PrydwenValueTier | "all")[] = ["all", "T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
@@ -441,7 +443,6 @@ export function ValueTierListPage() {
           if (!byRole) return null;
           const total = byRole.dps.length + byRole.hybrid.length + byRole.support.length;
           if (total === 0) return null;
-          const style = VALUE_TIER_STYLES[tier];
 
           return (
             <m.section
@@ -452,31 +453,15 @@ export function ValueTierListPage() {
               whileInView="show"
               viewport={{ once: true, margin: "0px 0px -40px 0px" }}
               aria-labelledby={`value-tier-${tier}`}
-              className="grid gap-x-6 gap-y-4 border border-[#383832] bg-[#1b1b19]/50 p-4 sm:p-5 lg:grid-cols-[148px_minmax(0,1fr)]"
-              style={{ borderLeftColor: style.color, borderLeftWidth: 3 }}
+              className="flex border border-[#383832] bg-[#1b1b19]/50"
             >
-              <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
-                <div
-                  className="flex h-14 min-w-[72px] items-center justify-center px-3 font-mono text-2xl font-bold tracking-tight"
-                  style={
-                    style.filled
-                      ? { backgroundColor: style.color, color: "#0f0f0e" }
-                      : { border: `1px solid ${style.color}`, color: style.color }
-                  }
-                >
-                  {tier}
-                </div>
-                <div className="min-w-0">
-                  <h2 id={`value-tier-${tier}`} className="text-sm font-semibold text-[#fceee3]">
-                    {style.label}
-                  </h2>
-                  <p className="mt-0.5 text-[11px] text-[#929290]">{style.note}</p>
-                  <p className="mt-1 font-mono text-[11px] tabular-nums text-[#929290]">
-                    {total} Resonator{total === 1 ? "" : "s"}
-                  </p>
-                </div>
-              </div>
+              <TierStrip
+                id={`value-tier-${tier}`}
+                tier={tier}
+                title={`${tier}: ${VALUE_TIER_LABELS[tier]} (${total} Resonator${total === 1 ? "" : "s"})`}
+              />
 
+              <div className="min-w-0 flex-1 p-4">
               <RoleColumns
                 roles={visibleRoles}
                 byRole={byRole}
@@ -507,6 +492,7 @@ export function ValueTierListPage() {
                   )
                 }
               />
+              </div>
             </m.section>
           );
         })}

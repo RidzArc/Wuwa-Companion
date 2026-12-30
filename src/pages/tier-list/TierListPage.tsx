@@ -22,6 +22,7 @@ import {
   RoleColumns,
   RoleHeaderBar,
   TILE_GRID,
+  TierStrip,
   emptyRoleGroups,
   guidePath,
   roleToColumn,
@@ -32,15 +33,15 @@ import {
 
 const TIERS: PrydwenTier[] = ["T0", "T0.5", "T1", "T1.5", "T2", "T3", "T4"];
 
-/** Marker look per tier. The hotter the tier, the more gold; lower tiers fade to grey. */
-const TIER_STYLES: Record<PrydwenTier, { label: string; color: string; filled: boolean }> = {
-  T0: { label: "Apex meta", color: "#ddbf61", filled: true },
-  "T0.5": { label: "Top competitive", color: "#ddbf61", filled: false },
-  T1: { label: "Strong choice", color: "#c1b9ae", filled: false },
-  "T1.5": { label: "Solid, viable", color: "#929290", filled: false },
-  T2: { label: "Niche or budget", color: "#777770", filled: false },
-  T3: { label: "Situational", color: "#4f5551", filled: false },
-  T4: { label: "Entry / Baseline", color: "#383832", filled: false },
+/** Shown as a tooltip on the tier strip; the strip itself only carries the tier text. */
+const TIER_LABELS: Record<PrydwenTier, string> = {
+  T0: "Apex meta",
+  "T0.5": "Top competitive",
+  T1: "Strong choice",
+  "T1.5": "Solid, viable",
+  T2: "Niche or budget",
+  T3: "Situational",
+  T4: "Entry / Baseline",
 };
 
 const ELEMENTS: ElementType[] = ["Glacio", "Fusion", "Electro", "Aero", "Spectro", "Havoc"];
@@ -354,7 +355,6 @@ export function TierListPage() {
           const byRole = charactersByTier[tier];
           const total = byRole.dps.length + byRole.hybrid.length + byRole.support.length;
           if (total === 0) return null;
-          const style = TIER_STYLES[tier];
 
           return (
             <m.section
@@ -365,30 +365,15 @@ export function TierListPage() {
               whileInView="show"
               viewport={{ once: true, margin: "0px 0px -40px 0px" }}
               aria-labelledby={`tier-${tier}`}
-              className="grid gap-x-6 gap-y-4 border border-[#383832] bg-[#1b1b19]/50 p-4 sm:p-5 lg:grid-cols-[148px_minmax(0,1fr)]"
-              style={{ borderLeftColor: style.color, borderLeftWidth: 3 }}
+              className="flex border border-[#383832] bg-[#1b1b19]/50"
             >
-              <div className="flex items-center gap-4 lg:flex-col lg:items-start lg:gap-3">
-                <div
-                  className="flex h-14 min-w-[72px] items-center justify-center px-3 font-mono text-2xl font-bold tracking-tight"
-                  style={
-                    style.filled
-                      ? { backgroundColor: style.color, color: "#0f0f0e" }
-                      : { border: `1px solid ${style.color}`, color: style.color }
-                  }
-                >
-                  {tier}
-                </div>
-                <div className="min-w-0">
-                  <h2 id={`tier-${tier}`} className="text-sm font-semibold text-[#fceee3]">
-                    {style.label}
-                  </h2>
-                  <p className="mt-0.5 font-mono text-[11px] tabular-nums text-[#929290]">
-                    {total} Resonator{total === 1 ? "" : "s"}
-                  </p>
-                </div>
-              </div>
+              <TierStrip
+                id={`tier-${tier}`}
+                tier={tier}
+                title={`${tier}: ${TIER_LABELS[tier]} (${total} Resonator${total === 1 ? "" : "s"})`}
+              />
 
+              <div className="min-w-0 flex-1 p-4">
               <RoleColumns
                 roles={visibleRoles}
                 byRole={byRole}
@@ -426,6 +411,7 @@ export function TierListPage() {
                   )
                 }
               />
+              </div>
             </m.section>
           );
         })}

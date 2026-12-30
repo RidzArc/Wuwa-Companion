@@ -136,17 +136,48 @@ export function PortraitTile({ characterId, name, element, rarity, owned, title,
   );
 }
 
+/* ------------------------------------------------------------ tier strip */
+
+/** Strip colour per tier: hot tiers are gold, cool ones fade to grey. */
+const TIER_STRIP: Record<string, { color: string; text: string }> = {
+  T0: { color: "#ddbf61", text: "#0f0f0e" },
+  "T0.5": { color: "#b79f4f", text: "#0f0f0e" },
+  T1: { color: "#c1b9ae", text: "#0f0f0e" },
+  "T1.5": { color: "#929290", text: "#0f0f0e" },
+  T2: { color: "#777770", text: "#fceee3" },
+  T3: { color: "#4f5551", text: "#fceee3" },
+  T4: { color: "#383832", text: "#fceee3" },
+};
+
+/**
+ * The tier marker: a narrow solid strip down the left edge of a tier block with only the tier text.
+ * It is 48px wide (56px from the `sm` breakpoint), which the RoleHeaderBar offsets below rely on.
+ */
+export function TierStrip({ id, tier, title }: { id: string; tier: string; title: string }) {
+  const s = TIER_STRIP[tier] ?? TIER_STRIP.T4;
+  return (
+    <h2
+      id={id}
+      title={title}
+      className="flex w-12 shrink-0 items-center justify-center font-mono text-lg font-bold tracking-tight sm:w-14 sm:text-xl"
+      style={{ backgroundColor: s.color, color: s.text }}
+    >
+      {tier}
+    </h2>
+  );
+}
+
 /* --------------------------------------------------------------- columns */
 
 /**
- * Sticky heading above the tiers: DPS | Hybrid | Support. The side offsets match a tier row
- * (3px border + 20px padding + 148px tier label + 24px gap on the left, 1px border + 20px padding
- * on the right), so every heading sits exactly above its column.
+ * Sticky heading above the tiers: DPS | Hybrid | Support. The side offsets match a tier block
+ * (1px border + 56px tier strip + 16px padding on the left, 16px padding + 1px border on the right),
+ * so every heading sits exactly above its column. The heading only shows from `xl`, where the strip is 56px.
  */
 export function RoleHeaderBar({ roles, counts }: { roles: RoleColumn[]; counts: Record<RoleColumn, number> }) {
   return (
     <div className="sticky top-0 z-20 hidden bg-[#0f0f0e]/95 py-2 backdrop-blur xl:block">
-      <div className={cn("ml-[195px] mr-[21px] grid gap-5", COLUMNS_CLASS)} style={colStyle(roles.length)}>
+      <div className={cn("ml-[73px] mr-[17px] grid gap-5", COLUMNS_CLASS)} style={colStyle(roles.length)}>
         {roles.map((role, i) => {
           const { Icon, label } = ROLE_META[role];
           return (
