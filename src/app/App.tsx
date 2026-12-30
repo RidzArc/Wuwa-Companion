@@ -6,8 +6,18 @@ import { catalogRepo } from "@/data/repositories/catalogRepo";
 import { accountRepo } from "@/data/repositories/accountRepo";
 import { resonatorsRepo } from "@/data/repositories/resonatorsRepo";
 import { preloadCritical, startBackgroundPrefetch } from "@/features/assets/preloader";
+import { MobileBlock, isMobileBrowser } from "@/components/MobileBlock";
 
+/**
+ * Phones are blocked before anything loads, so they never start the database seed or the artwork preload.
+ * Turning on "Desktop site" in the phone browser changes the user agent and lets them through.
+ */
 export function App() {
+  const [blocked] = useState(isMobileBrowser);
+  return blocked ? <MobileBlock /> : <DesktopApp />;
+}
+
+function DesktopApp() {
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
 
