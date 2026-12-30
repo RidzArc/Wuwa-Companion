@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -15,6 +16,7 @@ import {
 import { AnimatePresence, m } from "motion/react";
 import { useUiStore } from "@/stores/ui";
 import { useChatStore } from "@/stores/assistantChat";
+import { SidebarBanner } from "@/components/domain/SidebarBanner";
 import { cn } from "@/lib/cn";
 import { TRANSITION, slideIn, stagger } from "@/lib/motion";
 
@@ -183,6 +185,9 @@ function SidebarLink({
 
 export function AppSidebar() {
   const { sidebarCollapsed, toggleSidebar, mobileMenuOpen, setMobileMenuOpen } = useUiStore();
+  // Closing the banner card lasts until the page is reloaded. It is kept in memory on purpose (no storage),
+  // so a refresh always shows it again. It lives here, not in the card, so collapsing the sidebar does not reset it.
+  const [bannerClosed, setBannerClosed] = useState(false);
 
   return (
     <>
@@ -249,7 +254,7 @@ export function AppSidebar() {
           variants={stagger(0.035, 0.1)}
           initial="hidden"
           animate="show"
-          className="flex-1 overflow-y-auto px-3 py-5 space-y-7"
+          className="flex flex-1 flex-col overflow-y-auto px-3 py-5 space-y-7"
         >
           {NAVIGATION_GROUPS.map((group, groupIndex) => (
             <div key={group.title} className="space-y-1">
@@ -285,6 +290,9 @@ export function AppSidebar() {
               ))}
             </div>
           ))}
+
+          {/* Current banner: pinned to the bottom of the menu when there is room, scrolls with it when there is not. */}
+          {!sidebarCollapsed && !bannerClosed && <SidebarBanner onClose={() => setBannerClosed(true)} />}
         </m.div>
 
         {/* About, pinned above the collapse toggle */}
