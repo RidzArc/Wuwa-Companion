@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { m } from "motion/react";
 import { EASE_OUT } from "@/lib/motion";
 import { ELEMENT_COLOR } from "./stageUtils";
-import { AssetImage } from "@/components/domain/AssetImage";
 import { isImageLoaded, markImageLoaded, preloadImage } from "@/features/assets/assetCache";
 import type { CharacterCatalogItem } from "@/domain/types";
 import { tagCatalogService } from "@/services/tagCatalogService";
@@ -25,14 +24,15 @@ interface StageArt {
 function pickArt(catalog: CharacterCatalogItem, encoreDetail: EncoreCharacterDetail | null): StageArt {
   // Official half-body transparent splash illustration first (Kuro guide & Encore.moe),
   // exactly as shown in Image 2.
-  // Full-body / TAG art only as fallback when official Kuro / Encore art is not available.
+  // Full-body / TAG art only as fallback when official Kuro / Encore art is available.
+  // If no real art exists, return empty string so No Data Yet is shown instead of placeholder monogram.
   const src =
-    catalog.illustrationPictureUrl ||
+    (catalog.illustrationPictureUrl && !catalog.illustrationPictureUrl.includes("amethyst") ? catalog.illustrationPictureUrl : "") ||
     encoreDetail?.RolePortrait ||
     encoreDetail?.Skins?.[0]?.PreviewRoleCard ||
     encoreDetail?.FormationRoleCard ||
     encoreDetail?.Card ||
-    catalog.cardPictureUrl ||
+    (catalog.cardPictureUrl && !catalog.cardPictureUrl.includes("amethyst") ? catalog.cardPictureUrl : "") ||
     tagCatalogService.getAsset(catalog.name || catalog.id, "FullBody") ||
     tagCatalogService.getAsset(catalog.name || catalog.id, "AltBanner") ||
     "";
@@ -106,15 +106,15 @@ function FullBodyImage({ catalog, src }: { catalog: CharacterCatalogItem; src: s
     return (
       <>
         {pulse}
-        <m.div className="flex h-full w-full justify-center" {...enter}>
-          <AssetImage
-            catalogId={catalog.id}
-            kind="resonator"
-            slot="portrait"
-            itemName={catalog.name}
-            element={catalog.element}
-            className={imgClass}
-          />
+        <m.div className="flex h-full w-full items-center justify-center" {...enter}>
+          <div className="flex flex-col items-center justify-center gap-2 select-none">
+            <span className="font-mono text-2xl font-bold uppercase tracking-[0.2em] text-[#929290]/40 sm:text-3xl">
+              No Data Yet
+            </span>
+            <span className="font-mono text-xs uppercase tracking-widest text-[#929290]/25">
+              Artwork Awaiting Release
+            </span>
+          </div>
         </m.div>
       </>
     );
@@ -129,7 +129,10 @@ function FullBodyImage({ catalog, src }: { catalog: CharacterCatalogItem; src: s
         alt={catalog.name}
         decoding="async"
         onLoad={() => markImageLoaded(src)}
-        onError={() => setFailed(true)}
+        onError={() => {
+    setFailed(true);
+    markImageLoaded(src);
+  }}
         className={imgClass}
       />
       </m.div>

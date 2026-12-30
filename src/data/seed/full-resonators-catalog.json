@@ -19,6 +19,23 @@
     "encoreHeadIcon": "https://api-v2.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_53_UI.webp"
   },
   {
+    "id": "resonator:amethyst",
+    "name": "Amethyst",
+    "rarity": 5,
+    "element": "Spectro",
+    "weaponType": "Sword",
+    "baseHp": 10450,
+    "baseAtk": 435,
+    "baseDef": 1150,
+    "releasePatch": "4.X",
+    "roleTags": [
+      "Main DPS"
+    ],
+    "cardPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/amethyst_card.webp",
+    "illustrationPictureUrl": "https://cdn.prydwen.gg/images/wuthering-waves/characters/amethyst_full.webp",
+    "isUpcoming": true
+  },
+  {
     "id": "resonator:anna",
     "roleGbId": "1213",
     "name": "Anna",
@@ -45,7 +62,7 @@
     "baseHp": 10450,
     "baseAtk": 435,
     "baseDef": 1150,
-    "releasePatch": "4.X",
+    "releasePatch": "4.x",
     "roleTags": [
       "Main DPS"
     ],

@@ -187,16 +187,15 @@
   },
   "upcomingBanners": [
     {
-      "id": "upcoming-april",
-      "name": "April",
+      "id": "upcoming-default",
+      "name": "Amethyst",
       "rarity": 5,
       "isNew": true,
       "expectedPatch": "PATCH 4.X",
       "expectedStart": "TBA",
-      "description": "April is the upcoming limited 5-star expected to debut in Patch 4.X. More information about April will be added as soon as it is announced.",
+      "description": "Amethyst is the upcoming limited 5★ expected to debut in Patch 4.X. More information about Amethyst will be added as soon as it is announced.",
       "featuredRateUp": "April",
-      "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981685185-fbe6b91de7d95fb234daa7c8a32f120b.webp",
-      "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
+      "image": "https://cdn.prydwen.gg/images/ww/bannners/1798518100451-1cb5cef18af7aebcac2473c767d4d5c4.webp"
     },
     {
       "id": "upcoming-cairn",
@@ -205,7 +204,7 @@
       "isNew": true,
       "expectedPatch": "PATCH 4.X",
       "expectedStart": "TBA",
-      "description": "Cairn is the upcoming limited 5-star expected to debut in Patch 4.X. More information about Cairn will be added as soon as it is announced.",
+      "description": "Cairn is the upcoming limited 5★ expected to debut in Patch 4.X. More information about Cairn will be added as soon as it is announced.",
       "featuredRateUp": "Cairn",
       "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981838421-25980fe8a39e5ed0121509dbbc55b48b.webp",
       "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
@@ -217,7 +216,7 @@
       "isNew": true,
       "expectedPatch": "PATCH 4.X",
       "expectedStart": "TBA",
-      "description": "Gordia is the upcoming limited 5-star expected to debut in Patch 4.X. More information about Gordia will be added as soon as it is announced.",
+      "description": "Gordia is the upcoming limited 5★ expected to debut in Patch 4.X. More information about Gordia will be added as soon as it is announced.",
       "featuredRateUp": "Gordia",
       "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981726680-5fd82fff58b78f5d7f51aff6c81224fa.webp",
       "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
@@ -229,7 +228,7 @@
       "isNew": true,
       "expectedPatch": "PATCH 4.X",
       "expectedStart": "TBA",
-      "description": "I.Ya is the upcoming limited 5-star expected to debut in Patch 4.X. More information about I. Ya will be added as soon as it is announced.",
+      "description": "I.Ya is the upcoming limited 5★ expected to debut in Patch 4.X. More information about I.Ya will be added as soon as it is announced.",
       "featuredRateUp": "Iya",
       "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981895105-035720e4de80512263b53d9c9b617028.webp",
       "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"
@@ -241,7 +240,7 @@
       "isNew": true,
       "expectedPatch": "PATCH 4.X",
       "expectedStart": "TBA",
-      "description": "Simulsys is the upcoming limited 5-star expected to debut in Patch 4.X. More information about Simulsys will be added as soon as it is announced.",
+      "description": "Simulsys is the upcoming limited 5★ expected to debut in Patch 4.X. More information about Simulsys will be added as soon as it is announced.",
       "featuredRateUp": "Simulsys",
       "image": "https://cdn.prydwen.gg/images/ww/bannners/1794981556381-7e8306154ebd62e332d925c7d4233b21.webp",
       "transformStyle": "translate(0.5%, 112.4%) scale(4.6)"

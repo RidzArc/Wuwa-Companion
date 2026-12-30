@@ -47,6 +47,38 @@ function guidePath(characterId: string) {
 
 /* ------------------------------------------------------------ primitives */
 
+function UpcomingBannerArt({
+  src,
+  name,
+  transformStyle,
+}: {
+  src: string;
+  name: string;
+  transformStyle?: string;
+}) {
+  const hasPortraitTransform = Boolean(transformStyle && transformStyle.includes("translate"));
+  const [isBanner, setIsBanner] = useState<boolean>(!hasPortraitTransform);
+
+  return (
+    <img
+      src={src}
+      alt={name}
+      loading="lazy"
+      onLoad={(e) => {
+        const { naturalWidth, naturalHeight } = e.currentTarget;
+        if (naturalWidth && naturalHeight) {
+          setIsBanner(naturalWidth > naturalHeight);
+        }
+      }}
+      style={!isBanner && hasPortraitTransform ? { transform: transformStyle } : undefined}
+      className={cn(
+        "pointer-events-none absolute inset-0 h-full w-full",
+        isBanner ? "object-cover object-center" : "object-contain"
+      )}
+    />
+  );
+}
+
 function SectionHeading({ eyebrow, title, note }: { eyebrow: string; title: string; note?: ReactNode }) {
   return (
     <div className="mb-5 border-b border-[#383832] pb-4">
@@ -777,13 +809,7 @@ export function BannersPage() {
                 className="group flex flex-col overflow-hidden border border-[#383832] bg-[#1b1b19] transition-colors hover:border-[#ddbf61]/50"
               >
                 <div className="relative h-[220px] w-full overflow-hidden bg-gradient-to-br from-[#242421] via-[#191916] to-[#0f0f0e] sm:h-[250px]">
-                  <img
-                    src={u.image}
-                    alt={u.name}
-                    loading="lazy"
-                    style={{ transform: u.transformStyle ? u.transformStyle : "scale(1.2)" }}
-                    className="pointer-events-none absolute inset-0 h-full w-full object-contain"
-                  />
+                  <UpcomingBannerArt src={u.image} name={u.name} transformStyle={u.transformStyle} />
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f0f0e] via-transparent to-black/30" />
                   <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
                     <span className="border-b-2 border-b-[#ddbf61] bg-[#161613]/90 px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#fceee3]">
