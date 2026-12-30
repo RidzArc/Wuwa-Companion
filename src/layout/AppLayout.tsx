@@ -3,7 +3,6 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { LazyMotion, MotionConfig, m } from "motion/react";
 import { AppSidebar } from "./AppSidebar";
-import { FloatingMainBanner } from "@/components/domain/FloatingMainBanner";
 import { Toaster } from "@/components/ui/Toaster";
 import { useUiStore } from "@/stores/ui";
 import { cn } from "@/lib/cn";
@@ -59,9 +58,6 @@ export function AppLayout() {
       >
         <Menu className="h-5 w-5" />
       </button>
-
-      {/* Persistent Floating Main Banner Widget (live Prydwen) */}
-      <FloatingMainBanner />
 
       {/* Toasts (for example: Sola finished her answer while you were on another page) */}
       <Toaster />
