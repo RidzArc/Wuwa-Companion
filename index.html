@@ -8,6 +8,19 @@
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="apple-touch-icon" href="/logo.svg" />
     <meta name="theme-color" content="#141413" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Paint the dark background from the very first frame. The Tailwind class on <body> only applies once the
+         stylesheet has loaded, and until then the browser shows its default white canvas (the white flash). -->
+    <style>
+      html {
+        background: #0f0f0e;
+        color-scheme: dark;
+      }
+      body {
+        background: #0f0f0e;
+        color: #fceee3;
+      }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Display face for the WWCP wordmark on the About page -->
