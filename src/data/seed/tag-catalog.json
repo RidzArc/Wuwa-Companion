@@ -1,8 +1,8 @@
 {
   "source": "SoraichCore/tag",
   "sourceUrl": "https://soraichcore.github.io/tag/",
-  "indexUpdatedAt": "2026-12-29T10:54:54Z",
-  "syncedAt": "2026-12-30T12:29:02.434Z",
+  "indexUpdatedAt": "2026-12-31T05:14:20Z",
+  "syncedAt": "2026-12-31T08:27:33.808Z",
   "totalCharacters": 66,
   "expectedCharacters": 66,
   "fetchedCharacters": 66,
@@ -354,11 +354,11 @@
       "nation": "New Federation",
       "releaseDate": null,
       "assets": {
-        "HeadIcon": null,
+        "HeadIcon": "https://cdn.jsdelivr.net/gh/SoraichCore/tag@main/wuthering-waves/assets/amethyst/head.webp",
         "FullBody": null,
         "Banner": null,
-        "AltBanner": null,
-        "CardPortrait": null
+        "AltBanner": "https://cdn.jsdelivr.net/gh/SoraichCore/tag@main/wuthering-waves/assets/amethyst/alt-banner.webp",
+        "CardPortrait": "https://cdn.jsdelivr.net/gh/SoraichCore/tag@main/wuthering-waves/assets/amethyst/card-portrait.webp"
       }
     },
     "anna": {
