@@ -1,5 +1,6 @@
 import fullResonators from "@/data/seed/full-resonators-catalog.json";
 import { ELEMENT_REMOTE_ICONS } from "@/services/remoteAssetService";
+import { tagCatalogService } from "@/services/tagCatalogService";
 import type { ElementType } from "@/domain/types";
 
 /**
@@ -28,7 +29,7 @@ function register(term: string, mention: Mention) {
 
 for (const r of fullResonators as unknown as CatalogRow[]) {
   if (!r.name) continue;
-  const head = r.encoreHeadIcon || r.cardPictureUrl;
+  const head = r.encoreHeadIcon || tagCatalogService.getAsset(r.name, "HeadIcon") || r.cardPictureUrl;
   if (!head) continue;
   const mention: Mention = { kind: "resonator", label: r.name, head };
   register(r.name, mention);

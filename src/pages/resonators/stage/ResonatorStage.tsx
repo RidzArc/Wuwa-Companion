@@ -18,29 +18,31 @@ interface ResonatorStageProps {
 interface StageArt {
   key: string;
   catalog: CharacterCatalogItem;
-  src: string;
+  candidates: string[];
 }
 
 function pickArt(catalog: CharacterCatalogItem, encoreDetail: EncoreCharacterDetail | null): StageArt {
-  // Official half-body transparent splash illustration first (Kuro guide & Encore.moe),
-  // exactly as shown in Image 2.
-  // Full-body / TAG art only as fallback when official Kuro / Encore art is available.
-  // If no real art exists, return empty string so No Data Yet is shown instead of placeholder monogram.
-  const src =
-    (catalog.illustrationPictureUrl && !catalog.illustrationPictureUrl.includes("amethyst") ? catalog.illustrationPictureUrl : "") ||
-    encoreDetail?.RolePortrait ||
-    encoreDetail?.Skins?.[0]?.PreviewRoleCard ||
-    encoreDetail?.FormationRoleCard ||
-    encoreDetail?.Card ||
-    (catalog.cardPictureUrl && !catalog.cardPictureUrl.includes("amethyst") ? catalog.cardPictureUrl : "") ||
-    tagCatalogService.getAsset(catalog.name || catalog.id, "FullBody") ||
-    tagCatalogService.getAsset(catalog.name || catalog.id, "AltBanner") ||
-    "";
-  return { key: `${catalog.id}:${src}`, catalog, src };
+  // Official half-body splash illustration first (Kuro guide & Encore.moe),
+  // then full-body character art (TAG FullBody). Banners and head icons are
+  // never used as the stage portrait. Broken URLs fall through to the next
+  // candidate; when no real art exists, "No Data Yet" is shown instead.
+  const candidates = Array.from(
+    new Set(
+      [
+        catalog.illustrationPictureUrl,
+        encoreDetail?.RolePortrait,
+        encoreDetail?.Skins?.[0]?.PreviewRoleCard,
+        encoreDetail?.FormationRoleCard,
+        tagCatalogService.getAsset(catalog.name || catalog.id, "FullBody"),
+      ].filter((url): url is string => Boolean(url))
+    )
+  );
+  return { key: `${catalog.id}:${candidates.join("|")}`, catalog, candidates };
 }
 
 /**
- * Centre of the page. Shows the character's full-body portrait, never the head-only icon.
+ * Centre of the page. Shows the character's half-body / full-body portrait, never the head-only icon
+ * or a wide promo banner.
  *
  * When another character is picked, the previous art stays on screen until the new picture has been
  * downloaded, then swaps over with a short fade. So the stage never goes blank in between.
@@ -56,14 +58,14 @@ export function ResonatorStage({ catalog, encoreDetail, loading }: ResonatorStag
   useEffect(() => {
     const next = desiredRef.current;
     if (!next) return;
-    if (!next.src || isImageLoaded(next.src)) {
-      setShown(next);
-      return;
-    }
     let active = true;
-    void preloadImage(next.src).then(() => {
+    void (async () => {
+      for (const candidate of next.candidates) {
+        if (isImageLoaded(candidate)) break;
+        if (await preloadImage(candidate)) break;
+      }
       if (active) setShown(next);
-    });
+    })();
     return () => {
       active = false;
     };
@@ -71,12 +73,14 @@ export function ResonatorStage({ catalog, encoreDetail, loading }: ResonatorStag
 
   const art = shown ?? desired;
   if (!art) return null;
-  return <FullBodyImage key={art.key} catalog={art.catalog} src={art.src} />;
+  return <FullBodyImage key={art.key} catalog={art.catalog} candidates={art.candidates} />;
 }
 
-function FullBodyImage({ catalog, src }: { catalog: CharacterCatalogItem; src: string }) {
+function FullBodyImage({ catalog, candidates }: { catalog: CharacterCatalogItem; candidates: string[] }) {
+  const [attempt, setAttempt] = useState(0);
   const [failed, setFailed] = useState(false);
   const color = ELEMENT_COLOR[catalog.element];
+  const src = candidates[attempt];
 
   // Entrance, replayed every time the art changes (the component is keyed per character):
   // the Resonator glides in from the right, sharpening out of a blur, while a ring of element light expands behind.
@@ -124,17 +128,21 @@ function FullBodyImage({ catalog, src }: { catalog: CharacterCatalogItem; src: s
     <>
       {pulse}
       <m.div className="flex h-full w-full justify-center" {...enter}>
-      <img
-        src={src}
-        alt={catalog.name}
-        decoding="async"
-        onLoad={() => markImageLoaded(src)}
-        onError={() => {
-    setFailed(true);
-    markImageLoaded(src);
-  }}
-        className={imgClass}
-      />
+        <img
+          src={src}
+          alt={catalog.name}
+          decoding="async"
+          onLoad={() => markImageLoaded(src)}
+          onError={() => {
+            markImageLoaded(src);
+            if (attempt + 1 < candidates.length) {
+              setAttempt(attempt + 1);
+            } else {
+              setFailed(true);
+            }
+          }}
+          className={imgClass}
+        />
       </m.div>
     </>
   );

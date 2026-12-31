@@ -214,13 +214,20 @@ export const remoteAssetService = {
       (cleanName ? memoryCache.characters.get(cleanName) : undefined) ||
       (roleGbId ? memoryCache.characters.get(`gbid:${roleGbId}`) : undefined);
 
-    if (slot === "cover" || slot === "splash") {
+    if (slot === "splash") {
+      // Half-body splash illustration only; never a head icon or banner.
+      return cached?.portrait;
+    }
+
+    if (slot === "cover") {
       // `portrait` here is illustrationPictureUrl (falls back to the card art in the seed).
       return cached?.portrait || cached?.card || cached?.headIcon;
     }
 
     if (slot === "icon") {
-      return cached?.headIcon || cached?.card || cached?.portrait;
+      // Head Icon only. Never substitute card or splash art here; when there is no
+      // official head icon, the asset resolver falls back to TAG's HeadIcon.
+      return cached?.headIcon;
     }
 
     // Default portrait slot: prioritize card art, then splash, then head icon

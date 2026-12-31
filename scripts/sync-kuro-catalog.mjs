@@ -124,6 +124,18 @@ async function getJson(url) {
   return json.data;
 }
 
+/** Verify a generated CDN image URL actually serves an image before storing it in the seed. */
+async function liveImageUrl(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return undefined;
+    const type = res.headers.get("content-type") || "";
+    return type.startsWith("image/") ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function readJsonIfExists(filePath, fallback) {
   try {
     return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -436,8 +448,12 @@ async function appendPrydwenUpcoming({ catalog, existingCatalog, bannersPath }) 
     const weaponType = cand.weaponType || fallback.weaponType || "Sword";
     const releasePatch = cand.releasePatch || fallback.patch || "4.X";
 
-    const cardPictureUrl = `https://cdn.prydwen.gg/images/wuthering-waves/characters/${prydwenSlug}_card.webp`;
-    const illustrationPictureUrl = `https://cdn.prydwen.gg/images/wuthering-waves/characters/${prydwenSlug}_full.webp`;
+    const cardPictureUrl = await liveImageUrl(
+      `https://cdn.prydwen.gg/images/wuthering-waves/characters/${prydwenSlug}_card.webp`
+    );
+    const illustrationPictureUrl = await liveImageUrl(
+      `https://cdn.prydwen.gg/images/wuthering-waves/characters/${prydwenSlug}_full.webp`
+    );
 
     const existing = existingBySlug.get(slug);
 
