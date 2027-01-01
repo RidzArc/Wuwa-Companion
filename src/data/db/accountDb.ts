@@ -34,6 +34,20 @@ export interface SettingRecord {
   value: unknown;
 }
 
+export interface GachaRecord {
+  id: string; // `${playerId}_${cardPoolType}_${time}_${seq}`
+  playerId: string;
+  cardPoolType: number; // 1: Featured Resonator, 2: Featured Weapon, 3: Standard Resonator, 4: Standard Weapon, 5: Beginner, etc.
+  resourceId: number;
+  qualityLevel: number; // 3, 4, 5
+  resourceType: "Resonator" | "Weapon" | string;
+  name: string;
+  count: number;
+  time: string;
+  seq: number;
+  pity?: number;
+}
+
 export interface ImportRecord {
   id: string;
   at: number;
@@ -56,6 +70,7 @@ export class WuwaAccountDatabase extends Dexie {
   activities!: EntityTable<ActivityLog, "id">;
   imports!: EntityTable<ImportRecord, "id">;
   settings!: EntityTable<SettingRecord, "key">;
+  gachaRecords!: EntityTable<GachaRecord, "id">;
 
   constructor() {
     super("wuwa-account");
@@ -78,6 +93,10 @@ export class WuwaAccountDatabase extends Dexie {
 
     this.version(3).stores({
       goals: "id, kind, targetRefId, status, priority, source",
+    });
+
+    this.version(4).stores({
+      gachaRecords: "id, playerId, cardPoolType, qualityLevel, time",
     });
   }
 }

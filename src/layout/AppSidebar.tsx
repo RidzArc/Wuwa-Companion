@@ -10,6 +10,8 @@ import {
   Swords,
   Sparkles,
   Flame,
+  Camera,
+  Dices,
   Info,
   Loader2,
 } from "lucide-react";
@@ -19,12 +21,15 @@ import { useChatStore } from "@/stores/assistantChat";
 import { SidebarBanner } from "@/components/domain/SidebarBanner";
 import { cn } from "@/lib/cn";
 import { TRANSITION, slideIn, stagger } from "@/lib/motion";
+import { DesktopSyncBadge } from "@/components/domain/DesktopSyncBadge";
+import { useIsDesktop } from "@/lib/platform";
 
 interface NavItem {
   label: string;
   path: string;
   icon: React.ReactNode;
   badge?: string;
+  desktopOnly?: boolean;
 }
 
 interface NavGroup {
@@ -81,6 +86,20 @@ const NAVIGATION_GROUPS: NavGroup[] = [
         path: "/assistant",
         icon: <Bot className="h-4 w-4" />,
         badge: "AI",
+      },
+      {
+        label: "Captures",
+        path: "/screenshots",
+        icon: <Camera className="h-4 w-4" />,
+        badge: "APP",
+        desktopOnly: true,
+      },
+      {
+        label: "Convene Tracker",
+        path: "/convene-tracker",
+        icon: <Dices className="h-4 w-4" />,
+        badge: "APP",
+        desktopOnly: true,
       },
     ],
   },
@@ -184,6 +203,7 @@ function SidebarLink({
 }
 
 export function AppSidebar() {
+  const isDesktop = useIsDesktop();
   const { sidebarCollapsed, toggleSidebar, mobileMenuOpen, setMobileMenuOpen } = useUiStore();
   // Closing the banner card lasts until the page is reloaded. It is kept in memory on purpose (no storage),
   // so a refresh always shows it again. It lives here, not in the card, so collapsing the sidebar does not reset it.
@@ -279,15 +299,17 @@ export function AppSidebar() {
                   />
                 )}
               </div>
-              {group.items.map((item) => (
-                <m.div key={item.path} variants={slideIn}>
-                  <SidebarLink
-                    item={item}
-                    collapsed={sidebarCollapsed}
-                    onNavigate={() => setMobileMenuOpen(false)}
-                  />
-                </m.div>
-              ))}
+              {group.items
+                .filter((item) => !item.desktopOnly || isDesktop)
+                .map((item) => (
+                  <m.div key={item.path} variants={slideIn}>
+                    <SidebarLink
+                      item={item}
+                      collapsed={sidebarCollapsed}
+                      onNavigate={() => setMobileMenuOpen(false)}
+                    />
+                  </m.div>
+                ))}
             </div>
           ))}
 
@@ -295,8 +317,9 @@ export function AppSidebar() {
           {!sidebarCollapsed && !bannerClosed && <SidebarBanner onClose={() => setBannerClosed(true)} />}
         </m.div>
 
-        {/* About, pinned above the collapse toggle */}
-        <div className="border-t border-[var(--border)]/70 px-3 py-3">
+        {/* Sync Status & About, pinned above the collapse toggle */}
+        <div className={cn("border-t border-[var(--border)]/70 px-3 py-3", isDesktop && "space-y-2")}>
+          {isDesktop && <DesktopSyncBadge collapsed={sidebarCollapsed} />}
           <SidebarLink item={ABOUT_ITEM} collapsed={sidebarCollapsed} onNavigate={() => setMobileMenuOpen(false)} />
         </div>
 

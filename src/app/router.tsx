@@ -11,9 +11,30 @@ import { TierListPage } from "@/pages/tier-list/TierListPage";
 import { TeamTierListPage } from "@/pages/tier-list/TeamTierListPage";
 import { ValueTierListPage } from "@/pages/tier-list/ValueTierListPage";
 import { AboutPage } from "@/pages/about/AboutPage";
+import { HudOverlayPage } from "@/pages/overlay/HudOverlayPage";
+import { SubtitleOverlayPage } from "@/pages/subtitles/SubtitleOverlayPage";
+import { ScreenshotsPage } from "@/pages/screenshots/ScreenshotsPage";
+import { ConveneTrackerPage } from "@/pages/tracker/ConveneTrackerPage";
+import { DesktopOnlyRoute } from "@/lib/platform";
 import { RootErrorBoundary } from "@/pages/common/RootErrorBoundary";
 
 export const router = createBrowserRouter([
+  {
+    path: "/overlay",
+    element: (
+      <DesktopOnlyRoute>
+        <HudOverlayPage />
+      </DesktopOnlyRoute>
+    ),
+  },
+  {
+    path: "/subtitles",
+    element: (
+      <DesktopOnlyRoute>
+        <SubtitleOverlayPage />
+      </DesktopOnlyRoute>
+    ),
+  },
   {
     path: "/",
     element: <AppLayout />,
@@ -44,6 +65,22 @@ export const router = createBrowserRouter([
       {
         path: "assistant",
         element: <AssistantPage />,
+      },
+      {
+        path: "screenshots",
+        element: (
+          <DesktopOnlyRoute>
+            <ScreenshotsPage />
+          </DesktopOnlyRoute>
+        ),
+      },
+      {
+        path: "convene-tracker",
+        element: (
+          <DesktopOnlyRoute>
+            <ConveneTrackerPage />
+          </DesktopOnlyRoute>
+        ),
       },
       {
         path: "banners",
